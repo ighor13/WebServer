@@ -1,0 +1,3093 @@
+
+========== SYSTEM ==========
+FreeBSD web.furgon-center.ru 14.3-RELEASE-p16 FreeBSD 14.3-RELEASE-p16 releng/14.3-n271546-833d39bd2e38 CUSTOM amd64
+freebsd-version: unable to locate kernel
+web.furgon-center.ru
+1403000
+48
+amd64
+понедельник, 14 декабря 2026 г. 16:02:47 (MSK)
+16:02  up 104 days,  3:51, 0 users, load averages: 1,25 0,84 0,75
+1
+web.furgon-center.ru
+
+
+========== ZFS / DISKS ==========
+no pools available
+no datasets available
+Filesystem             Size    Used   Avail Capacity  Mounted on
+zdata/home/jail/web    200G     18G    182G     9%    /
+Device          1K-blocks     Used    Avail Capacity
+/dev/mirror/swap   8388604  1048552  7340052    12%
+
+========== NETWORK ==========
+lo0: flags=1008049<UP,LOOPBACK,RUNNING,MULTICAST,LOWER_UP> metric 0 mtu 16384
+	options=680003<RXCSUM,TXCSUM,LINKSTATE,RXCSUM_IPV6,TXCSUM_IPV6>
+	inet 127.0.0.1 netmask 0xff000000
+	inet6 ::1 prefixlen 128
+	inet6 fe80::1%lo0 prefixlen 64 scopeid 0x11
+	groups: lo
+	nd6 options=21<PERFORMNUD,AUTO_LINKLOCAL>
+epair0b: flags=1008843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST,LOWER_UP> metric 0 mtu 1500
+	options=8<VLAN_MTU>
+	ether 02:58:cd:a7:1b:0b
+	inet 83.242.170.131 netmask 0xffffffe0 broadcast 83.242.170.159
+	groups: epair
+	media: Ethernet 10Gbase-T (10Gbase-T <full-duplex>)
+	status: active
+	nd6 options=29<PERFORMNUD,IFDISABLED,AUTO_LINKLOCAL>
+Routing tables
+
+Internet:
+Destination        Gateway            Flags         Netif Expire
+default            83.242.170.129     UGS         epair0b
+83.242.170.128/27  link#16            U           epair0b
+83.242.170.131     link#17            UHS             lo0
+127.0.0.1          link#17            UH              lo0
+
+Internet6:
+Destination                       Gateway                       Flags         Netif Expire
+::/96                             link#17                       URS             lo0
+::1                               link#17                       UHS             lo0
+::ffff:0.0.0.0/96                 link#17                       URS             lo0
+fe80::%lo0/10                     link#17                       URS             lo0
+fe80::%lo0/64                     link#17                       U               lo0
+fe80::1%lo0                       link#17                       UHS             lo0
+ff02::/16                         link#17                       URS             lo0
+USER     COMMAND    PID   FD  PROTO  LOCAL ADDRESS         FOREIGN ADDRESS      
+mysql    mysqld     96920 19  tcp46  *:33060               *:*
+mysql    mysqld     96920 26  tcp46  *:3306                *:*
+www      httpd      96071 4   tcp4   *:80                  *:*
+www      httpd      96071 6   tcp4   *:443                 *:*
+www      httpd      95634 4   tcp4   *:80                  *:*
+www      httpd      95634 6   tcp4   *:443                 *:*
+www      httpd      95633 4   tcp4   *:80                  *:*
+www      httpd      95633 6   tcp4   *:443                 *:*
+www      httpd      95632 4   tcp4   *:80                  *:*
+www      httpd      95632 6   tcp4   *:443                 *:*
+root     httpd      95628 4   tcp4   *:80                  *:*
+root     httpd      95628 6   tcp4   *:443                 *:*
+root     inetd      33967 7   tcp4   *:21                  *:*
+root     sshd       33950 8   tcp4   *:22                  *:*
+root     syslogd    33699 6   udp4   *:514                 *:*
+
+========== USERS / GROUPS ==========
+nobody:65534:65534:/nonexistent:/usr/sbin/nologin
+uralkm:1001:0:/home/uralkm:/bin/csh
+ai:1002:1002:/home/ai:/bin/sh
+nogroup:65533
+nobody:65534
+ai:1002
+uid=1002(ai) gid=1002(ai) groups=1002(ai),0(wheel)
+uid=1002(ai) gid=1002(ai) groups=1002(ai),0(wheel)
+
+========== RC / BOOT / SYSCTL / CRON ==========
+apache24_enable: YES
+defaultrouter: 83.242.170.129
+ifconfig_epair0b: inet 83.242.170.131 netmask 255.255.255.224
+inetd_enable: YES
+mysql_enable: YES
+sendmail_enable: NO
+sendmail_msp_queue_enable: NO
+sendmail_outbound_enable: NO
+sendmail_submit_enable: NO
+sshd_enable: YES
+ifconfig_epair0b="inet 83.242.170.131 netmask 255.255.255.224"
+defaultrouter="83.242.170.129"
+sshd_enable="YES"
+inetd_enable="YES"
+apache24_enable="YES"
+sendmail_enable="NO"
+sendmail_submit_enable="NO"
+sendmail_outbound_enable="NO"
+sendmail_msp_queue_enable="NO"
+mysql_enable="YES"
+/boot/loader.conf.d:
+total 5
+drwxr-xr-x   2 root wheel  2  9 сент. 08:34 .
+drwxr-xr-x  14 root wheel 69  9 сент. 08:40 ..
+
+/etc/rc.conf.d:
+total 5
+drwxr-xr-x   2 root wheel   2  9 сент. 08:34 .
+drwxr-xr-x  30 root wheel 108 14 дек.  15:42 ..
+cat: /boot/loader.conf: No such file or directory
+#
+#  This file is read when going to multi-user and its contents piped thru
+#  ``sysctl'' to adjust kernel values.  ``man 5 sysctl.conf'' for details.
+#
+
+# Uncomment this to prevent users from seeing information about processes that
+# are being run under another UID.
+#security.bsd.see_other_uids=0
+ls: /etc/sysctl.conf.d: Нет такого файла или каталога
+# /etc/crontab - root's crontab for FreeBSD
+#
+#
+SHELL=/bin/sh
+PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin
+#
+#minute	hour	mday	month	wday	who	command
+#
+# Save some entropy so that /dev/random can re-seed on boot.
+*/11	*	*	*	*	operator /usr/libexec/save-entropy
+#
+# Rotate log files every hour, if necessary.
+0	*	*	*	*	root	newsyslog
+#
+# Perform daily/weekly/monthly maintenance.
+1	3	*	*	*	root	periodic daily
+15	4	*	*	6	root	periodic weekly
+30	5	1	*	*	root	periodic monthly
+#
+# Adjust the time zone if the CMOS clock keeps local time, as opposed to
+# UTC time.  See adjkerntz(8) for details.
+1,31	0-5	*	*	*	root	adjkerntz -a
+crontab: no crontab for ai
+cat: /etc/periodic.conf: No such file or directory
+
+========== PKG / PORTS ==========
+2.7.5
+ImageMagick7-nox11-7.1.2.25_1  Image processing tools
+Imath-3.2.2_4                  C++/Python lib of 2D/3D vector, matrix, math ops for computer graphics
+abseil-20250127.1_1            Abseil Common Libraries (C++)
+aom-3.14.1_1                   AV1 reference encoder/decoder
+ap24-mod_fastcgi-2.4.7.1       Apache 2.4 fast-cgi module
+apache24-2.4.68                Version 2.4.x of Apache web server
+apr-1.7.6.1.6.3                Apache Portability Library
+autoconf-2.73                  Generate configure scripts and related files
+autoconf-switch-20220527       Wrapper script to switch between autoconf versions
+automake-1.18.1                GNU Standards-compliant Makefile generator
+avahi-app-0.8_6                Service discovery on a local network
+bash-5.3.15                    GNU Project's Bourne Again SHell
+bind-tools-9.20.27             Command line tools from BIND: delv, dig, host, nslookup...
+binutils-2.44,1                GNU binary tools
+bison-3.8.2_2,1                Parser generator from FSF, (mostly) compatible with Yacc
+boost-libs-1.89.0_2            Free portable C++ libraries (without Boost.Python)
+brotli-1.2.0,1                 Generic-purpose lossless compression algorithm
+bsddialog-1.1                  Text User Interface Widgets
+cairo-1.18.2,3                 Vector graphics library with cross-device output support
+cmake-core-3.31.12_3           Cross-platform Makefile generator
+cups-2.4.19_1                  Common UNIX Printing System
+curl-8.21.0                    Command line tool and library for transferring data with URLs
+cyrus-sasl-2.1.28_6            RFC 2222 SASL (Simple Authentication and Security Layer)
+dav1d-1.5.4                    Small and fast AV1 decoder
+dbus-1.16.2_4,1                Message bus system for inter-application communication
+dbus-glib-0.114                GLib bindings for the D-BUS messaging system
+diffutils-3.12                 GNU differential compare utilities
+expat-2.8.2                    XML 1.0 parser written in C
+ffmpeg-8.1.2_1,1               Realtime audio/video encoder/converter and streaming server
+fftw3-3.3.10_5                 Fast C routines to compute the Discrete Fourier Transform
+fontconfig-2.17.1,1            XML-based font configuration API for X Windows
+freetype2-2.14.3               Free and portable TrueType font rendering engine
+fribidi-1.0.16                 Free Implementation of the Unicode Bidirectional Algorithm
+fstrm-0.6.1_1                  Implementation of the Frame Streams data transport protocol in C
+gcc14-14.2.0_6                 GNU Compiler Collection 14
+gdbm-1.26                      GNU database manager
+gdk-pixbuf2-2.44.1             Graphic library for GTK
+gettext-runtime-1.0_1          GNU gettext runtime libraries and programs
+gettext-tools-1.0              GNU gettext development and translation tools
+ghostscript10-10.07.1          PostScript and PDF interpreter
+giflib-6.1.3                   Tools and library routines for working with GIF images
+git-2.54.0                     Distributed source code management tool 
+glib-2.88.3,2                  Some useful routines of C programming (current stable version)
+glib-bootstrap-2.88.3,2        Some useful routines of C programming (current stable version)
+gmake-4.4.1                    GNU version of 'make' utility
+gmp-6.3.0                      Free library for arbitrary precision arithmetic
+gnome_subr-1.0                 Common startup and shutdown subroutines used by GNOME scripts
+gnutls-3.8.13                  GNU Transport Layer Security library
+gobject-introspection-bootstrap-1.86.0,1 Generate interface introspection data for GObject libraries
+gperf-3.3                      Generates perfect hash functions for sets of keywords
+graphite2-1.3.15               Rendering capabilities for complex non-Roman writing systems
+groff-1.24.1_1                 Software typesetting package
+gsfonts-8.11_8                 Standard Fonts for Ghostscript
+harfbuzz-14.2.1                OpenType text shaping engine
+help2man-1.49.3_1              Automatically generating simple manual pages from program output
+highway-1.4.0                  Performance-portable, length-agnostic SIMD with runtime dispatch
+htop-3.5.3                     Better top(1) - interactive process viewer
+hwdata-0.409,1                 Database of IDs used in PCI, PNP and USB devices
+icu-76.1,1                     International Components for Unicode (from IBM)
+indexinfo-0.3.1_1              Utility to regenerate the GNU info page index
+jansson-2.15.1_1               C library for encoding, decoding, and manipulating JSON data
+jbig2dec-0.20_1                Decoder implementation of the JBIG2 image compression format
+jbigkit-2.1_3                  Lossless compression for bi-level images such as scanned pages, faxes
+jpeg-turbo-3.1.4.1             SIMD-accelerated JPEG codec which replaces libjpeg
+jsoncpp-1.9.8                  JSON reader and writer library for C++
+lame-3.100_5                   Fast MP3 encoder kit
+lcms2-2.19.1                   Accurate, fast, and small-footprint color management engine
+lerc-4.2.0                     C++ library for Limited Error Raster Compression
+libICE-1.1.2,1                 Inter Client Exchange library for X11
+libSM-1.2.6,1                  Session Management library for X11
+libX11-1.8.13_1,1              Core X11 protocol client library
+libXScrnSaver-1.2.4_1          The XScrnSaver library
+libXau-1.0.12                  Authentication Protocol library for X11
+libXcursor-1.2.3               X client-side cursor loading library
+libXdamage-1.1.7               X Damage extension library
+libXdmcp-1.1.5                 X Display Manager Control Protocol library
+libXext-1.3.7,1                Xlib-based library for common extensions to the X11 protocol
+libXfixes-6.0.1                X Fixes extension library
+libXft-2.3.8                   Client-sided font API for X applications
+libXi-1.8.3,1                  X Input extension library
+libXrandr-1.5.5                Xlib Resize, Rotate and Reflection extension library
+libXrender-0.9.12              X Render extension library
+libXt-1.3.1,1                  X Toolkit Intrinsics library
+libXv-1.0.13,1                 X Video Extension library
+libXxf86vm-1.1.7               Extension library for the XFree86-VidMode X extension
+libargon2-20190702_1           Memory hard password hashing program and library
+libass-0.17.5                  Portable ASS/SSA subtitle renderer
+libbluray-1.4.1,1              Blu-Ray discs playback library for media players
+libcbor-0.14.0                 CBOR protocol implementation for C and others
+libdaemon-0.14_1               Lightweight C library that eases the writing of UNIX daemons
+libdatrie-0.2.14_1             Double-array trie implementation library
+libdeflate-1.26                Fast, whole-buffer DEFLATE-based compression library
+libdisplay-info-0.3.0          EDID and DisplayID library
+libdrm-2.4.133,1               Direct Rendering Manager library and headers
+libdvdnav-7.0.0                Videolan version of the libdvdnav project
+libdvdread-7.0.0               Videolan version of the libdvdread project
+libedit-3.1.20260512,1         Command line editor library
+libepoll-shim-0.0.20240608     Small epoll implementation using kqueue
+libevent-2.1.13                API for executing callback functions on events or timeouts
+libffi-3.6.0                   Foreign Function Interface
+libfido2-1.17.0                Provides library functionality for FIDO 2.0
+libfontenc-1.1.9               The fontenc Library
+libgd-2.3.3_13,1               Graphics library for fast creation of images
+libglvnd-1.7.0                 GL Vendor-Neutral Dispatch library
+libheif-1.22.2_1               ISO/IEC 23008-12:2017 HEIF file format de- and encoder
+libiconv-1.18_1                Character set conversion library
+libidn-1.44                    Internationalized Domain Names command line tool
+libidn2-2.3.8                  Implementation of IDNA2008 internationalized domain names
+libinotify-20240724_3          Kevent based inotify compatible library
+libjxl-0.12.0                  JPEG XL reference encoder/decoder
+liblqr-1-0.4.2                 Easy to use C/C++ seam carving library
+libltdl-2.5.4                  System independent dlopen wrapper
+liblz4-1.10.0_2,1              LZ4 compression library, lossless and very fast
+libnghttp2-1.69.0              HTTP/2 C Library
+libogg-1.3.6,4                 Ogg bitstream library
+libpaper-1.1.28_1              Library providing routines for paper size management
+libpciaccess-0.19              Generic PCI access library
+libplacebo-7.360.1             Reusable library for GPU-accelerated video/image rendering
+libpsl-0.22.0                  C library to handle the Public Suffix List
+libraw-0.21.5_1                Library for manipulating raw images
+librsvg2-rust-2.62.3           Library for parsing and rendering SVG vector-graphic files
+libslang2-2.3.3_2              Routines for rapid alpha-numeric terminal applications development
+libssh2-1.11.1_1,3             Library implementing the SSH2 protocol
+libtasn1-4.21.0                ASN.1 structure parser library
+libtextstyle-1.0               Text styling library
+libthai-0.1.30                 Thai language support library
+libtool-2.5.4_1                Generic shared library support script
+libudev-devd-0.6.0             libudev-compatible interface for devd
+libudfread-1.2.0               UDF reader for media players
+libunibreak-7.0,1              Implementation of the line and word breaking algorithm for Unicode
+libunistring-1.4.2             Unicode string library
+libunwind-20250904             Generic stack unwinding library
+liburcu-0.15.3_1               Userspace read-copy-update (RCU) data synchronization library
+libuv-1.52.1                   Multi-platform support library with a focus on asynchronous I/O
+libv4l-1.23.0_5                Video4Linux library
+libva-2.24.1                   VAAPI wrapper and dummy driver
+libvdpau-1.5                   VDPAU wrapper and tracing library
+libvorbis-1.3.7_2,3            Audio compression codec library
+libvpx-1.16.0                  VP8/VP9 reference encoder/decoder
+libwmf-nox11-0.2.15            Library for converting WMF files
+libx264-0.164.3095             H.264/MPEG-4 AVC Video Encoding (Library)
+libxcb-1.17.0                  The X protocol C-language Binding (XCB) library
+libxkbcommon-1.13.2            Keymap handling library for toolkits and window systems
+libxml2-2.15.4                 XML parser library for GNOME
+libxshmfence-1.3.3             Shared memory 'SyncFence' synchronization primitive
+libzip-1.11.4                  C library for reading, creating, and modifying ZIP archives
+llvm19-19.1.7_4                LLVM and Clang
+lua53-5.3.6_1                  Powerful, efficient, lightweight, embeddable scripting language
+lzo2-2.10_2                    Portable speedy, lossless data compression library
+m4-1.4.21,1                    GNU M4
+mc-4.8.32                      Midnight Commander, a free Norton Commander clone
+mesa-libs-26.1.3               OpenGL libraries that support GLX and EGL clients
+meson-1.10.2_1,1               High performance build system
+mkfontscale-1.2.4              Creates an index of scalable font files for X
+mod_php83-8.3.33               PHP Scripting Language (8.3.X branch)
+mpc-1.4.1                      Library of complex numbers with arbitrarily high precision
+mpdecimal-4.0.1                C/C++ arbitrary precision decimal floating point libraries
+mpfr-4.2.2,1                   Library for multiple-precision floating-point computations
+muon-0.6.0                     Build system compatible with meson
+mysql84-client-8.4.11          Multithreaded SQL database (client)
+mysql84-server-8.4.11_3        Multithreaded SQL database (server)
+nasm-2.16.03,2                 General-purpose multi-platform x86 and amd64 assembler
+nettle-3.10.2                  Low-level cryptographic library
+ninja-1.13.2,4                 Small build system closest in spirit to Make
+oniguruma-6.9.10               Regular expressions library compatible with POSIX/GNU/Perl
+openblas-0.3.33,2              Optimized BLAS library based on GotoBLAS2
+openexr-3.4.15                 High dynamic-range (HDR) image file format
+openh264-2.6.0,2               Cisco implementation of H.264 codec
+openjpeg-2.5.4_2               Open-source JPEG 2000 codec
+openjph-0.30.1                 Open-source implementation of JPEG2000 Part-15
+openldap26-client-2.6.13       Open source LDAP client implementation
+opus-1.6.1                     IETF audio codec
+p11-kit-0.26.2                 Library for loading and enumerating of PKCS#11 modules
+p5-Authen-SASL-2.1900          Perl5 module for SASL authentication
+p5-Crypt-URandom-0.54          Perl extension to provide non blocking randomness
+p5-Digest-HMAC-1.05            Perl5 interface to HMAC Message-Digest Algorithms
+p5-Error-0.17030               Error/exception handling in object-oriented programming style
+p5-IO-Socket-SSL-2.099         Perl5 interface to SSL sockets
+p5-Locale-gettext-1.07         Message handling functions
+p5-Locale-libintl-1.37         Internationalization library for Perl
+p5-MIME-Base32-1.303           Perl5 module for Base32 encodings
+p5-MIME-Base64-3.16            Perl5 module for Base64 and Quoted-Printable encodings
+p5-Mozilla-CA-20260813         Perl extension for Mozilla CA cert bundle in PEM format
+p5-Net-SSLeay-1.94             Perl5 interface to SSL
+p5-Text-Unidecode-1.30         US-ASCII transliterations of Unicode text
+p5-URI-5.34                    Perl5 interface to Uniform Resource Identifier (URI) references
+p5-Unicode-EastAsianWidth-12.0 East Asian Width properties
+panda-cclient-20130621_3       Mark Crispin's C-client mail access routines forked from UW
+pango-1.57.1                   Open-source framework for the layout and rendering of i18n text
+pcre-8.45_4                    Perl Compatible Regular Expressions library
+pcre2-10.47_1                  Perl Compatible Regular Expressions library, version 2
+perl5-5.42.3                   Practical Extraction and Report Language
+php83-8.3.33                   PHP Scripting Language (8.3.X branch)
+php83-bcmath-8.3.33            The bcmath shared extension for php
+php83-bz2-8.3.33               The bz2 shared extension for php
+php83-calendar-8.3.33          The calendar shared extension for php
+php83-ctype-8.3.33             The ctype shared extension for php
+php83-curl-8.3.33              The curl shared extension for php
+php83-dom-8.3.33               The dom shared extension for php
+php83-exif-8.3.33              The exif shared extension for php
+php83-extensions-1.0           "meta-port" to install PHP extensions (8.3.X branch)
+php83-fileinfo-8.3.33          The fileinfo shared extension for php
+php83-filter-8.3.33            The filter shared extension for php
+php83-gd-8.3.33                The gd shared extension for php
+php83-gettext-8.3.33           The gettext shared extension for php
+php83-iconv-8.3.33             The iconv shared extension for php
+php83-imap-8.3.33              The imap shared extension for php
+php83-intl-8.3.33              The intl shared extension for php
+php83-mbstring-8.3.33          The mbstring shared extension for php
+php83-mysqli-8.3.33            The mysqli shared extension for php
+php83-opcache-8.3.33           The opcache shared extension for php
+php83-pdo-8.3.33               The pdo shared extension for php
+php83-pdo_mysql-8.3.33         The pdo_mysql shared extension for php
+php83-pdo_sqlite-8.3.33        The pdo_sqlite shared extension for php
+php83-pecl-imagick-3.8.1       PHP wrapper to the ImageMagick/GraphicsMagick library
+php83-phar-8.3.33              The phar shared extension for php
+php83-posix-8.3.33             The posix shared extension for php
+php83-session-8.3.33           The session shared extension for php
+php83-simplexml-8.3.33         The simplexml shared extension for php
+php83-sqlite3-8.3.33           The sqlite3 shared extension for php
+php83-tokenizer-8.3.33         The tokenizer shared extension for php
+php83-xml-8.3.33               The xml shared extension for php
+php83-xmlreader-8.3.33         The xmlreader shared extension for php
+php83-xmlwriter-8.3.33         The xmlwriter shared extension for php
+php83-zip-8.3.33               The zip shared extension for php
+pixman-0.46.4                  Low-level pixel manipulation library
+pkg-2.7.5                      Package manager
+pkgconf-3.0.5,1                Utility to help to configure compiler and linker flags
+png-1.6.58                     Library for manipulating PNG images
+poppler-data-0.4.12            Poppler encoding data
+portconfig-0.6.2_2             Utility to set up FreeBSD port options
+protobuf-29.6,1                Data interchange format library
+protobuf-c-1.5.1_4             Code generator and libraries to use Protocol Buffers from pure C
+psutils-1.17_6                 Utilities for manipulating PostScript documents
+py312-Babel-2.18.0             Collection of tools for internationalizing Python applications
+py312-Jinja2-3.1.6             Fast and easy to use stand-alone template engine
+py312-boost-libs-1.89.0        Framework for interfacing Python and C++
+py312-build-1.5.1              Simple, correct Python build frontend
+py312-calver-2025.10.20        Setuptools extension for CalVer package versions
+py312-docutils-0.21.2,1        Python Documentation Utilities
+py312-flit-core-3.12.0         Distribution-building parts of Flit
+py312-gi-docgen-2026.1         Documentation generator for GObject-based libraries
+py312-hatchling-1.32.0         Modern, extensible Python build backend
+py312-installer-1.0.1          Library for installing Python wheels
+py312-markdown-3.10.3          Python implementation of Markdown
+py312-markupsafe-3.0.3         Implements XML/HTML/XHTML Markup safe string for Python
+py312-numpy-2.4.6_1,1          Fundamental package for array computing in Python
+py312-packaging-26.3           Core utilities for Python packages
+py312-pathspec-1.1.1           Utility library for pattern matching of file paths
+py312-pluggy-1.6.0             Plugin and hook calling mechanisms for Python
+py312-poetry-core-2.4.1        Poetry PEP 517 Build Backend
+py312-pygments-2.21.0          Syntax highlighter written in Python
+py312-pyproject-hooks-1.2.0    Wrappers to call pyproject.toml-based build backend hooks
+py312-setuptools-63.1.0_3      Python packages installer
+py312-setuptools-scm-9.2.2     Setuptools plugin to manage your versions by scm tags
+py312-smartypants-2.0.2        Translate plain ASCII punctuation into smart typographic HTML
+py312-toml-0.10.2_1            Python library for parsing and creating TOML
+py312-tomlkit-0.15.1           Style-preserving TOML library
+py312-trove-classifiers-2026.6.1.19 Canonical source for classifiers on PyPI
+py312-typogrify-2.1.0          Filters to enhance web typography, including support for Django and Jinja templates
+py312-wheel-0.48.0             Built-package format for Python
+py312-wheel044-0.44.0_1        Built-package format for Python
+python312-3.12.14              Interpreted object-oriented programming language
+re2c-4.5.1                     Lexer generator for C, C++ and Go with a focus on generating fast code
+readline-8.3.3                 Library for editing command lines as they are typed
+rhash-1.4.6                    Utility and library for computing and checking of file hashes
+samurai-1.3                    Ninja-compatible build tool written in C
+screen-5.0.1_6                 Multi-screen window manager
+sdl2-2.32.10_2                 Cross-platform multimedia development API
+shaderc-2026.2_1               GLSL/HLSL to SPIR-V shader compiler
+shared-mime-info-2.4_2         MIME types database from the freedesktop.org project
+spirv-llvm-translator-llvm19-19.1.20 Bi-directional translation between SPIR-V and LLVM IR
+spirv-tools-2026.2             Tools for processing SPIR-V intermediate shader language modules
+sqlite3-3.53.4,1               SQL database engine in a C library
+srt-1.5.5                      Secure Reliable Transport (SRT) Protocol
+sudo-1.9.17p2_2                Allow others to run commands as root
+svt-av1-4.1.0                  Scalable AV1 encoder
+tcl86-8.6.18_1                 Tool Command Language
+texinfo-7.3_1,1                Typeset documentation system with multiple format output
+tiff-4.7.2                     Tools and library routines for working with TIFF images
+uchardet-0.0.8_1               Universal charset detection library
+urw-base35-fonts-20200910      URW core35 fonts in various formats
+vmaf-3.2.0                     Perceptual video quality assessment based on multi-method fusion
+vulkan-loader-1.4.356          Driver loader for the Vulkan graphics API
+wayland-1.25.0                 Core Wayland window system code and protocol
+webp-1.6.0                     Google WebP image format conversion tool
+x265-4.1                       H.265/High Efficiency Video Coding (HEVC) format
+xkeyboard-config-2.48          X Keyboard Configuration Database
+xorgproto-2025.1               X Window System unified protocol definitions
+xxhash-0.8.3                   Extremely fast non-cryptographic hash algorithm
+zip-3.0_6                      Create/update ZIP files compatible with PKZIP
+zstd-1.5.7_2                   Fast real-time compression algorithm
+graphics/ImageMagick7|ImageMagick7-nox11|7.1.2.25_1|0
+math/Imath|Imath|3.2.2_4|1
+devel/abseil|abseil|20250127.1_1|1
+multimedia/aom|aom|3.14.1_1|1
+www/mod_fastcgi|ap24-mod_fastcgi|2.4.7.1|0
+www/apache24|apache24|2.4.68|0
+devel/apr1|apr|1.7.6.1.6.3|1
+devel/autoconf|autoconf|2.73|1
+devel/autoconf-switch|autoconf-switch|20220527|1
+devel/automake|automake|1.18.1|1
+net/avahi-app|avahi-app|0.8_6|1
+shells/bash|bash|5.3.15|1
+dns/bind-tools|bind-tools|9.20.27|0
+devel/binutils|binutils|2.44,1|1
+devel/bison|bison|3.8.2_2,1|1
+devel/boost-libs|boost-libs|1.89.0_2|1
+archivers/brotli|brotli|1.2.0,1|1
+devel/bsddialog|bsddialog|1.1|1
+graphics/cairo|cairo|1.18.2,3|1
+devel/cmake-core|cmake-core|3.31.12_3|1
+print/cups|cups|2.4.19_1|1
+ftp/curl|curl|8.21.0|1
+security/cyrus-sasl2|cyrus-sasl|2.1.28_6|1
+multimedia/dav1d|dav1d|1.5.4|1
+devel/dbus|dbus|1.16.2_4,1|1
+devel/dbus-glib|dbus-glib|0.114|1
+textproc/diffutils|diffutils|3.12|1
+textproc/expat2|expat|2.8.2|1
+multimedia/ffmpeg|ffmpeg|8.1.2_1,1|1
+math/fftw3|fftw3|3.3.10_5|1
+x11-fonts/fontconfig|fontconfig|2.17.1,1|1
+print/freetype2|freetype2|2.14.3|0
+converters/fribidi|fribidi|1.0.16|1
+devel/fstrm|fstrm|0.6.1_1|1
+lang/gcc14|gcc14|14.2.0_6|1
+databases/gdbm|gdbm|1.26|1
+graphics/gdk-pixbuf2|gdk-pixbuf2|2.44.1|1
+devel/gettext-runtime|gettext-runtime|1.0_1|1
+devel/gettext-tools|gettext-tools|1.0|1
+print/ghostscript10|ghostscript10|10.07.1|1
+graphics/giflib|giflib|6.1.3|1
+devel/git|git|2.54.0|0
+devel/glib20|glib|2.88.3,2|1
+devel/glib20|glib-bootstrap|2.88.3,2|1
+devel/gmake|gmake|4.4.1|1
+math/gmp|gmp|6.3.0|1
+sysutils/gnome_subr|gnome_subr|1.0|1
+security/gnutls|gnutls|3.8.13|1
+devel/gobject-introspection|gobject-introspection-bootstrap|1.86.0,1|1
+devel/gperf|gperf|3.3|1
+graphics/graphite2|graphite2|1.3.15|1
+textproc/groff|groff|1.24.1_1|1
+print/gsfonts|gsfonts|8.11_8|1
+print/harfbuzz|harfbuzz|14.2.1|1
+misc/help2man|help2man|1.49.3_1|1
+devel/highway|highway|1.4.0|1
+sysutils/htop|htop|3.5.3|0
+misc/hwdata|hwdata|0.409,1|1
+devel/icu|icu|76.1,1|1
+print/indexinfo|indexinfo|0.3.1_1|1
+devel/jansson|jansson|2.15.1_1|1
+graphics/jbig2dec|jbig2dec|0.20_1|1
+graphics/jbigkit|jbigkit|2.1_3|1
+graphics/jpeg-turbo|jpeg-turbo|3.1.4.1|1
+devel/jsoncpp|jsoncpp|1.9.8|1
+audio/lame|lame|3.100_5|1
+graphics/lcms2|lcms2|2.19.1|1
+graphics/lerc|lerc|4.2.0|1
+x11/libICE|libICE|1.1.2,1|1
+x11/libSM|libSM|1.2.6,1|1
+x11/libX11|libX11|1.8.13_1,1|1
+x11/libXScrnSaver|libXScrnSaver|1.2.4_1|1
+x11/libXau|libXau|1.0.12|1
+x11/libXcursor|libXcursor|1.2.3|1
+x11/libXdamage|libXdamage|1.1.7|1
+x11/libXdmcp|libXdmcp|1.1.5|1
+x11/libXext|libXext|1.3.7,1|1
+x11/libXfixes|libXfixes|6.0.1|1
+x11-fonts/libXft|libXft|2.3.8|1
+x11/libXi|libXi|1.8.3,1|1
+x11/libXrandr|libXrandr|1.5.5|1
+x11/libXrender|libXrender|0.9.12|1
+x11-toolkits/libXt|libXt|1.3.1,1|1
+x11/libXv|libXv|1.0.13,1|1
+x11/libXxf86vm|libXxf86vm|1.1.7|1
+security/libargon2|libargon2|20190702_1|1
+multimedia/libass|libass|0.17.5|1
+multimedia/libbluray|libbluray|1.4.1,1|1
+devel/libcbor|libcbor|0.14.0|1
+devel/libdaemon|libdaemon|0.14_1|1
+devel/libdatrie|libdatrie|0.2.14_1|1
+archivers/libdeflate|libdeflate|1.26|1
+sysutils/libdisplay-info|libdisplay-info|0.3.0|1
+graphics/libdrm|libdrm|2.4.133,1|1
+multimedia/libdvdnav|libdvdnav|7.0.0|1
+multimedia/libdvdread|libdvdread|7.0.0|1
+devel/libedit|libedit|3.1.20260512,1|1
+devel/libepoll-shim|libepoll-shim|0.0.20240608|1
+devel/libevent|libevent|2.1.13|1
+devel/libffi|libffi|3.6.0|1
+security/libfido2|libfido2|1.17.0|1
+x11-fonts/libfontenc|libfontenc|1.1.9|1
+graphics/gd|libgd|2.3.3_13,1|0
+graphics/libglvnd|libglvnd|1.7.0|1
+graphics/libheif|libheif|1.22.2_1|1
+converters/libiconv|libiconv|1.18_1|1
+dns/libidn|libidn|1.44|1
+dns/libidn2|libidn2|2.3.8|1
+devel/libinotify|libinotify|20240724_3|1
+graphics/libjxl|libjxl|0.12.0|1
+graphics/liblqr-1|liblqr-1|0.4.2|1
+devel/libltdl|libltdl|2.5.4|1
+archivers/liblz4|liblz4|1.10.0_2,1|1
+www/libnghttp2|libnghttp2|1.69.0|1
+audio/libogg|libogg|1.3.6,4|1
+print/libpaper|libpaper|1.1.28_1|1
+devel/libpciaccess|libpciaccess|0.19|1
+graphics/libplacebo|libplacebo|7.360.1|1
+dns/libpsl|libpsl|0.22.0|1
+graphics/libraw|libraw|0.21.5_1|1
+graphics/librsvg2-rust|librsvg2-rust|2.62.3|1
+devel/libslang2|libslang2|2.3.3_2|1
+security/libssh2|libssh2|1.11.1_1,3|1
+security/libtasn1|libtasn1|4.21.0|1
+devel/libtextstyle|libtextstyle|1.0|1
+devel/libthai|libthai|0.1.30|1
+devel/libtool|libtool|2.5.4_1|1
+devel/libudev-devd|libudev-devd|0.6.0|1
+multimedia/libudfread|libudfread|1.2.0|1
+textproc/libunibreak|libunibreak|7.0,1|1
+devel/libunistring|libunistring|1.4.2|1
+devel/libunwind|libunwind|20250904|1
+sysutils/liburcu|liburcu|0.15.3_1|1
+devel/libuv|libuv|1.52.1|1
+multimedia/libv4l|libv4l|1.23.0_5|1
+multimedia/libva|libva|2.24.1|1
+multimedia/libvdpau|libvdpau|1.5|1
+audio/libvorbis|libvorbis|1.3.7_2,3|1
+multimedia/libvpx|libvpx|1.16.0|1
+graphics/libwmf|libwmf-nox11|0.2.15|1
+multimedia/libx264|libx264|0.164.3095|1
+x11/libxcb|libxcb|1.17.0|1
+x11/libxkbcommon|libxkbcommon|1.13.2|1
+textproc/libxml2|libxml2|2.15.4|1
+x11/libxshmfence|libxshmfence|1.3.3|1
+archivers/libzip|libzip|1.11.4|1
+devel/llvm19|llvm19|19.1.7_4|1
+lang/lua53|lua53|5.3.6_1|1
+archivers/lzo2|lzo2|2.10_2|1
+devel/m4|m4|1.4.21,1|1
+misc/mc|mc|4.8.32|0
+graphics/mesa-libs|mesa-libs|26.1.3|1
+devel/meson|meson|1.10.2_1,1|1
+x11-fonts/mkfontscale|mkfontscale|1.2.4|1
+www/mod_php83|mod_php83|8.3.33|0
+math/mpc|mpc|1.4.1|1
+math/mpdecimal|mpdecimal|4.0.1|1
+math/mpfr|mpfr|4.2.2,1|1
+devel/muon|muon|0.6.0|0
+databases/mysql84-client|mysql84-client|8.4.11|1
+databases/mysql84-server|mysql84-server|8.4.11_3|0
+devel/nasm|nasm|2.16.03,2|1
+security/nettle|nettle|3.10.2|1
+devel/ninja|ninja|1.13.2,4|1
+devel/oniguruma|oniguruma|6.9.10|1
+math/openblas|openblas|0.3.33,2|1
+graphics/openexr|openexr|3.4.15|1
+multimedia/openh264|openh264|2.6.0,2|1
+graphics/openjpeg|openjpeg|2.5.4_2|1
+graphics/openjph|openjph|0.30.1|1
+net/openldap26-client|openldap26-client|2.6.13|0
+audio/opus|opus|1.6.1|1
+security/p11-kit|p11-kit|0.26.2|1
+security/p5-Authen-SASL|p5-Authen-SASL|2.1900|1
+security/p5-Crypt-URandom|p5-Crypt-URandom|0.54|1
+security/p5-Digest-HMAC|p5-Digest-HMAC|1.05|1
+lang/p5-Error|p5-Error|0.17030|1
+security/p5-IO-Socket-SSL|p5-IO-Socket-SSL|2.099|1
+devel/p5-Locale-gettext|p5-Locale-gettext|1.07|1
+devel/p5-Locale-libintl|p5-Locale-libintl|1.37|1
+converters/p5-MIME-Base32|p5-MIME-Base32|1.303|1
+converters/p5-MIME-Base64|p5-MIME-Base64|3.16|1
+www/p5-Mozilla-CA|p5-Mozilla-CA|20260813|1
+security/p5-Net-SSLeay|p5-Net-SSLeay|1.94|1
+converters/p5-Text-Unidecode|p5-Text-Unidecode|1.30|1
+net/p5-URI|p5-URI|5.34|1
+textproc/p5-Unicode-EastAsianWidth|p5-Unicode-EastAsianWidth|12.0|1
+mail/panda-cclient|panda-cclient|20130621_3|1
+x11-toolkits/pango|pango|1.57.1|1
+devel/pcre|pcre|8.45_4|1
+devel/pcre2|pcre2|10.47_1|1
+lang/perl5.42|perl5|5.42.3|1
+lang/php83|php83|8.3.33|0
+math/php83-bcmath|php83-bcmath|8.3.33|1
+archivers/php83-bz2|php83-bz2|8.3.33|1
+misc/php83-calendar|php83-calendar|8.3.33|1
+textproc/php83-ctype|php83-ctype|8.3.33|1
+ftp/php83-curl|php83-curl|8.3.33|1
+textproc/php83-dom|php83-dom|8.3.33|1
+graphics/php83-exif|php83-exif|8.3.33|1
+lang/php83-extensions|php83-extensions|1.0|0
+sysutils/php83-fileinfo|php83-fileinfo|8.3.33|1
+security/php83-filter|php83-filter|8.3.33|1
+graphics/php83-gd|php83-gd|8.3.33|0
+devel/php83-gettext|php83-gettext|8.3.33|1
+converters/php83-iconv|php83-iconv|8.3.33|1
+mail/php83-imap|php83-imap|8.3.33|1
+devel/php83-intl|php83-intl|8.3.33|1
+converters/php83-mbstring|php83-mbstring|8.3.33|1
+databases/php83-mysqli|php83-mysqli|8.3.33|1
+www/php83-opcache|php83-opcache|8.3.33|1
+databases/php83-pdo|php83-pdo|8.3.33|1
+databases/php83-pdo_mysql|php83-pdo_mysql|8.3.33|1
+databases/php83-pdo_sqlite|php83-pdo_sqlite|8.3.33|1
+graphics/pecl-imagick|php83-pecl-imagick|3.8.1|0
+archivers/php83-phar|php83-phar|8.3.33|1
+sysutils/php83-posix|php83-posix|8.3.33|1
+www/php83-session|php83-session|8.3.33|1
+textproc/php83-simplexml|php83-simplexml|8.3.33|1
+databases/php83-sqlite3|php83-sqlite3|8.3.33|1
+devel/php83-tokenizer|php83-tokenizer|8.3.33|1
+textproc/php83-xml|php83-xml|8.3.33|1
+textproc/php83-xmlreader|php83-xmlreader|8.3.33|1
+textproc/php83-xmlwriter|php83-xmlwriter|8.3.33|1
+archivers/php83-zip|php83-zip|8.3.33|1
+x11/pixman|pixman|0.46.4|1
+ports-mgmt/pkg|pkg|2.7.5|0
+devel/pkgconf|pkgconf|3.0.5,1|1
+graphics/png|png|1.6.58|1
+graphics/poppler-data|poppler-data|0.4.12|1
+ports-mgmt/portconfig|portconfig|0.6.2_2|0
+devel/protobuf|protobuf|29.6,1|1
+devel/protobuf-c|protobuf-c|1.5.1_4|1
+print/psutils|psutils|1.17_6|1
+devel/py-babel|py312-Babel|2.18.0|1
+devel/py-Jinja2|py312-Jinja2|3.1.6|1
+devel/boost-python-libs|py312-boost-libs|1.89.0|1
+devel/py-build|py312-build|1.5.1|1
+devel/py-calver|py312-calver|2025.10.20|1
+textproc/py-docutils|py312-docutils|0.21.2,1|1
+devel/py-flit-core|py312-flit-core|3.12.0|1
+textproc/py-gi-docgen|py312-gi-docgen|2026.1|1
+devel/py-hatchling|py312-hatchling|1.32.0|1
+devel/py-installer|py312-installer|1.0.1|1
+textproc/py-markdown|py312-markdown|3.10.3|1
+textproc/py-markupsafe|py312-markupsafe|3.0.3|1
+math/py-numpy|py312-numpy|2.4.6_1,1|1
+devel/py-packaging|py312-packaging|26.3|1
+devel/py-pathspec|py312-pathspec|1.1.1|1
+devel/py-pluggy|py312-pluggy|1.6.0|1
+devel/py-poetry-core|py312-poetry-core|2.4.1|1
+textproc/py-pygments|py312-pygments|2.21.0|1
+devel/py-pyproject-hooks|py312-pyproject-hooks|1.2.0|1
+devel/py-setuptools|py312-setuptools|63.1.0_3|1
+devel/py-setuptools-scm|py312-setuptools-scm|9.2.2|1
+textproc/py-smartypants|py312-smartypants|2.0.2|1
+textproc/py-toml|py312-toml|0.10.2_1|1
+textproc/py-tomlkit|py312-tomlkit|0.15.1|1
+devel/py-trove-classifiers|py312-trove-classifiers|2026.6.1.19|1
+textproc/py-typogrify|py312-typogrify|2.1.0|1
+devel/py-wheel|py312-wheel|0.48.0|1
+devel/py-wheel044|py312-wheel044|0.44.0_1|1
+lang/python312|python312|3.12.14|1
+devel/re2c|re2c|4.5.1|1
+devel/readline|readline|8.3.3|1
+security/rhash|rhash|1.4.6|1
+devel/samurai|samurai|1.3|1
+sysutils/screen|screen|5.0.1_6|0
+devel/sdl20|sdl2|2.32.10_2|1
+graphics/shaderc|shaderc|2026.2_1|1
+misc/shared-mime-info|shared-mime-info|2.4_2|1
+devel/spirv-llvm-translator|spirv-llvm-translator-llvm19|19.1.20|1
+graphics/spirv-tools|spirv-tools|2026.2|1
+databases/sqlite3|sqlite3|3.53.4,1|1
+www/srt|srt|1.5.5|1
+security/sudo|sudo|1.9.17p2_2|0
+multimedia/svt-av1|svt-av1|4.1.0|1
+lang/tcl86|tcl86|8.6.18_1|1
+print/texinfo|texinfo|7.3_1,1|1
+graphics/tiff|tiff|4.7.2|1
+textproc/uchardet|uchardet|0.0.8_1|1
+x11-fonts/urw-base35-fonts|urw-base35-fonts|20200910|1
+multimedia/vmaf|vmaf|3.2.0|1
+graphics/vulkan-loader|vulkan-loader|1.4.356|1
+graphics/wayland|wayland|1.25.0|1
+graphics/webp|webp|1.6.0|1
+multimedia/x265|x265|4.1|1
+x11/xkeyboard-config|xkeyboard-config|2.48|1
+x11/xorgproto|xorgproto|2025.1|1
+devel/xxhash|xxhash|0.8.3|1
+archivers/zip|zip|3.0_6|1
+archivers/zstd|zstd|1.5.7_2|1
+graphics/ImageMagick7 ImageMagick7-nox11-7.1.2.25_1
+www/mod_fastcgi ap24-mod_fastcgi-2.4.7.1
+www/apache24 apache24-2.4.68
+dns/bind-tools bind-tools-9.20.27
+print/freetype2 freetype2-2.14.3
+devel/git git-2.54.0
+sysutils/htop htop-3.5.3
+graphics/gd libgd-2.3.3_13,1
+misc/mc mc-4.8.32
+www/mod_php83 mod_php83-8.3.33
+devel/muon muon-0.6.0
+databases/mysql84-server mysql84-server-8.4.11_3
+net/openldap26-client openldap26-client-2.6.13
+lang/php83 php83-8.3.33
+lang/php83-extensions php83-extensions-1.0
+graphics/php83-gd php83-gd-8.3.33
+graphics/pecl-imagick php83-pecl-imagick-3.8.1
+ports-mgmt/pkg pkg-2.7.5
+ports-mgmt/portconfig portconfig-0.6.2_2
+sysutils/screen screen-5.0.1_6
+security/sudo sudo-1.9.17p2_2
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 16BIT_PIXEL
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 BZIP2
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 DJVU
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 DOCS
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 FFMPEG
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 FFTW
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 FLIF
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 FONTCONFIG
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 FPX
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 FREETYPE
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 GRAPHVIZ
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 GSLIB
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 HDRI
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 HEIF
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 JBIG
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 JPEG
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 JPEG2000
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 JXL
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 LCMS2
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 LQR
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 LZMA
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 MODULES
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 OPENEXR
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 OPENMP
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 PDF
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 PERL
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 PNG
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 RAW
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 THREADS
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 TIFF
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 WEBP
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 WMF
+math/Imath Imath 3.2.2_4 DOCS
+math/Imath Imath 3.2.2_4 LARGE_STACK
+math/Imath Imath 3.2.2_4 PYTHON
+devel/abseil abseil 20250127.1_1 
+multimedia/aom aom 3.14.1_1 VMAF
+www/mod_fastcgi ap24-mod_fastcgi 2.4.7.1 DOCS
+www/apache24 apache24 2.4.68 ACCESS_COMPAT
+www/apache24 apache24 2.4.68 ACTIONS
+www/apache24 apache24 2.4.68 ALIAS
+www/apache24 apache24 2.4.68 ALLOWMETHODS
+www/apache24 apache24 2.4.68 ASIS
+www/apache24 apache24 2.4.68 AUTHNZ_FCGI
+www/apache24 apache24 2.4.68 AUTHNZ_LDAP
+www/apache24 apache24 2.4.68 AUTHN_ANON
+www/apache24 apache24 2.4.68 AUTHN_CORE
+www/apache24 apache24 2.4.68 AUTHN_DBD
+www/apache24 apache24 2.4.68 AUTHN_DBM
+www/apache24 apache24 2.4.68 AUTHN_FILE
+www/apache24 apache24 2.4.68 AUTHN_SOCACHE
+www/apache24 apache24 2.4.68 AUTHZ_CORE
+www/apache24 apache24 2.4.68 AUTHZ_DBD
+www/apache24 apache24 2.4.68 AUTHZ_DBM
+www/apache24 apache24 2.4.68 AUTHZ_GROUPFILE
+www/apache24 apache24 2.4.68 AUTHZ_HOST
+www/apache24 apache24 2.4.68 AUTHZ_OWNER
+www/apache24 apache24 2.4.68 AUTHZ_USER
+www/apache24 apache24 2.4.68 AUTH_BASIC
+www/apache24 apache24 2.4.68 AUTH_DIGEST
+www/apache24 apache24 2.4.68 AUTH_FORM
+www/apache24 apache24 2.4.68 AUTOINDEX
+www/apache24 apache24 2.4.68 BROTLI
+www/apache24 apache24 2.4.68 BUCKETEER
+www/apache24 apache24 2.4.68 BUFFER
+www/apache24 apache24 2.4.68 CACHE
+www/apache24 apache24 2.4.68 CACHE_DISK
+www/apache24 apache24 2.4.68 CACHE_SOCACHE
+www/apache24 apache24 2.4.68 CASE_FILTER
+www/apache24 apache24 2.4.68 CASE_FILTER_IN
+www/apache24 apache24 2.4.68 CERN_META
+www/apache24 apache24 2.4.68 CGI
+www/apache24 apache24 2.4.68 CGID
+www/apache24 apache24 2.4.68 CHARSET_LITE
+www/apache24 apache24 2.4.68 DATA
+www/apache24 apache24 2.4.68 DAV
+www/apache24 apache24 2.4.68 DAV_FS
+www/apache24 apache24 2.4.68 DAV_LOCK
+www/apache24 apache24 2.4.68 DBD
+www/apache24 apache24 2.4.68 DEFLATE
+www/apache24 apache24 2.4.68 DIALUP
+www/apache24 apache24 2.4.68 DIR
+www/apache24 apache24 2.4.68 DOCS
+www/apache24 apache24 2.4.68 DUMPIO
+www/apache24 apache24 2.4.68 ECHO
+www/apache24 apache24 2.4.68 ENV
+www/apache24 apache24 2.4.68 EXAMPLE_HOOKS
+www/apache24 apache24 2.4.68 EXAMPLE_IPC
+www/apache24 apache24 2.4.68 EXPIRES
+www/apache24 apache24 2.4.68 EXT_FILTER
+www/apache24 apache24 2.4.68 FILE_CACHE
+www/apache24 apache24 2.4.68 FILTER
+www/apache24 apache24 2.4.68 GDBM
+www/apache24 apache24 2.4.68 HEADERS
+www/apache24 apache24 2.4.68 HEARTBEAT
+www/apache24 apache24 2.4.68 HEARTMONITOR
+www/apache24 apache24 2.4.68 HTTP2
+www/apache24 apache24 2.4.68 IDENT
+www/apache24 apache24 2.4.68 IMAGEMAP
+www/apache24 apache24 2.4.68 INCLUDE
+www/apache24 apache24 2.4.68 INFO
+www/apache24 apache24 2.4.68 IPV4_MAPPED
+www/apache24 apache24 2.4.68 LBMETHOD_BYBUSYNESS
+www/apache24 apache24 2.4.68 LBMETHOD_BYREQUESTS
+www/apache24 apache24 2.4.68 LBMETHOD_BYTRAFFIC
+www/apache24 apache24 2.4.68 LBMETHOD_HEARTBEAT
+www/apache24 apache24 2.4.68 LDAP
+www/apache24 apache24 2.4.68 LOGIO
+www/apache24 apache24 2.4.68 LOG_DEBUG
+www/apache24 apache24 2.4.68 LOG_FORENSIC
+www/apache24 apache24 2.4.68 LUA
+www/apache24 apache24 2.4.68 LUAJIT
+www/apache24 apache24 2.4.68 MACRO
+www/apache24 apache24 2.4.68 MD
+www/apache24 apache24 2.4.68 MIME
+www/apache24 apache24 2.4.68 MIME_MAGIC
+www/apache24 apache24 2.4.68 MPM_EVENT
+www/apache24 apache24 2.4.68 MPM_PREFORK
+www/apache24 apache24 2.4.68 MPM_SHARED
+www/apache24 apache24 2.4.68 MPM_WORKER
+www/apache24 apache24 2.4.68 NEGOTIATION
+www/apache24 apache24 2.4.68 OPTIONAL_FN_EXPORT
+www/apache24 apache24 2.4.68 OPTIONAL_FN_IMPORT
+www/apache24 apache24 2.4.68 OPTIONAL_HOOK_EXPORT
+www/apache24 apache24 2.4.68 OPTIONAL_HOOK_IMPORT
+www/apache24 apache24 2.4.68 PROXY
+www/apache24 apache24 2.4.68 PROXY_AJP
+www/apache24 apache24 2.4.68 PROXY_BALANCER
+www/apache24 apache24 2.4.68 PROXY_CONNECT
+www/apache24 apache24 2.4.68 PROXY_EXPRESS
+www/apache24 apache24 2.4.68 PROXY_FCGI
+www/apache24 apache24 2.4.68 PROXY_FDPASS
+www/apache24 apache24 2.4.68 PROXY_FTP
+www/apache24 apache24 2.4.68 PROXY_HCHECK
+www/apache24 apache24 2.4.68 PROXY_HTML
+www/apache24 apache24 2.4.68 PROXY_HTTP
+www/apache24 apache24 2.4.68 PROXY_HTTP2
+www/apache24 apache24 2.4.68 PROXY_SCGI
+www/apache24 apache24 2.4.68 PROXY_UWSGI
+www/apache24 apache24 2.4.68 PROXY_WSTUNNEL
+www/apache24 apache24 2.4.68 RATELIMIT
+www/apache24 apache24 2.4.68 REFLECTOR
+www/apache24 apache24 2.4.68 REMOTEIP
+www/apache24 apache24 2.4.68 REQTIMEOUT
+www/apache24 apache24 2.4.68 REQUEST
+www/apache24 apache24 2.4.68 REWRITE
+www/apache24 apache24 2.4.68 SED
+www/apache24 apache24 2.4.68 SESSION
+www/apache24 apache24 2.4.68 SESSION_COOKIE
+www/apache24 apache24 2.4.68 SESSION_CRYPTO
+www/apache24 apache24 2.4.68 SESSION_DBD
+www/apache24 apache24 2.4.68 SETENVIF
+www/apache24 apache24 2.4.68 SLOTMEM_PLAIN
+www/apache24 apache24 2.4.68 SLOTMEM_SHM
+www/apache24 apache24 2.4.68 SOCACHE_DBM
+www/apache24 apache24 2.4.68 SOCACHE_DC
+www/apache24 apache24 2.4.68 SOCACHE_MEMCACHE
+www/apache24 apache24 2.4.68 SOCACHE_REDIS
+www/apache24 apache24 2.4.68 SOCACHE_SHMCB
+www/apache24 apache24 2.4.68 SPELING
+www/apache24 apache24 2.4.68 SSL
+www/apache24 apache24 2.4.68 STATUS
+www/apache24 apache24 2.4.68 SUBSTITUTE
+www/apache24 apache24 2.4.68 SUEXEC
+www/apache24 apache24 2.4.68 SUEXEC_SYSLOG
+www/apache24 apache24 2.4.68 UNIQUE_ID
+www/apache24 apache24 2.4.68 USERDIR
+www/apache24 apache24 2.4.68 USERTRACK
+www/apache24 apache24 2.4.68 VERSION
+www/apache24 apache24 2.4.68 VHOST_ALIAS
+www/apache24 apache24 2.4.68 WATCHDOG
+www/apache24 apache24 2.4.68 XML2ENC
+devel/apr1 apr 1.7.6.1.6.3 BDB1
+devel/apr1 apr 1.7.6.1.6.3 BDB18
+devel/apr1 apr 1.7.6.1.6.3 BDB5
+devel/apr1 apr 1.7.6.1.6.3 GDBM
+devel/apr1 apr 1.7.6.1.6.3 IPV6
+devel/apr1 apr 1.7.6.1.6.3 LDAP
+devel/apr1 apr 1.7.6.1.6.3 MYSQL
+devel/apr1 apr 1.7.6.1.6.3 NDBM
+devel/apr1 apr 1.7.6.1.6.3 NSS
+devel/apr1 apr 1.7.6.1.6.3 ODBC
+devel/apr1 apr 1.7.6.1.6.3 PGSQL
+devel/apr1 apr 1.7.6.1.6.3 SQLITE
+devel/apr1 apr 1.7.6.1.6.3 SSL
+devel/autoconf autoconf 2.73 INFO
+devel/autoconf-switch autoconf-switch 20220527 
+devel/automake automake 1.18.1 DOCS
+net/avahi-app avahi-app 0.8_6 
+shells/bash bash 5.3.15 DOCS
+shells/bash bash 5.3.15 FDESCFS
+shells/bash bash 5.3.15 HELP
+shells/bash bash 5.3.15 NLS
+shells/bash bash 5.3.15 PORTS_READLINE
+shells/bash bash 5.3.15 STATIC
+shells/bash bash 5.3.15 SYSBASHRC
+shells/bash bash 5.3.15 SYSLOG
+dns/bind-tools bind-tools 9.20.27 DNSTAP
+dns/bind-tools bind-tools 9.20.27 FIXED_RRSET
+dns/bind-tools bind-tools 9.20.27 GSSAPI_BASE
+dns/bind-tools bind-tools 9.20.27 GSSAPI_HEIMDAL
+dns/bind-tools bind-tools 9.20.27 GSSAPI_MIT
+dns/bind-tools bind-tools 9.20.27 GSSAPI_NONE
+dns/bind-tools bind-tools 9.20.27 IDN
+dns/bind-tools bind-tools 9.20.27 LARGE_FILE
+devel/binutils binutils 2.44,1 ELFU
+devel/binutils binutils 2.44,1 INFO
+devel/binutils binutils 2.44,1 RELRO
+devel/bison bison 3.8.2_2,1 DOCS
+devel/bison bison 3.8.2_2,1 EXAMPLES
+devel/bison bison 3.8.2_2,1 NLS
+devel/boost-libs boost-libs 1.89.0_2 DEBUG
+devel/boost-libs boost-libs 1.89.0_2 GIL_EXT
+devel/boost-libs boost-libs 1.89.0_2 ICONV
+devel/boost-libs boost-libs 1.89.0_2 ICU
+devel/boost-libs boost-libs 1.89.0_2 LLVM_FROM_PORTS
+devel/boost-libs boost-libs 1.89.0_2 OPTIMIZED_CFLAGS
+devel/boost-libs boost-libs 1.89.0_2 ZSTD
+archivers/brotli brotli 1.2.0,1 STATIC
+devel/bsddialog bsddialog 1.1 NCURSES
+devel/bsddialog bsddialog 1.1 SLANG
+graphics/cairo cairo 1.18.2,3 DOCS
+graphics/cairo cairo 1.18.2,3 GLIB
+graphics/cairo cairo 1.18.2,3 X11
+devel/cmake-core cmake-core 3.31.12_3 DOCS
+print/cups cups 2.4.19_1 AVAHI
+print/cups cups 2.4.19_1 DBUS
+print/cups cups 2.4.19_1 DOCS
+print/cups cups 2.4.19_1 GNUTLS
+print/cups cups 2.4.19_1 IPPTOOL
+print/cups cups 2.4.19_1 LIBPAPER
+print/cups cups 2.4.19_1 NLS
+print/cups cups 2.4.19_1 OPENSSL
+print/cups cups 2.4.19_1 X11
+ftp/curl curl 8.21.0 ALTSVC
+ftp/curl curl 8.21.0 BROTLI
+ftp/curl curl 8.21.0 CARES
+ftp/curl curl 8.21.0 COOKIES
+ftp/curl curl 8.21.0 DEBUG
+ftp/curl curl 8.21.0 DICT
+ftp/curl curl 8.21.0 DOCS
+ftp/curl curl 8.21.0 EXAMPLES
+ftp/curl curl 8.21.0 FTP
+ftp/curl curl 8.21.0 GNUTLS
+ftp/curl curl 8.21.0 GOPHER
+ftp/curl curl 8.21.0 GSSAPI_BASE
+ftp/curl curl 8.21.0 GSSAPI_MIT
+ftp/curl curl 8.21.0 GSSAPI_NONE
+ftp/curl curl 8.21.0 HTTP
+ftp/curl curl 8.21.0 HTTP2
+ftp/curl curl 8.21.0 IDN
+ftp/curl curl 8.21.0 IMAP
+ftp/curl curl 8.21.0 IPFS
+ftp/curl curl 8.21.0 IPV6
+ftp/curl curl 8.21.0 LDAP
+ftp/curl curl 8.21.0 LDAPS
+ftp/curl curl 8.21.0 LIBSSH
+ftp/curl curl 8.21.0 LIBSSH2
+ftp/curl curl 8.21.0 LIBUV
+ftp/curl curl 8.21.0 MQTT
+ftp/curl curl 8.21.0 NTLM
+ftp/curl curl 8.21.0 OPENSSL
+ftp/curl curl 8.21.0 POP3
+ftp/curl curl 8.21.0 PROXY
+ftp/curl curl 8.21.0 PSL
+ftp/curl curl 8.21.0 RTSP
+ftp/curl curl 8.21.0 SMB
+ftp/curl curl 8.21.0 SMTP
+ftp/curl curl 8.21.0 STATIC
+ftp/curl curl 8.21.0 TELNET
+ftp/curl curl 8.21.0 TFTP
+ftp/curl curl 8.21.0 THREADED_RESOLVER
+ftp/curl curl 8.21.0 TLS_SRP
+ftp/curl curl 8.21.0 WEBSOCKET
+ftp/curl curl 8.21.0 WOLFSSL
+ftp/curl curl 8.21.0 ZSTD
+security/cyrus-sasl2 cyrus-sasl 2.1.28_6 ALWAYSTRUE
+security/cyrus-sasl2 cyrus-sasl 2.1.28_6 ANONYMOUS
+security/cyrus-sasl2 cyrus-sasl 2.1.28_6 AUTHDAEMOND
+security/cyrus-sasl2 cyrus-sasl 2.1.28_6 BDB
+security/cyrus-sasl2 cyrus-sasl 2.1.28_6 BDB1
+security/cyrus-sasl2 cyrus-sasl 2.1.28_6 CRAM
+security/cyrus-sasl2 cyrus-sasl 2.1.28_6 DIGEST
+security/cyrus-sasl2 cyrus-sasl 2.1.28_6 DOCS
+security/cyrus-sasl2 cyrus-sasl 2.1.28_6 GDBM
+security/cyrus-sasl2 cyrus-sasl 2.1.28_6 KEEP_DB_OPEN
+security/cyrus-sasl2 cyrus-sasl 2.1.28_6 LMDB
+security/cyrus-sasl2 cyrus-sasl 2.1.28_6 LOGIN
+security/cyrus-sasl2 cyrus-sasl 2.1.28_6 NTLM
+security/cyrus-sasl2 cyrus-sasl 2.1.28_6 OBSOLETE_CRAM_ATTR
+security/cyrus-sasl2 cyrus-sasl 2.1.28_6 OBSOLETE_DIGEST_ATTR
+security/cyrus-sasl2 cyrus-sasl 2.1.28_6 OPIE
+security/cyrus-sasl2 cyrus-sasl 2.1.28_6 OTP
+security/cyrus-sasl2 cyrus-sasl 2.1.28_6 PLAIN
+security/cyrus-sasl2 cyrus-sasl 2.1.28_6 SASLDB_IN_VAR
+security/cyrus-sasl2 cyrus-sasl 2.1.28_6 SCRAM
+multimedia/dav1d dav1d 1.5.4 SDL
+multimedia/dav1d dav1d 1.5.4 TEST
+multimedia/dav1d dav1d 1.5.4 XXHASH
+devel/dbus dbus 1.16.2_4,1 EXAMPLES
+devel/dbus dbus 1.16.2_4,1 MANPAGES
+devel/dbus dbus 1.16.2_4,1 X11
+devel/dbus-glib dbus-glib 0.114 DOCS
+textproc/diffutils diffutils 3.12 NLS
+textproc/expat2 expat 2.8.2 DOCS
+textproc/expat2 expat 2.8.2 STATIC
+textproc/expat2 expat 2.8.2 TEST
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 ALSA
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 AMR_NB
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 AMR_WB
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 AOM
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 ARIBB24
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 ASM
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 ASS
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 BS2B
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 CACA
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 CDIO
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 CODEC2
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 DAV1D
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 DC1394
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 DEBUG
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 DOCS
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 DRM
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 DVD
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 FDK_AAC
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 FLITE
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 FONTCONFIG
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 FREETYPE
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 FREI0R
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 FRIBIDI
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 GCRYPT
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 GLSLANG
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 GME
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 GMP
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 GNUTLS
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 GPL3
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 GSM
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 HARFBUZZ
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 ICONV
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 ILBC
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 JACK
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 JXL
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 KVAZAAR
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 LADSPA
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 LAME
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 LCMS2
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 LENSFUN
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 LIBBLURAY
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 LIBPLACEBO
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 LIBRSVG2
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 LIBXML2
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 LTO
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 LV2
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 MFX
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 MODPLUG
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 MYSOFA
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 NETWORK
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 NONFREE
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 NVENC
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 OPENAL
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 OPENCL
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 OPENGL
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 OPENH264
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 OPENJPEG
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 OPENMPT
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 OPENSSL
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 OPTIMIZED_CFLAGS
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 OPUS
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 POCKETSPHINX
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 PULSEAUDIO
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 RABBITMQ
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 RAV1E
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 RIST
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 RTCPU
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 RUBBERBAND
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 SDL
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 SHADERC
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 SMB
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 SNAPPY
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 SNDIO
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 SOXR
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 SPEEX
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 SRT
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 SSH
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 SVTAV1
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 TENSORFLOW
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 TESSERACT
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 THEORA
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 TWOLAME
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 V4L
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 VAAPI
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 VAPOURSYNTH
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 VDPAU
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 VIDSTAB
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 VMAF
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 VORBIS
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 VO_AMRWBENC
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 VPL
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 VPX
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 VULKAN
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 VVENC
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 WEBP
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 X264
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 X265
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 XCB
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 XVID
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 XVIDEO
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 ZIMG
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 ZMQ
+multimedia/ffmpeg ffmpeg 8.1.2_1,1 ZVBI
+math/fftw3 fftw3 3.3.10_5 G77_WRAPPERS
+math/fftw3 fftw3 3.3.10_5 OPENMP
+math/fftw3 fftw3 3.3.10_5 OPENMPI
+math/fftw3 fftw3 3.3.10_5 OPTIMIZED_CFLAGS
+math/fftw3 fftw3 3.3.10_5 SIMD
+x11-fonts/fontconfig fontconfig 2.17.1,1 BITMAPS
+x11-fonts/fontconfig fontconfig 2.17.1,1 DOCS
+x11-fonts/fontconfig fontconfig 2.17.1,1 HINTING_FULL
+x11-fonts/fontconfig fontconfig 2.17.1,1 HINTING_MEDIUM
+x11-fonts/fontconfig fontconfig 2.17.1,1 HINTING_NONE
+x11-fonts/fontconfig fontconfig 2.17.1,1 HINTING_SLIGHT
+x11-fonts/fontconfig fontconfig 2.17.1,1 NLS
+x11-fonts/fontconfig fontconfig 2.17.1,1 TEST
+print/freetype2 freetype2 2.14.3 BROTLI
+print/freetype2 freetype2 2.14.3 DEBUG
+print/freetype2 freetype2 2.14.3 DOCS
+print/freetype2 freetype2 2.14.3 LONG_PCF_NAMES
+print/freetype2 freetype2 2.14.3 PNG
+print/freetype2 freetype2 2.14.3 SUBPIXEL_RENDERING
+print/freetype2 freetype2 2.14.3 TABLE_VALIDATION
+converters/fribidi fribidi 1.0.16 OPTIMIZED_CFLAGS
+converters/fribidi fribidi 1.0.16 TEST
+devel/fstrm fstrm 0.6.1_1 DOCS
+devel/fstrm fstrm 0.6.1_1 DOXYGEN
+lang/gcc14 gcc14 14.2.0_6 GRAPHITE
+lang/gcc14 gcc14 14.2.0_6 LTO_BOOTSTRAP
+lang/gcc14 gcc14 14.2.0_6 MULTILIB
+lang/gcc14 gcc14 14.2.0_6 STANDARD_BOOTSTRAP
+databases/gdbm gdbm 1.26 COMPAT
+databases/gdbm gdbm 1.26 NLS
+graphics/gdk-pixbuf2 gdk-pixbuf2 2.44.1 DOCS
+graphics/gdk-pixbuf2 gdk-pixbuf2 2.44.1 GIF
+graphics/gdk-pixbuf2 gdk-pixbuf2 2.44.1 JPEG
+graphics/gdk-pixbuf2 gdk-pixbuf2 2.44.1 MANPAGES
+graphics/gdk-pixbuf2 gdk-pixbuf2 2.44.1 PNG
+graphics/gdk-pixbuf2 gdk-pixbuf2 2.44.1 TIFF
+devel/gettext-runtime gettext-runtime 1.0_1 DOCS
+devel/gettext-tools gettext-tools 1.0 DOCS
+devel/gettext-tools gettext-tools 1.0 EXAMPLES
+devel/gettext-tools gettext-tools 1.0 THREADS
+print/ghostscript10 ghostscript10 10.07.1 CUPS
+print/ghostscript10 ghostscript10 10.07.1 IJS
+print/ghostscript10 ghostscript10 10.07.1 TESSERACT
+print/ghostscript10 ghostscript10 10.07.1 X11
+graphics/giflib giflib 6.1.3 DOCS
+devel/git git 2.54.0 CONTRIB
+devel/git git 2.54.0 CURL
+devel/git git 2.54.0 DOCS
+devel/git git 2.54.0 GITWEB
+devel/git git 2.54.0 ICONV
+devel/git git 2.54.0 NLS
+devel/git git 2.54.0 PCRE2
+devel/git git 2.54.0 PERL
+devel/git git 2.54.0 SEND_EMAIL
+devel/git git 2.54.0 SUBTREE
+devel/glib20 glib 2.88.3,2 DOCS
+devel/glib20 glib 2.88.3,2 MANPAGES
+devel/glib20 glib 2.88.3,2 NLS
+devel/glib20 glib 2.88.3,2 TEST
+devel/glib20 glib-bootstrap 2.88.3,2 
+devel/gmake gmake 4.4.1 NLS
+math/gmp gmp 6.3.0 CPU_OPTS
+math/gmp gmp 6.3.0 INFO
+sysutils/gnome_subr gnome_subr 1.0 
+security/gnutls gnutls 3.8.13 DANE
+security/gnutls gnutls 3.8.13 EXAMPLES
+security/gnutls gnutls 3.8.13 IDN
+security/gnutls gnutls 3.8.13 KTLS
+security/gnutls gnutls 3.8.13 MAN3
+security/gnutls gnutls 3.8.13 NLS
+security/gnutls gnutls 3.8.13 P11KIT
+security/gnutls gnutls 3.8.13 SRP
+devel/gobject-introspection gobject-introspection-bootstrap 1.86.0,1 
+devel/gperf gperf 3.3 
+graphics/graphite2 graphite2 1.3.15 
+textproc/groff groff 1.24.1_1 DOCS
+textproc/groff groff 1.24.1_1 EXAMPLES
+textproc/groff groff 1.24.1_1 UCHARDET
+print/gsfonts gsfonts 8.11_8 DOCS
+print/harfbuzz harfbuzz 14.2.1 DOCS
+misc/help2man help2man 1.49.3_1 NLS
+devel/highway highway 1.4.0 
+sysutils/htop htop 3.5.3 LSOF
+misc/hwdata hwdata 0.409,1 
+devel/icu icu 76.1,1 
+print/indexinfo indexinfo 0.3.1_1 
+devel/jansson jansson 2.15.1_1 
+graphics/jbig2dec jbig2dec 0.20_1 PNG
+graphics/jbigkit jbigkit 2.1_3 DOCS
+graphics/jpeg-turbo jpeg-turbo 3.1.4.1 DOCS
+devel/jsoncpp jsoncpp 1.9.8 
+audio/lame lame 3.100_5 DOCS
+graphics/lcms2 lcms2 2.19.1 DOCS
+graphics/lcms2 lcms2 2.19.1 JPEGICC
+graphics/lcms2 lcms2 2.19.1 TIFFICC
+graphics/lerc lerc 4.2.0 
+x11/libICE libICE 1.1.2,1 
+x11/libSM libSM 1.2.6,1 
+x11/libX11 libX11 1.8.13_1,1 
+x11/libXScrnSaver libXScrnSaver 1.2.4_1 
+x11/libXau libXau 1.0.12 
+x11/libXcursor libXcursor 1.2.3 
+x11/libXdamage libXdamage 1.1.7 
+x11/libXdmcp libXdmcp 1.1.5 
+x11/libXext libXext 1.3.7,1 
+x11/libXfixes libXfixes 6.0.1 
+x11-fonts/libXft libXft 2.3.8 
+x11/libXi libXi 1.8.3,1 
+x11/libXrandr libXrandr 1.5.5 
+x11/libXrender libXrender 0.9.12 
+x11-toolkits/libXt libXt 1.3.1,1 
+x11/libXv libXv 1.0.13,1 
+x11/libXxf86vm libXxf86vm 1.1.7 
+security/libargon2 libargon2 20190702_1 
+multimedia/libass libass 0.17.5 ASM
+multimedia/libass libass 0.17.5 UNIBREAK
+multimedia/libbluray libbluray 1.4.1,1 JAVA
+devel/libcbor libcbor 0.14.0 
+devel/libdaemon libdaemon 0.14_1 
+devel/libdatrie libdatrie 0.2.14_1 
+archivers/libdeflate libdeflate 1.26 DOCS
+sysutils/libdisplay-info libdisplay-info 0.3.0 
+graphics/libdrm libdrm 2.4.133,1 TESTS
+multimedia/libdvdnav libdvdnav 7.0.0 DOCS
+multimedia/libdvdread libdvdread 7.0.0 DOCS
+multimedia/libdvdread libdvdread 7.0.0 DVDCSS_DLOPEN
+multimedia/libdvdread libdvdread 7.0.0 DVDCSS_LINK
+devel/libedit libedit 3.1.20260512,1 
+devel/libepoll-shim libepoll-shim 0.0.20240608 
+devel/libevent libevent 2.1.13 OPENSSL
+devel/libevent libevent 2.1.13 THREADS
+devel/libffi libffi 3.6.0 
+security/libfido2 libfido2 1.17.0 DOCS
+x11-fonts/libfontenc libfontenc 1.1.9 
+graphics/gd libgd 2.3.3_13,1 AVIF
+graphics/gd libgd 2.3.3_13,1 FONTCONFIG
+graphics/gd libgd 2.3.3_13,1 FREETYPE
+graphics/gd libgd 2.3.3_13,1 HEIF
+graphics/gd libgd 2.3.3_13,1 ICONV
+graphics/gd libgd 2.3.3_13,1 JPEG
+graphics/gd libgd 2.3.3_13,1 LIQ
+graphics/gd libgd 2.3.3_13,1 PNG
+graphics/gd libgd 2.3.3_13,1 RAQM
+graphics/gd libgd 2.3.3_13,1 THREADS
+graphics/gd libgd 2.3.3_13,1 TIFF
+graphics/gd libgd 2.3.3_13,1 WEBP
+graphics/gd libgd 2.3.3_13,1 XPM
+graphics/libglvnd libglvnd 1.7.0 X11
+graphics/libheif libheif 1.22.2_1 AOM
+graphics/libheif libheif 1.22.2_1 DAV1D
+graphics/libheif libheif 1.22.2_1 EXAMPLES
+graphics/libheif libheif 1.22.2_1 FFMPEG
+graphics/libheif libheif 1.22.2_1 JPEG
+graphics/libheif libheif 1.22.2_1 LIBDE265
+graphics/libheif libheif 1.22.2_1 OPENH264
+graphics/libheif libheif 1.22.2_1 OPENJPEG
+graphics/libheif libheif 1.22.2_1 OPENJPH
+graphics/libheif libheif 1.22.2_1 RAV1E
+graphics/libheif libheif 1.22.2_1 SVTAV1
+graphics/libheif libheif 1.22.2_1 X265
+converters/libiconv libiconv 1.18_1 DOCS
+converters/libiconv libiconv 1.18_1 ENCODINGS
+dns/libidn libidn 1.44 DOCS
+dns/libidn libidn 1.44 NLS
+dns/libidn2 libidn2 2.3.8 
+devel/libinotify libinotify 20240724_3 
+graphics/libjxl libjxl 0.12.0 GIF
+graphics/libjxl libjxl 0.12.0 JPEG
+graphics/libjxl libjxl 0.12.0 LCMS2
+graphics/libjxl libjxl 0.12.0 LTO
+graphics/libjxl libjxl 0.12.0 MANPAGES
+graphics/libjxl libjxl 0.12.0 OPENEXR
+graphics/libjxl libjxl 0.12.0 PIXBUF
+graphics/libjxl libjxl 0.12.0 PNG
+graphics/liblqr-1 liblqr-1 0.4.2 EXAMPLES
+graphics/liblqr-1 liblqr-1 0.4.2 HTMLDOCS
+devel/libltdl libltdl 2.5.4 
+archivers/liblz4 liblz4 1.10.0_2,1 TEST
+www/libnghttp2 libnghttp2 1.69.0 
+audio/libogg libogg 1.3.6,4 DOCS
+print/libpaper libpaper 1.1.28_1 
+devel/libpciaccess libpciaccess 0.19 
+graphics/libplacebo libplacebo 7.360.1 GLSLANG
+graphics/libplacebo libplacebo 7.360.1 LCMS2
+graphics/libplacebo libplacebo 7.360.1 LIBUNWIND
+graphics/libplacebo libplacebo 7.360.1 OPENGL
+graphics/libplacebo libplacebo 7.360.1 SHADERC
+graphics/libplacebo libplacebo 7.360.1 TEST
+graphics/libplacebo libplacebo 7.360.1 VULKAN
+graphics/libplacebo libplacebo 7.360.1 XXHASH
+dns/libpsl libpsl 0.22.0 ICU
+dns/libpsl libpsl 0.22.0 IDN
+dns/libpsl libpsl 0.22.0 IDN2
+graphics/libraw libraw 0.21.5_1 DOCS
+graphics/libraw libraw 0.21.5_1 EXAMPLES
+graphics/libraw libraw 0.21.5_1 JASPER
+graphics/libraw libraw 0.21.5_1 JPEG
+graphics/libraw libraw 0.21.5_1 LCMS2
+graphics/libraw libraw 0.21.5_1 OPENMP
+graphics/libraw libraw 0.21.5_1 OPTIMIZED_CFLAGS
+graphics/libraw libraw 0.21.5_1 RPIRAW
+graphics/libraw libraw 0.21.5_1 X3F
+graphics/librsvg2-rust librsvg2-rust 2.62.3 DOCS
+graphics/librsvg2-rust librsvg2-rust 2.62.3 VAPI
+devel/libslang2 libslang2 2.3.3_2 DOCS
+devel/libslang2 libslang2 2.3.3_2 ICONV
+devel/libslang2 libslang2 2.3.3_2 ONIG
+devel/libslang2 libslang2 2.3.3_2 PCRE
+devel/libslang2 libslang2 2.3.3_2 PNG
+security/libssh2 libssh2 1.11.1_1,3 GCRYPT
+security/libssh2 libssh2 1.11.1_1,3 OPENSSL
+security/libssh2 libssh2 1.11.1_1,3 STATIC
+security/libssh2 libssh2 1.11.1_1,3 TRACE
+security/libtasn1 libtasn1 4.21.0 DOCS
+devel/libtextstyle libtextstyle 1.0 DOCS
+devel/libthai libthai 0.1.30 
+devel/libtool libtool 2.5.4_1 
+devel/libudev-devd libudev-devd 0.6.0 GPL
+multimedia/libudfread libudfread 1.2.0 
+textproc/libunibreak libunibreak 7.0,1 
+devel/libunistring libunistring 1.4.2 DOCS
+devel/libunwind libunwind 20250904 
+sysutils/liburcu liburcu 0.15.3_1 DOCS
+devel/libuv libuv 1.52.1 
+multimedia/libv4l libv4l 1.23.0_5 
+multimedia/libva libva 2.24.1 WAYLAND
+multimedia/libva libva 2.24.1 X11
+multimedia/libvdpau libvdpau 1.5 
+audio/libvorbis libvorbis 1.3.7_2,3 DOCS
+multimedia/libvpx libvpx 1.16.0 
+graphics/libwmf libwmf-nox11 0.2.15 
+multimedia/libx264 libx264 0.164.3095 ASM
+multimedia/libx264 libx264 0.164.3095 DEBUG
+multimedia/libx264 libx264 0.164.3095 OPENCL
+multimedia/libx264 libx264 0.164.3095 PGO
+x11/libxcb libxcb 1.17.0 DOCS
+x11/libxkbcommon libxkbcommon 1.13.2 EVDEV
+x11/libxkbcommon libxkbcommon 1.13.2 WAYLAND
+x11/libxkbcommon libxkbcommon 1.13.2 X11
+textproc/libxml2 libxml2 2.15.4 HTTP
+textproc/libxml2 libxml2 2.15.4 ICU
+textproc/libxml2 libxml2 2.15.4 MANPAGES
+textproc/libxml2 libxml2 2.15.4 READLINE
+textproc/libxml2 libxml2 2.15.4 STATIC
+textproc/libxml2 libxml2 2.15.4 THREAD_ALLOC
+textproc/libxml2 libxml2 2.15.4 ZLIB
+x11/libxshmfence libxshmfence 1.3.3 
+archivers/libzip libzip 1.11.4 
+devel/llvm19 llvm19 19.1.7_4 BE_AMDGPU
+devel/llvm19 llvm19 19.1.7_4 BE_FREEBSD
+devel/llvm19 llvm19 19.1.7_4 BE_NATIVE
+devel/llvm19 llvm19 19.1.7_4 BE_STANDARD
+devel/llvm19 llvm19 19.1.7_4 BE_WASM
+devel/llvm19 llvm19 19.1.7_4 CLANG
+devel/llvm19 llvm19 19.1.7_4 COMPILER_RT
+devel/llvm19 llvm19 19.1.7_4 DOCS
+devel/llvm19 llvm19 19.1.7_4 EXTRAS
+devel/llvm19 llvm19 19.1.7_4 FLANG
+devel/llvm19 llvm19 19.1.7_4 GOLD
+devel/llvm19 llvm19 19.1.7_4 LIT
+devel/llvm19 llvm19 19.1.7_4 LLD
+devel/llvm19 llvm19 19.1.7_4 LLDB
+devel/llvm19 llvm19 19.1.7_4 MLIR
+devel/llvm19 llvm19 19.1.7_4 OPENMP
+devel/llvm19 llvm19 19.1.7_4 POLLY
+devel/llvm19 llvm19 19.1.7_4 PYCLANG
+devel/llvm19 llvm19 19.1.7_4 STATIC_LIBS
+lang/lua53 lua53 5.3.6_1 APICHECK
+lang/lua53 lua53 5.3.6_1 ASSERT
+lang/lua53 lua53 5.3.6_1 DOCS
+lang/lua53 lua53 5.3.6_1 EDITNONE
+lang/lua53 lua53 5.3.6_1 LIBEDIT
+lang/lua53 lua53 5.3.6_1 LIBEDIT_DL
+lang/lua53 lua53 5.3.6_1 READLINE
+archivers/lzo2 lzo2 2.10_2 DOCS
+archivers/lzo2 lzo2 2.10_2 EXAMPLES
+devel/m4 m4 1.4.21,1 EXAMPLES
+devel/m4 m4 1.4.21,1 INFO
+devel/m4 m4 1.4.21,1 LIBSIGSEGV
+devel/m4 m4 1.4.21,1 NLS
+misc/mc mc 4.8.32 ASPELL
+misc/mc mc 4.8.32 DOCS
+misc/mc mc 4.8.32 EDITOR
+misc/mc mc 4.8.32 EXTATTR
+misc/mc mc 4.8.32 ICONV
+misc/mc mc 4.8.32 NCURSES
+misc/mc mc 4.8.32 NLS
+misc/mc mc 4.8.32 PCRE2
+misc/mc mc 4.8.32 SFTP
+misc/mc mc 4.8.32 SLANG
+misc/mc mc 4.8.32 SUBSHELL
+misc/mc mc 4.8.32 X11
+graphics/mesa-libs mesa-libs 26.1.3 WAYLAND
+graphics/mesa-libs mesa-libs 26.1.3 X11
+graphics/mesa-libs mesa-libs 26.1.3 ZSTD
+devel/meson meson 1.10.2_1,1 
+x11-fonts/mkfontscale mkfontscale 1.2.4 
+www/mod_php83 mod_php83 8.3.33 AP2FILTER
+www/mod_php83 mod_php83 8.3.33 DEBUG
+www/mod_php83 mod_php83 8.3.33 DTRACE
+www/mod_php83 mod_php83 8.3.33 IPV6
+www/mod_php83 mod_php83 8.3.33 LINKTHR
+www/mod_php83 mod_php83 8.3.33 MYSQLND
+www/mod_php83 mod_php83 8.3.33 NOASLR
+www/mod_php83 mod_php83 8.3.33 PCRE
+www/mod_php83 mod_php83 8.3.33 PHPDBG
+www/mod_php83 mod_php83 8.3.33 ZTS
+math/mpc mpc 1.4.1 
+math/mpdecimal mpdecimal 4.0.1 
+math/mpfr mpfr 4.2.2,1 DOCS
+math/mpfr mpfr 4.2.2,1 INFO
+devel/muon muon 0.6.0 
+databases/mysql84-client mysql84-client 8.4.11 SASLCLIENT
+databases/mysql84-server mysql84-server 8.4.11_3 ARCHIVE
+databases/mysql84-server mysql84-server 8.4.11_3 BLACKHOLE
+databases/mysql84-server mysql84-server 8.4.11_3 EXAMPLE
+databases/mysql84-server mysql84-server 8.4.11_3 FEDERATED
+databases/mysql84-server mysql84-server 8.4.11_3 INNOBASE
+databases/mysql84-server mysql84-server 8.4.11_3 PARTITION
+databases/mysql84-server mysql84-server 8.4.11_3 PERFSCHEMA
+databases/mysql84-server mysql84-server 8.4.11_3 PERFSCHM
+devel/nasm nasm 2.16.03,2 DOCS
+security/nettle nettle 3.10.2 DOCS
+security/nettle nettle 3.10.2 EXAMPLES
+devel/ninja ninja 1.13.2,4 BASH
+devel/ninja ninja 1.13.2,4 DOCS
+devel/ninja ninja 1.13.2,4 ZSH
+devel/oniguruma oniguruma 6.9.10 DOCS
+devel/oniguruma oniguruma 6.9.10 EXAMPLES
+math/openblas openblas 0.3.33,2 AVX
+math/openblas openblas 0.3.33,2 AVX2
+math/openblas openblas 0.3.33,2 AVX512
+math/openblas openblas 0.3.33,2 DYNAMIC_ARCH
+math/openblas openblas 0.3.33,2 INTERFACE64
+math/openblas openblas 0.3.33,2 OPENMP
+graphics/openexr openexr 3.4.15 DOCS
+graphics/openexr openexr 3.4.15 EXAMPLES
+multimedia/openh264 openh264 2.6.0,2 DEBUG
+multimedia/openh264 openh264 2.6.0,2 PLUGINS
+multimedia/openh264 openh264 2.6.0,2 TEST
+graphics/openjpeg openjpeg 2.5.4_2 
+graphics/openjph openjph 0.30.1 
+net/openldap26-client openldap26-client 2.6.13 DEBUG
+net/openldap26-client openldap26-client 2.6.13 DOCS
+net/openldap26-client openldap26-client 2.6.13 FETCH
+net/openldap26-client openldap26-client 2.6.13 GSSAPI
+audio/opus opus 1.6.1 
+security/p11-kit p11-kit 0.26.2 DOCS
+security/p11-kit p11-kit 0.26.2 MANPAGES
+security/p11-kit p11-kit 0.26.2 TEST
+security/p5-Authen-SASL p5-Authen-SASL 2.1900 KERBEROS
+security/p5-Crypt-URandom p5-Crypt-URandom 0.54 
+security/p5-Digest-HMAC p5-Digest-HMAC 1.05 
+lang/p5-Error p5-Error 0.17030 
+security/p5-IO-Socket-SSL p5-IO-Socket-SSL 2.099 CERTS
+security/p5-IO-Socket-SSL p5-IO-Socket-SSL 2.099 EXAMPLES
+security/p5-IO-Socket-SSL p5-IO-Socket-SSL 2.099 IDN
+devel/p5-Locale-gettext p5-Locale-gettext 1.07 
+devel/p5-Locale-libintl p5-Locale-libintl 1.37 NLS
+converters/p5-MIME-Base32 p5-MIME-Base32 1.303 
+converters/p5-MIME-Base64 p5-MIME-Base64 3.16 
+www/p5-Mozilla-CA p5-Mozilla-CA 20260813 
+security/p5-Net-SSLeay p5-Net-SSLeay 1.94 EXAMPLES
+converters/p5-Text-Unidecode p5-Text-Unidecode 1.30 
+net/p5-URI p5-URI 5.34 
+textproc/p5-Unicode-EastAsianWidth p5-Unicode-EastAsianWidth 12.0 
+mail/panda-cclient panda-cclient 20130621_3 IPV6
+mail/panda-cclient panda-cclient 20130621_3 MBX_DEFAULT
+mail/panda-cclient panda-cclient 20130621_3 SSL
+mail/panda-cclient panda-cclient 20130621_3 SSL_AND_PLAINTEXT
+x11-toolkits/pango pango 1.57.1 DOCS
+x11-toolkits/pango pango 1.57.1 LANG_TH
+x11-toolkits/pango pango 1.57.1 MANPAGES
+x11-toolkits/pango pango 1.57.1 X11
+devel/pcre pcre 8.45_4 DOCS
+devel/pcre pcre 8.45_4 JIT
+devel/pcre pcre 8.45_4 LIBEDIT
+devel/pcre pcre 8.45_4 MAN3
+devel/pcre pcre 8.45_4 READLINE
+devel/pcre pcre 8.45_4 STACK_RECURSION
+devel/pcre2 pcre2 10.47_1 DOCS
+devel/pcre2 pcre2 10.47_1 LIBBZ2
+devel/pcre2 pcre2 10.47_1 LIBEDIT
+devel/pcre2 pcre2 10.47_1 LIBZ
+devel/pcre2 pcre2 10.47_1 READLINE
+devel/pcre2 pcre2 10.47_1 STATIC
+lang/perl5.42 perl5 5.42.3 DEBUG
+lang/perl5.42 perl5 5.42.3 DOT_INC
+lang/perl5.42 perl5 5.42.3 DTRACE
+lang/perl5.42 perl5 5.42.3 GDBM
+lang/perl5.42 perl5 5.42.3 MULTIPLICITY
+lang/perl5.42 perl5 5.42.3 PERL_64BITINT
+lang/perl5.42 perl5 5.42.3 PERL_MALLOC
+lang/perl5.42 perl5 5.42.3 SITECUSTOMIZE
+lang/php83 php83 8.3.33 CGI
+lang/php83 php83 8.3.33 CLI
+lang/php83 php83 8.3.33 DEBUG
+lang/php83 php83 8.3.33 DTRACE
+lang/php83 php83 8.3.33 EMBED
+lang/php83 php83 8.3.33 FPM
+lang/php83 php83 8.3.33 IPV6
+lang/php83 php83 8.3.33 LINKTHR
+lang/php83 php83 8.3.33 MYSQLND
+lang/php83 php83 8.3.33 NOASLR
+lang/php83 php83 8.3.33 PCRE
+lang/php83 php83 8.3.33 PHPDBG
+lang/php83 php83 8.3.33 ZTS
+math/php83-bcmath php83-bcmath 8.3.33 
+archivers/php83-bz2 php83-bz2 8.3.33 
+misc/php83-calendar php83-calendar 8.3.33 
+textproc/php83-ctype php83-ctype 8.3.33 
+ftp/php83-curl php83-curl 8.3.33 
+textproc/php83-dom php83-dom 8.3.33 
+graphics/php83-exif php83-exif 8.3.33 
+lang/php83-extensions php83-extensions 1.0 BCMATH
+lang/php83-extensions php83-extensions 1.0 BZ2
+lang/php83-extensions php83-extensions 1.0 CALENDAR
+lang/php83-extensions php83-extensions 1.0 CTYPE
+lang/php83-extensions php83-extensions 1.0 CURL
+lang/php83-extensions php83-extensions 1.0 DBA
+lang/php83-extensions php83-extensions 1.0 DOM
+lang/php83-extensions php83-extensions 1.0 ENCHANT
+lang/php83-extensions php83-extensions 1.0 EXIF
+lang/php83-extensions php83-extensions 1.0 FFI
+lang/php83-extensions php83-extensions 1.0 FILEINFO
+lang/php83-extensions php83-extensions 1.0 FILTER
+lang/php83-extensions php83-extensions 1.0 FTP
+lang/php83-extensions php83-extensions 1.0 GD
+lang/php83-extensions php83-extensions 1.0 GETTEXT
+lang/php83-extensions php83-extensions 1.0 GMP
+lang/php83-extensions php83-extensions 1.0 ICONV
+lang/php83-extensions php83-extensions 1.0 IMAP
+lang/php83-extensions php83-extensions 1.0 INTL
+lang/php83-extensions php83-extensions 1.0 LDAP
+lang/php83-extensions php83-extensions 1.0 MBSTRING
+lang/php83-extensions php83-extensions 1.0 MYSQLI
+lang/php83-extensions php83-extensions 1.0 ODBC
+lang/php83-extensions php83-extensions 1.0 OPCACHE
+lang/php83-extensions php83-extensions 1.0 PCNTL
+lang/php83-extensions php83-extensions 1.0 PDO
+lang/php83-extensions php83-extensions 1.0 PDO_DBLIB
+lang/php83-extensions php83-extensions 1.0 PDO_FIREBIRD
+lang/php83-extensions php83-extensions 1.0 PDO_MYSQL
+lang/php83-extensions php83-extensions 1.0 PDO_ODBC
+lang/php83-extensions php83-extensions 1.0 PDO_PGSQL
+lang/php83-extensions php83-extensions 1.0 PDO_SQLITE
+lang/php83-extensions php83-extensions 1.0 PGSQL
+lang/php83-extensions php83-extensions 1.0 PHAR
+lang/php83-extensions php83-extensions 1.0 POSIX
+lang/php83-extensions php83-extensions 1.0 PSPELL
+lang/php83-extensions php83-extensions 1.0 READLINE
+lang/php83-extensions php83-extensions 1.0 SESSION
+lang/php83-extensions php83-extensions 1.0 SHMOP
+lang/php83-extensions php83-extensions 1.0 SIMPLEXML
+lang/php83-extensions php83-extensions 1.0 SNMP
+lang/php83-extensions php83-extensions 1.0 SOAP
+lang/php83-extensions php83-extensions 1.0 SOCKETS
+lang/php83-extensions php83-extensions 1.0 SODIUM
+lang/php83-extensions php83-extensions 1.0 SQLITE3
+lang/php83-extensions php83-extensions 1.0 SYSVMSG
+lang/php83-extensions php83-extensions 1.0 SYSVSEM
+lang/php83-extensions php83-extensions 1.0 SYSVSHM
+lang/php83-extensions php83-extensions 1.0 TIDY
+lang/php83-extensions php83-extensions 1.0 TOKENIZER
+lang/php83-extensions php83-extensions 1.0 XML
+lang/php83-extensions php83-extensions 1.0 XMLREADER
+lang/php83-extensions php83-extensions 1.0 XMLWRITER
+lang/php83-extensions php83-extensions 1.0 XSL
+lang/php83-extensions php83-extensions 1.0 ZIP
+lang/php83-extensions php83-extensions 1.0 ZLIB
+sysutils/php83-fileinfo php83-fileinfo 8.3.33 
+security/php83-filter php83-filter 8.3.33 
+graphics/php83-gd php83-gd 8.3.33 JIS
+graphics/php83-gd php83-gd 8.3.33 WEBP
+graphics/php83-gd php83-gd 8.3.33 X11
+devel/php83-gettext php83-gettext 8.3.33 
+converters/php83-iconv php83-iconv 8.3.33 
+mail/php83-imap php83-imap 8.3.33 
+devel/php83-intl php83-intl 8.3.33 
+converters/php83-mbstring php83-mbstring 8.3.33 REGEX
+databases/php83-mysqli php83-mysqli 8.3.33 
+www/php83-opcache php83-opcache 8.3.33 
+databases/php83-pdo php83-pdo 8.3.33 
+databases/php83-pdo_mysql php83-pdo_mysql 8.3.33 MYSQLND
+databases/php83-pdo_sqlite php83-pdo_sqlite 8.3.33 
+graphics/pecl-imagick php83-pecl-imagick 3.8.1 
+archivers/php83-phar php83-phar 8.3.33 
+sysutils/php83-posix php83-posix 8.3.33 
+www/php83-session php83-session 8.3.33 
+textproc/php83-simplexml php83-simplexml 8.3.33 
+databases/php83-sqlite3 php83-sqlite3 8.3.33 
+devel/php83-tokenizer php83-tokenizer 8.3.33 
+textproc/php83-xml php83-xml 8.3.33 
+textproc/php83-xmlreader php83-xmlreader 8.3.33 
+textproc/php83-xmlwriter php83-xmlwriter 8.3.33 
+archivers/php83-zip php83-zip 8.3.33 
+x11/pixman pixman 0.46.4 OPENMP
+x11/pixman pixman 0.46.4 TEST
+ports-mgmt/pkg pkg 2.7.5 DOCS
+devel/pkgconf pkgconf 3.0.5,1 DOCS
+graphics/png png 1.6.58 APNG
+graphics/png png 1.6.58 SIMD
+graphics/poppler-data poppler-data 0.4.12 
+ports-mgmt/portconfig portconfig 0.6.2_2 NCURSES
+ports-mgmt/portconfig portconfig 0.6.2_2 SLANG
+devel/protobuf protobuf 29.6,1 
+devel/protobuf-c protobuf-c 1.5.1_4 DOCS
+devel/protobuf-c protobuf-c 1.5.1_4 DOXYGEN
+print/psutils psutils 1.17_6 
+devel/py-babel py312-Babel 2.18.0 DOCS
+devel/py-Jinja2 py312-Jinja2 3.1.6 BABEL
+devel/py-Jinja2 py312-Jinja2 3.1.6 EXAMPLES
+devel/boost-python-libs py312-boost-libs 1.89.0 DEBUG
+devel/boost-python-libs py312-boost-libs 1.89.0 OPTIMIZED_CFLAGS
+devel/py-build py312-build 1.5.1 
+devel/py-calver py312-calver 2025.10.20 
+textproc/py-docutils py312-docutils 0.21.2,1 PYGMENTS
+devel/py-flit-core py312-flit-core 3.12.0 
+textproc/py-gi-docgen py312-gi-docgen 2026.1 
+devel/py-hatchling py312-hatchling 1.32.0 
+devel/py-installer py312-installer 1.0.1 
+textproc/py-markdown py312-markdown 3.10.3 
+textproc/py-markupsafe py312-markupsafe 3.0.3 
+math/py-numpy py312-numpy 2.4.6_1,1 BLIS
+math/py-numpy py312-numpy 2.4.6_1,1 DOCS
+math/py-numpy py312-numpy 2.4.6_1,1 FLEXIBLAS
+math/py-numpy py312-numpy 2.4.6_1,1 MIN
+math/py-numpy py312-numpy 2.4.6_1,1 NATIVE
+math/py-numpy py312-numpy 2.4.6_1,1 NETLIB
+math/py-numpy py312-numpy 2.4.6_1,1 NONE
+math/py-numpy py312-numpy 2.4.6_1,1 OPENBLAS
+devel/py-packaging py312-packaging 26.3 
+devel/py-pathspec py312-pathspec 1.1.1 
+devel/py-pluggy py312-pluggy 1.6.0 
+devel/py-poetry-core py312-poetry-core 2.4.1 
+textproc/py-pygments py312-pygments 2.21.0 
+devel/py-pyproject-hooks py312-pyproject-hooks 1.2.0 
+devel/py-setuptools py312-setuptools 63.1.0_3 
+devel/py-setuptools-scm py312-setuptools-scm 9.2.2 
+textproc/py-smartypants py312-smartypants 2.0.2 
+textproc/py-toml py312-toml 0.10.2_1 
+textproc/py-tomlkit py312-tomlkit 0.15.1 
+devel/py-trove-classifiers py312-trove-classifiers 2026.6.1.19 
+textproc/py-typogrify py312-typogrify 2.1.0 
+devel/py-wheel py312-wheel 0.48.0 
+devel/py-wheel044 py312-wheel044 0.44.0_1 
+lang/python312 python312 3.12.14 DEBUG
+lang/python312 python312 3.12.14 FNV
+lang/python312 python312 3.12.14 IPV6
+lang/python312 python312 3.12.14 LIBMPDEC
+lang/python312 python312 3.12.14 LTO
+lang/python312 python312 3.12.14 NLS
+lang/python312 python312 3.12.14 PYMALLOC
+lang/python312 python312 3.12.14 SIPHASH
+devel/re2c re2c 4.5.1 EXAMPLES
+devel/readline readline 8.3.3 BRACKETEDPASTE
+devel/readline readline 8.3.3 DOCS
+security/rhash rhash 1.4.6 DOCS
+security/rhash rhash 1.4.6 NLS
+devel/samurai samurai 1.3 
+sysutils/screen screen 5.0.1_6 INFO
+sysutils/screen screen 5.0.1_6 MULTIUSER
+sysutils/screen screen 5.0.1_6 NCURSES_BASE
+sysutils/screen screen 5.0.1_6 NCURSES_DEFAULT
+sysutils/screen screen 5.0.1_6 NCURSES_PORT
+sysutils/screen screen 5.0.1_6 NOSOCKETDIR
+sysutils/screen screen 5.0.1_6 SYSTEM_SCREENRC
+devel/sdl20 sdl2 2.32.10_2 ALSA
+devel/sdl20 sdl2 2.32.10_2 CSD
+devel/sdl20 sdl2 2.32.10_2 DBUS
+devel/sdl20 sdl2 2.32.10_2 FCITX
+devel/sdl20 sdl2 2.32.10_2 HIDAPI
+devel/sdl20 sdl2 2.32.10_2 IBUS
+devel/sdl20 sdl2 2.32.10_2 JACK
+devel/sdl20 sdl2 2.32.10_2 JOYSTICK
+devel/sdl20 sdl2 2.32.10_2 KMSDRM
+devel/sdl20 sdl2 2.32.10_2 NAS
+devel/sdl20 sdl2 2.32.10_2 OPENGL
+devel/sdl20 sdl2 2.32.10_2 OPENGLES
+devel/sdl20 sdl2 2.32.10_2 OSS
+devel/sdl20 sdl2 2.32.10_2 PIPEWIRE
+devel/sdl20 sdl2 2.32.10_2 PULSEAUDIO
+devel/sdl20 sdl2 2.32.10_2 SAMPLERATE
+devel/sdl20 sdl2 2.32.10_2 SNDIO
+devel/sdl20 sdl2 2.32.10_2 UDEV
+devel/sdl20 sdl2 2.32.10_2 VULKAN
+devel/sdl20 sdl2 2.32.10_2 WAYLAND
+devel/sdl20 sdl2 2.32.10_2 X11
+graphics/shaderc shaderc 2026.2_1 DOCS
+misc/shared-mime-info shared-mime-info 2.4_2 
+devel/spirv-llvm-translator spirv-llvm-translator-llvm19 19.1.20 
+graphics/spirv-tools spirv-tools 2026.2 DOCS
+databases/sqlite3 sqlite3 3.53.4,1 ARMOR
+databases/sqlite3 sqlite3 3.53.4,1 DBPAGE
+databases/sqlite3 sqlite3 3.53.4,1 DBSTAT
+databases/sqlite3 sqlite3 3.53.4,1 DIRECT_READ
+databases/sqlite3 sqlite3 3.53.4,1 DQS
+databases/sqlite3 sqlite3 3.53.4,1 EXAMPLES
+databases/sqlite3 sqlite3 3.53.4,1 EXTENSION
+databases/sqlite3 sqlite3 3.53.4,1 FTS3_TOKEN
+databases/sqlite3 sqlite3 3.53.4,1 FTS4
+databases/sqlite3 sqlite3 3.53.4,1 FTS5
+databases/sqlite3 sqlite3 3.53.4,1 GEOPOLY
+databases/sqlite3 sqlite3 3.53.4,1 ICU
+databases/sqlite3 sqlite3 3.53.4,1 LIBEDIT
+databases/sqlite3 sqlite3 3.53.4,1 LIKENOTBLOB
+databases/sqlite3 sqlite3 3.53.4,1 MEMMAN
+databases/sqlite3 sqlite3 3.53.4,1 METADATA
+databases/sqlite3 sqlite3 3.53.4,1 NORMALIZE
+databases/sqlite3 sqlite3 3.53.4,1 NULL_TRIM
+databases/sqlite3 sqlite3 3.53.4,1 OFFSET
+databases/sqlite3 sqlite3 3.53.4,1 RBU
+databases/sqlite3 sqlite3 3.53.4,1 READLINE
+databases/sqlite3 sqlite3 3.53.4,1 RTREE
+databases/sqlite3 sqlite3 3.53.4,1 RTREE_INT
+databases/sqlite3 sqlite3 3.53.4,1 SECURE_DELETE
+databases/sqlite3 sqlite3 3.53.4,1 SESSION
+databases/sqlite3 sqlite3 3.53.4,1 SORT_REF
+databases/sqlite3 sqlite3 3.53.4,1 SOUNDEX
+databases/sqlite3 sqlite3 3.53.4,1 STAT3
+databases/sqlite3 sqlite3 3.53.4,1 STAT4
+databases/sqlite3 sqlite3 3.53.4,1 STATIC
+databases/sqlite3 sqlite3 3.53.4,1 STMT
+databases/sqlite3 sqlite3 3.53.4,1 TCL
+databases/sqlite3 sqlite3 3.53.4,1 THREADS
+databases/sqlite3 sqlite3 3.53.4,1 TRUSTED_SCHEMA
+databases/sqlite3 sqlite3 3.53.4,1 TS0
+databases/sqlite3 sqlite3 3.53.4,1 TS1
+databases/sqlite3 sqlite3 3.53.4,1 TS2
+databases/sqlite3 sqlite3 3.53.4,1 TS3
+databases/sqlite3 sqlite3 3.53.4,1 UNICODE61
+databases/sqlite3 sqlite3 3.53.4,1 UNKNOWN_SQL
+databases/sqlite3 sqlite3 3.53.4,1 UNLOCK_NOTIFY
+databases/sqlite3 sqlite3 3.53.4,1 UPDATE_LIMIT
+databases/sqlite3 sqlite3 3.53.4,1 URI
+databases/sqlite3 sqlite3 3.53.4,1 URI_AUTHORITY
+www/srt srt 1.5.5 GNUTLS
+www/srt srt 1.5.5 OPENSSL
+security/sudo sudo 1.9.17p2_2 AUDIT
+security/sudo sudo 1.9.17p2_2 DISABLE_AUTH
+security/sudo sudo 1.9.17p2_2 DISABLE_ROOT_SUDO
+security/sudo sudo 1.9.17p2_2 DOCS
+security/sudo sudo 1.9.17p2_2 EXAMPLES
+security/sudo sudo 1.9.17p2_2 GSSAPI_BASE
+security/sudo sudo 1.9.17p2_2 GSSAPI_HEIMDAL
+security/sudo sudo 1.9.17p2_2 GSSAPI_MIT
+security/sudo sudo 1.9.17p2_2 INSULTS
+security/sudo sudo 1.9.17p2_2 LDAP
+security/sudo sudo 1.9.17p2_2 NLS
+security/sudo sudo 1.9.17p2_2 NOARGS_SHELL
+security/sudo sudo 1.9.17p2_2 OPIE
+security/sudo sudo 1.9.17p2_2 PAM
+security/sudo sudo 1.9.17p2_2 PYTHON
+security/sudo sudo 1.9.17p2_2 SSL
+multimedia/svt-av1 svt-av1 4.1.0 LTO
+lang/tcl86 tcl86 8.6.18_1 DEBUG
+lang/tcl86 tcl86 8.6.18_1 DTRACE
+lang/tcl86 tcl86 8.6.18_1 TCLMAN
+lang/tcl86 tcl86 8.6.18_1 THREADS
+lang/tcl86 tcl86 8.6.18_1 TZDATA
+print/texinfo texinfo 7.3_1,1 NLS
+graphics/tiff tiff 4.7.2 DOCS
+textproc/uchardet uchardet 0.0.8_1 
+x11-fonts/urw-base35-fonts urw-base35-fonts 20200910 
+multimedia/vmaf vmaf 3.2.0 
+graphics/vulkan-loader vulkan-loader 1.4.356 WAYLAND
+graphics/vulkan-loader vulkan-loader 1.4.356 XCB
+graphics/vulkan-loader vulkan-loader 1.4.356 XLIB
+graphics/wayland wayland 1.25.0 
+graphics/webp webp 1.6.0 IMGCONV
+graphics/webp webp 1.6.0 X11
+multimedia/x265 x265 4.1 DEBUG
+multimedia/x265 x265 4.1 HI10P
+multimedia/x265 x265 4.1 HI12P
+multimedia/x265 x265 4.1 HI8P
+multimedia/x265 x265 4.1 OPTIMIZED_FLAGS
+multimedia/x265 x265 4.1 SVTHEVC
+multimedia/x265 x265 4.1 VMAF
+x11/xkeyboard-config xkeyboard-config 2.48 ETERSOFT
+x11/xkeyboard-config xkeyboard-config 2.48 NLS
+x11/xkeyboard-config xkeyboard-config 2.48 X11
+x11/xorgproto xorgproto 2025.1 DOCS
+devel/xxhash xxhash 0.8.3 
+archivers/zip zip 3.0_6 DOCS
+archivers/zstd zstd 1.5.7_2 LZ4
+archivers/zstd zstd 1.5.7_2 OPTIMIZED_CFLAGS
+FreeBSD:14:amd64
+ls: /usr/local/etc/pkg: Нет такого файла или каталога
+ls: /usr/local/etc/pkg.d: Нет такого файла или каталога
+/etc/pkg:
+total 6
+drwxr-xr-x   2 root wheel   3  9 сент. 08:40 .
+drwxr-xr-x  30 root wheel 108 14 дек.  15:42 ..
+-rw-r--r--   1 root wheel 635  9 сент. 08:40 FreeBSD.conf
+#
+# To disable this repository, instead of modifying or removing this file,
+# create a /usr/local/etc/pkg/repos/FreeBSD.conf file:
+#
+#   mkdir -p /usr/local/etc/pkg/repos
+#   echo "FreeBSD: { enabled: no }" > /usr/local/etc/pkg/repos/FreeBSD.conf
+#
+
+FreeBSD: {
+  url: "pkg+https://pkg.FreeBSD.org/${ABI}/quarterly",
+  mirror_type: "srv",
+  signature_type: "fingerprints",
+  fingerprints: "/usr/share/keys/pkg",
+  enabled: yes
+}
+FreeBSD-kmods: {
+  url: "pkg+https://pkg.FreeBSD.org/${ABI}/kmods_quarterly_${VERSION_MINOR}",
+  mirror_type: "srv",
+  signature_type: "fingerprints",
+  fingerprints: "/usr/share/keys/pkg",
+  enabled: yes
+}
+total 11
+drwxr-xr-x  15 root wheel 15  2 окт.  10:50 .
+drwxr-xr-x  17 root wheel 20 14 дек.  15:42 ..
+drwxr-xr-x   2 root wheel  2  2 окт.  10:50 databases_mysql84-server
+drwxr-xr-x   2 root wheel  3  9 сент. 11:40 graphics_gd
+drwxr-xr-x   2 root wheel  3  9 сент. 13:09 graphics_ImageMagick7
+drwxr-xr-x   2 root wheel  3  9 сент. 11:48 graphics_php83-gd
+drwxr-xr-x   2 root wheel  3  9 сент. 11:10 lang_php83
+drwxr-xr-x   2 root wheel  3  9 сент. 11:13 lang_php83-extensions
+drwxr-xr-x   2 root wheel  3  9 сент. 12:01 lang_php84
+drwxr-xr-x   2 root wheel  3  9 сент. 12:08 lang_php84-extensions
+drwxr-xr-x   2 root wheel  3  9 сент. 09:33 misc_mc
+drwxr-xr-x   2 root wheel  3  9 сент. 11:02 www_apache24
+drwxr-xr-x   2 root wheel  2  9 сент. 12:46 www_mod_fastcgi
+drwxr-xr-x   2 root wheel  3  9 сент. 12:58 www_mod_php83
+drwxr-xr-x   2 root wheel  3  9 сент. 12:45 www_mod_php84
+ALLOW_UNSUPPORTED_SYSTEM=yes
+BATCH=yes
+DISABLE_VULNERABILITIES=yes
+
+total 7886
+drwxr-xr-x   7 root wheel       12  9 сент. 09:25 .
+drwxr-xr-x  71 root wheel       84  9 сент. 11:44 ..
+-rw-r--r--   1 root wheel      254  9 сент. 09:25 config
+-rw-r--r--   1 root wheel       73  9 сент. 09:14 description
+-rw-r--r--   1 root wheel       21  9 сент. 09:25 HEAD
+drwxr-xr-x   2 root wheel       16  9 сент. 09:14 hooks
+-rw-r--r--   1 root wheel 19963206  9 сент. 09:25 index
+drwxr-xr-x   2 root wheel        3  9 сент. 09:14 info
+drwxr-xr-x   3 root wheel        4  9 сент. 09:25 logs
+drwxr-xr-x   4 root wheel        4  9 сент. 09:14 objects
+-rw-r--r--   1 root wheel    15780  9 сент. 09:25 packed-refs
+drwxr-xr-x   5 root wheel        5  9 сент. 09:25 refs
+60b638008946a5c6bd7cfe7a10ba93639a04e673
+total 3
+drwxr-xr-x   2 root wheel  2  9 сент. 08:34 .
+drwxr-xr-x  15 root wheel 15  9 сент. 13:42 ..
+
+========== PORTS OPTIONS FILES (/var/db/ports) ==========
+--- /var/db/ports/graphics_gd/
+# This file is auto-generated by 'make config'.
+# Options for libgd-2.3.3_13,1
+_OPTIONS_READ=libgd-2.3.3_13,1
+_FILE_COMPLETE_OPTIONS_LIST=PNG JPEG WEBP TIFF XPM HEIF AVIF LIQ FREETYPE FONTCONFIG RAQM ICONV THREADS
+OPTIONS_FILE_SET+=PNG
+OPTIONS_FILE_SET+=JPEG
+OPTIONS_FILE_SET+=WEBP
+OPTIONS_FILE_SET+=TIFF
+OPTIONS_FILE_UNSET+=XPM
+OPTIONS_FILE_UNSET+=HEIF
+OPTIONS_FILE_UNSET+=AVIF
+OPTIONS_FILE_UNSET+=LIQ
+OPTIONS_FILE_SET+=FREETYPE
+OPTIONS_FILE_UNSET+=FONTCONFIG
+OPTIONS_FILE_UNSET+=RAQM
+OPTIONS_FILE_SET+=ICONV
+OPTIONS_FILE_SET+=THREADS
+--- /var/db/ports/graphics_ImageMagick7/
+# This file is auto-generated by 'make config'.
+# Options for ImageMagick7-nox11-7.1.2.25_2
+_OPTIONS_READ=ImageMagick7-nox11-7.1.2.25_2
+_FILE_COMPLETE_OPTIONS_LIST=16BIT_PIXEL BZIP2 DJVU DOCS FFMPEG FFTW FLIF FONTCONFIG FPX FREETYPE GRAPHVIZ GSLIB HDRI HEIF JBIG JPEG JPEG2000 JXL LCMS2 LQR LZMA MODULES OPENEXR OPENMP PDF PERL PNG RAW THREADS TIFF WEBP WMF
+OPTIONS_FILE_SET+=16BIT_PIXEL
+OPTIONS_FILE_SET+=BZIP2
+OPTIONS_FILE_UNSET+=DJVU
+OPTIONS_FILE_SET+=DOCS
+OPTIONS_FILE_UNSET+=FFMPEG
+OPTIONS_FILE_SET+=FFTW
+OPTIONS_FILE_UNSET+=FLIF
+OPTIONS_FILE_UNSET+=FONTCONFIG
+OPTIONS_FILE_UNSET+=FPX
+OPTIONS_FILE_SET+=FREETYPE
+OPTIONS_FILE_UNSET+=GRAPHVIZ
+OPTIONS_FILE_UNSET+=GSLIB
+OPTIONS_FILE_SET+=HDRI
+OPTIONS_FILE_SET+=HEIF
+OPTIONS_FILE_SET+=JBIG
+OPTIONS_FILE_SET+=JPEG
+OPTIONS_FILE_SET+=JPEG2000
+OPTIONS_FILE_SET+=JXL
+OPTIONS_FILE_SET+=LCMS2
+OPTIONS_FILE_SET+=LQR
+OPTIONS_FILE_SET+=LZMA
+OPTIONS_FILE_SET+=MODULES
+OPTIONS_FILE_SET+=OPENEXR
+OPTIONS_FILE_UNSET+=OPENMP
+OPTIONS_FILE_SET+=PDF
+OPTIONS_FILE_UNSET+=PERL
+OPTIONS_FILE_SET+=PNG
+OPTIONS_FILE_SET+=RAW
+OPTIONS_FILE_SET+=THREADS
+OPTIONS_FILE_SET+=TIFF
+OPTIONS_FILE_SET+=WEBP
+OPTIONS_FILE_UNSET+=WMF
+--- /var/db/ports/graphics_php83-gd/
+# This file is auto-generated by 'make config'.
+# Options for php83-gd-8.3.33
+_OPTIONS_READ=php83-gd-8.3.33
+_FILE_COMPLETE_OPTIONS_LIST=JIS WEBP X11
+OPTIONS_FILE_UNSET+=JIS
+OPTIONS_FILE_UNSET+=WEBP
+OPTIONS_FILE_UNSET+=X11
+--- /var/db/ports/lang_php83-extensions/
+# This file is auto-generated by 'make config'.
+# Options for php83-extensions-1.0
+_OPTIONS_READ=php83-extensions-1.0
+_FILE_COMPLETE_OPTIONS_LIST=BCMATH BZ2 CALENDAR CTYPE CURL DBA DOM ENCHANT EXIF FFI FILEINFO FILTER FTP GD GETTEXT GMP ICONV IMAP INTL LDAP MBSTRING MYSQLI ODBC OPCACHE PCNTL PDO PDO_DBLIB PDO_FIREBIRD PDO_MYSQL PDO_ODBC PDO_PGSQL PDO_SQLITE PGSQL PHAR POSIX PSPELL READLINE SESSION SHMOP SIMPLEXML SNMP SOAP SOCKETS SODIUM SQLITE3 SYSVMSG SYSVSEM SYSVSHM TIDY TOKENIZER XML XMLREADER XMLWRITER XSL ZIP ZLIB
+OPTIONS_FILE_SET+=BCMATH
+OPTIONS_FILE_SET+=BZ2
+OPTIONS_FILE_SET+=CALENDAR
+OPTIONS_FILE_SET+=CTYPE
+OPTIONS_FILE_SET+=CURL
+OPTIONS_FILE_UNSET+=DBA
+OPTIONS_FILE_SET+=DOM
+OPTIONS_FILE_UNSET+=ENCHANT
+OPTIONS_FILE_SET+=EXIF
+OPTIONS_FILE_UNSET+=FFI
+OPTIONS_FILE_SET+=FILEINFO
+OPTIONS_FILE_SET+=FILTER
+OPTIONS_FILE_UNSET+=FTP
+OPTIONS_FILE_SET+=GD
+OPTIONS_FILE_SET+=GETTEXT
+OPTIONS_FILE_UNSET+=GMP
+OPTIONS_FILE_SET+=ICONV
+OPTIONS_FILE_SET+=IMAP
+OPTIONS_FILE_SET+=INTL
+OPTIONS_FILE_UNSET+=LDAP
+OPTIONS_FILE_SET+=MBSTRING
+OPTIONS_FILE_SET+=MYSQLI
+OPTIONS_FILE_UNSET+=ODBC
+OPTIONS_FILE_SET+=OPCACHE
+OPTIONS_FILE_UNSET+=PCNTL
+OPTIONS_FILE_SET+=PDO
+OPTIONS_FILE_UNSET+=PDO_DBLIB
+OPTIONS_FILE_UNSET+=PDO_FIREBIRD
+OPTIONS_FILE_SET+=PDO_MYSQL
+OPTIONS_FILE_UNSET+=PDO_ODBC
+OPTIONS_FILE_UNSET+=PDO_PGSQL
+OPTIONS_FILE_SET+=PDO_SQLITE
+OPTIONS_FILE_UNSET+=PGSQL
+OPTIONS_FILE_SET+=PHAR
+OPTIONS_FILE_SET+=POSIX
+OPTIONS_FILE_UNSET+=PSPELL
+OPTIONS_FILE_UNSET+=READLINE
+OPTIONS_FILE_SET+=SESSION
+OPTIONS_FILE_UNSET+=SHMOP
+OPTIONS_FILE_SET+=SIMPLEXML
+OPTIONS_FILE_UNSET+=SNMP
+OPTIONS_FILE_UNSET+=SOAP
+OPTIONS_FILE_UNSET+=SOCKETS
+OPTIONS_FILE_UNSET+=SODIUM
+OPTIONS_FILE_SET+=SQLITE3
+OPTIONS_FILE_UNSET+=SYSVMSG
+OPTIONS_FILE_UNSET+=SYSVSEM
+OPTIONS_FILE_UNSET+=SYSVSHM
+OPTIONS_FILE_UNSET+=TIDY
+OPTIONS_FILE_SET+=TOKENIZER
+OPTIONS_FILE_SET+=XML
+OPTIONS_FILE_SET+=XMLREADER
+OPTIONS_FILE_SET+=XMLWRITER
+OPTIONS_FILE_UNSET+=XSL
+OPTIONS_FILE_SET+=ZIP
+OPTIONS_FILE_UNSET+=ZLIB
+--- /var/db/ports/lang_php83/
+# This file is auto-generated by 'make config'.
+# Options for php83-8.3.33
+_OPTIONS_READ=php83-8.3.33
+_FILE_COMPLETE_OPTIONS_LIST=CGI CLI DEBUG DTRACE EMBED FPM IPV6 LINKTHR  MYSQLND NOASLR PCRE PHPDBG ZTS
+OPTIONS_FILE_SET+=CGI
+OPTIONS_FILE_SET+=CLI
+OPTIONS_FILE_UNSET+=DEBUG
+OPTIONS_FILE_SET+=DTRACE
+OPTIONS_FILE_SET+=EMBED
+OPTIONS_FILE_SET+=FPM
+OPTIONS_FILE_SET+=IPV6
+OPTIONS_FILE_SET+=LINKTHR
+OPTIONS_FILE_SET+=MYSQLND
+OPTIONS_FILE_UNSET+=NOASLR
+OPTIONS_FILE_SET+=PCRE
+OPTIONS_FILE_UNSET+=PHPDBG
+OPTIONS_FILE_SET+=ZTS
+--- /var/db/ports/lang_php84-extensions/
+# This file is auto-generated by 'make config'.
+# Options for php84-extensions-1.0
+_OPTIONS_READ=php84-extensions-1.0
+_FILE_COMPLETE_OPTIONS_LIST=BCMATH BZ2 CALENDAR CTYPE CURL DBA DOM ENCHANT EXIF FFI FILEINFO FILTER FTP GD GETTEXT GMP ICONV INTL LDAP MBSTRING MYSQLI ODBC OPCACHE PCNTL PDO PDO_DBLIB PDO_FIREBIRD PDO_MYSQL PDO_ODBC PDO_PGSQL PDO_SQLITE PGSQL PHAR POSIX READLINE SESSION SHMOP SIMPLEXML SNMP SOAP SOCKETS SODIUM SQLITE3 SYSVMSG SYSVSEM SYSVSHM TIDY TOKENIZER XML XMLREADER XMLWRITER XSL ZIP ZLIB
+OPTIONS_FILE_UNSET+=BCMATH
+OPTIONS_FILE_SET+=BZ2
+OPTIONS_FILE_SET+=CALENDAR
+OPTIONS_FILE_SET+=CTYPE
+OPTIONS_FILE_SET+=CURL
+OPTIONS_FILE_UNSET+=DBA
+OPTIONS_FILE_SET+=DOM
+OPTIONS_FILE_UNSET+=ENCHANT
+OPTIONS_FILE_SET+=EXIF
+OPTIONS_FILE_UNSET+=FFI
+OPTIONS_FILE_SET+=FILEINFO
+OPTIONS_FILE_SET+=FILTER
+OPTIONS_FILE_UNSET+=FTP
+OPTIONS_FILE_SET+=GD
+OPTIONS_FILE_SET+=GETTEXT
+OPTIONS_FILE_UNSET+=GMP
+OPTIONS_FILE_SET+=ICONV
+OPTIONS_FILE_SET+=INTL
+OPTIONS_FILE_UNSET+=LDAP
+OPTIONS_FILE_SET+=MBSTRING
+OPTIONS_FILE_SET+=MYSQLI
+OPTIONS_FILE_UNSET+=ODBC
+OPTIONS_FILE_SET+=OPCACHE
+OPTIONS_FILE_UNSET+=PCNTL
+OPTIONS_FILE_SET+=PDO
+OPTIONS_FILE_UNSET+=PDO_DBLIB
+OPTIONS_FILE_UNSET+=PDO_FIREBIRD
+OPTIONS_FILE_SET+=PDO_MYSQL
+OPTIONS_FILE_UNSET+=PDO_ODBC
+OPTIONS_FILE_UNSET+=PDO_PGSQL
+OPTIONS_FILE_SET+=PDO_SQLITE
+OPTIONS_FILE_UNSET+=PGSQL
+OPTIONS_FILE_SET+=PHAR
+OPTIONS_FILE_SET+=POSIX
+OPTIONS_FILE_UNSET+=READLINE
+OPTIONS_FILE_SET+=SESSION
+OPTIONS_FILE_UNSET+=SHMOP
+OPTIONS_FILE_SET+=SIMPLEXML
+OPTIONS_FILE_UNSET+=SNMP
+OPTIONS_FILE_UNSET+=SOAP
+OPTIONS_FILE_UNSET+=SOCKETS
+OPTIONS_FILE_UNSET+=SODIUM
+OPTIONS_FILE_SET+=SQLITE3
+OPTIONS_FILE_UNSET+=SYSVMSG
+OPTIONS_FILE_UNSET+=SYSVSEM
+OPTIONS_FILE_UNSET+=SYSVSHM
+OPTIONS_FILE_UNSET+=TIDY
+OPTIONS_FILE_SET+=TOKENIZER
+OPTIONS_FILE_SET+=XML
+OPTIONS_FILE_SET+=XMLREADER
+OPTIONS_FILE_SET+=XMLWRITER
+OPTIONS_FILE_UNSET+=XSL
+OPTIONS_FILE_SET+=ZIP
+OPTIONS_FILE_UNSET+=ZLIB
+--- /var/db/ports/lang_php84/
+# This file is auto-generated by 'make config'.
+# Options for php84-8.4.25
+_OPTIONS_READ=php84-8.4.25
+_FILE_COMPLETE_OPTIONS_LIST=CGI CLI DEBUG DTRACE EMBED FPM IPV6 LINKTHR  MYSQLND NOASLR PCRE PHPDBG ZTS
+OPTIONS_FILE_SET+=CGI
+OPTIONS_FILE_SET+=CLI
+OPTIONS_FILE_UNSET+=DEBUG
+OPTIONS_FILE_SET+=DTRACE
+OPTIONS_FILE_SET+=EMBED
+OPTIONS_FILE_SET+=FPM
+OPTIONS_FILE_SET+=IPV6
+OPTIONS_FILE_SET+=LINKTHR
+OPTIONS_FILE_SET+=MYSQLND
+OPTIONS_FILE_UNSET+=NOASLR
+OPTIONS_FILE_SET+=PCRE
+OPTIONS_FILE_UNSET+=PHPDBG
+OPTIONS_FILE_SET+=ZTS
+--- /var/db/ports/misc_mc/
+# This file is auto-generated by 'make config'.
+# Options for mc-4.8.32
+_OPTIONS_READ=mc-4.8.32
+_FILE_COMPLETE_OPTIONS_LIST=ASPELL DOCS EDITOR EXTATTR ICONV NLS PCRE2 SFTP SUBSHELL X11 SLANG NCURSES
+OPTIONS_FILE_UNSET+=ASPELL
+OPTIONS_FILE_SET+=DOCS
+OPTIONS_FILE_SET+=EDITOR
+OPTIONS_FILE_UNSET+=EXTATTR
+OPTIONS_FILE_SET+=ICONV
+OPTIONS_FILE_SET+=NLS
+OPTIONS_FILE_UNSET+=PCRE2
+OPTIONS_FILE_SET+=SFTP
+OPTIONS_FILE_UNSET+=SUBSHELL
+OPTIONS_FILE_UNSET+=X11
+OPTIONS_FILE_SET+=SLANG
+OPTIONS_FILE_UNSET+=NCURSES
+--- /var/db/ports/www_apache24/
+# This file is auto-generated by 'make config'.
+# Options for apache24-2.4.68
+_OPTIONS_READ=apache24-2.4.68
+_FILE_COMPLETE_OPTIONS_LIST=ACCESS_COMPAT ACTIONS ALIAS ALLOWMETHODS ASIS AUTHNZ_FCGI AUTHNZ_LDAP AUTHN_ANON AUTHN_CORE AUTHN_DBD AUTHN_DBM AUTHN_FILE AUTHN_SOCACHE AUTHZ_CORE AUTHZ_DBD AUTHZ_DBM AUTHZ_GROUPFILE AUTHZ_HOST AUTHZ_OWNER AUTHZ_USER AUTH_BASIC AUTH_DIGEST AUTH_FORM AUTOINDEX BROTLI BUFFER CACHE CACHE_DISK CACHE_SOCACHE CERN_META CGI CGID CHARSET_LITE DATA DAV DAV_FS DAV_LOCK DBD DEFLATE DIALUP DIR DOCS DUMPIO ENV EXPIRES EXT_FILTER FILE_CACHE FILTER GDBM HEADERS HEARTBEAT HEARTMONITOR HTTP2 IDENT IMAGEMAP INCLUDE INFO IPV4_MAPPED LBMETHOD_BYBUSYNESS LBMETHOD_BYREQUESTS LBMETHOD_BYTRAFFIC LBMETHOD_HEARTBEAT LDAP LOGIO LOG_DEBUG LOG_FORENSIC LUA LUAJIT MACRO MD MIME MIME_MAGIC NEGOTIATION PROXY RATELIMIT REFLECTOR REMOTEIP REQTIMEOUT REQUEST REWRITE SED SESSION SETENVIF SLOTMEM_PLAIN SLOTMEM_SHM SOCACHE_DBM SOCACHE_DC SOCACHE_MEMCACHE SOCACHE_REDIS SOCACHE_SHMCB SPELING SSL STATUS SUBSTITUTE SUEXEC SUEXEC_SYSLOG UNIQUE_ID USERDIR USERTRACK VERSION VHOST_ALIAS WATCHDOG XML2ENC MPM_PREFORK MPM_WORKER MPM_EVENT MPM_SHARED PROXY_AJP PROXY_BALANCER PROXY_CONNECT PROXY_EXPRESS PROXY_FCGI  PROXY_HTTP2 PROXY_FDPASS PROXY_FTP PROXY_HCHECK PROXY_HTML PROXY_HTTP  PROXY_SCGI PROXY_UWSGI PROXY_WSTUNNEL  SESSION_COOKIE SESSION_CRYPTO SESSION_DBD  BUCKETEER CASE_FILTER CASE_FILTER_IN ECHO EXAMPLE_HOOKS EXAMPLE_IPC  OPTIONAL_FN_EXPORT OPTIONAL_FN_IMPORT OPTIONAL_HOOK_EXPORT  OPTIONAL_HOOK_IMPORT
+OPTIONS_FILE_SET+=ACCESS_COMPAT
+OPTIONS_FILE_SET+=ACTIONS
+OPTIONS_FILE_SET+=ALIAS
+OPTIONS_FILE_SET+=ALLOWMETHODS
+OPTIONS_FILE_SET+=ASIS
+OPTIONS_FILE_SET+=AUTHNZ_FCGI
+OPTIONS_FILE_UNSET+=AUTHNZ_LDAP
+OPTIONS_FILE_SET+=AUTHN_ANON
+OPTIONS_FILE_SET+=AUTHN_CORE
+OPTIONS_FILE_SET+=AUTHN_DBD
+OPTIONS_FILE_SET+=AUTHN_DBM
+OPTIONS_FILE_SET+=AUTHN_FILE
+OPTIONS_FILE_SET+=AUTHN_SOCACHE
+OPTIONS_FILE_SET+=AUTHZ_CORE
+OPTIONS_FILE_SET+=AUTHZ_DBD
+OPTIONS_FILE_SET+=AUTHZ_DBM
+OPTIONS_FILE_SET+=AUTHZ_GROUPFILE
+OPTIONS_FILE_SET+=AUTHZ_HOST
+OPTIONS_FILE_SET+=AUTHZ_OWNER
+OPTIONS_FILE_SET+=AUTHZ_USER
+OPTIONS_FILE_SET+=AUTH_BASIC
+OPTIONS_FILE_SET+=AUTH_DIGEST
+OPTIONS_FILE_SET+=AUTH_FORM
+OPTIONS_FILE_SET+=AUTOINDEX
+OPTIONS_FILE_UNSET+=BROTLI
+OPTIONS_FILE_SET+=BUFFER
+OPTIONS_FILE_SET+=CACHE
+OPTIONS_FILE_SET+=CACHE_DISK
+OPTIONS_FILE_SET+=CACHE_SOCACHE
+OPTIONS_FILE_SET+=CERN_META
+OPTIONS_FILE_SET+=CGI
+OPTIONS_FILE_SET+=CGID
+OPTIONS_FILE_SET+=CHARSET_LITE
+OPTIONS_FILE_SET+=DATA
+OPTIONS_FILE_SET+=DAV
+OPTIONS_FILE_SET+=DAV_FS
+OPTIONS_FILE_SET+=DAV_LOCK
+OPTIONS_FILE_SET+=DBD
+OPTIONS_FILE_SET+=DEFLATE
+OPTIONS_FILE_SET+=DIALUP
+OPTIONS_FILE_SET+=DIR
+OPTIONS_FILE_SET+=DOCS
+OPTIONS_FILE_SET+=DUMPIO
+OPTIONS_FILE_SET+=ENV
+OPTIONS_FILE_SET+=EXPIRES
+OPTIONS_FILE_SET+=EXT_FILTER
+OPTIONS_FILE_SET+=FILE_CACHE
+OPTIONS_FILE_SET+=FILTER
+OPTIONS_FILE_SET+=GDBM
+OPTIONS_FILE_SET+=HEADERS
+OPTIONS_FILE_SET+=HEARTBEAT
+OPTIONS_FILE_SET+=HEARTMONITOR
+OPTIONS_FILE_SET+=HTTP2
+OPTIONS_FILE_UNSET+=IDENT
+OPTIONS_FILE_SET+=IMAGEMAP
+OPTIONS_FILE_SET+=INCLUDE
+OPTIONS_FILE_SET+=INFO
+OPTIONS_FILE_UNSET+=IPV4_MAPPED
+OPTIONS_FILE_SET+=LBMETHOD_BYBUSYNESS
+OPTIONS_FILE_SET+=LBMETHOD_BYREQUESTS
+OPTIONS_FILE_SET+=LBMETHOD_BYTRAFFIC
+OPTIONS_FILE_SET+=LBMETHOD_HEARTBEAT
+OPTIONS_FILE_UNSET+=LDAP
+OPTIONS_FILE_SET+=LOGIO
+OPTIONS_FILE_SET+=LOG_DEBUG
+OPTIONS_FILE_SET+=LOG_FORENSIC
+OPTIONS_FILE_UNSET+=LUA
+OPTIONS_FILE_UNSET+=LUAJIT
+OPTIONS_FILE_SET+=MACRO
+OPTIONS_FILE_SET+=MD
+OPTIONS_FILE_SET+=MIME
+OPTIONS_FILE_SET+=MIME_MAGIC
+OPTIONS_FILE_SET+=NEGOTIATION
+OPTIONS_FILE_SET+=PROXY
+OPTIONS_FILE_SET+=RATELIMIT
+OPTIONS_FILE_SET+=REFLECTOR
+OPTIONS_FILE_SET+=REMOTEIP
+OPTIONS_FILE_SET+=REQTIMEOUT
+OPTIONS_FILE_SET+=REQUEST
+OPTIONS_FILE_SET+=REWRITE
+OPTIONS_FILE_SET+=SED
+OPTIONS_FILE_SET+=SESSION
+OPTIONS_FILE_SET+=SETENVIF
+OPTIONS_FILE_SET+=SLOTMEM_PLAIN
+OPTIONS_FILE_SET+=SLOTMEM_SHM
+OPTIONS_FILE_SET+=SOCACHE_DBM
+OPTIONS_FILE_UNSET+=SOCACHE_DC
+OPTIONS_FILE_SET+=SOCACHE_MEMCACHE
+OPTIONS_FILE_UNSET+=SOCACHE_REDIS
+OPTIONS_FILE_SET+=SOCACHE_SHMCB
+OPTIONS_FILE_SET+=SPELING
+OPTIONS_FILE_SET+=SSL
+OPTIONS_FILE_SET+=STATUS
+OPTIONS_FILE_SET+=SUBSTITUTE
+OPTIONS_FILE_UNSET+=SUEXEC
+OPTIONS_FILE_UNSET+=SUEXEC_SYSLOG
+OPTIONS_FILE_SET+=UNIQUE_ID
+OPTIONS_FILE_SET+=USERDIR
+OPTIONS_FILE_SET+=USERTRACK
+OPTIONS_FILE_SET+=VERSION
+OPTIONS_FILE_SET+=VHOST_ALIAS
+OPTIONS_FILE_SET+=WATCHDOG
+OPTIONS_FILE_SET+=XML2ENC
+OPTIONS_FILE_UNSET+=MPM_PREFORK
+OPTIONS_FILE_SET+=MPM_WORKER
+OPTIONS_FILE_UNSET+=MPM_EVENT
+OPTIONS_FILE_SET+=MPM_SHARED
+OPTIONS_FILE_SET+=PROXY_AJP
+OPTIONS_FILE_SET+=PROXY_BALANCER
+OPTIONS_FILE_SET+=PROXY_CONNECT
+OPTIONS_FILE_SET+=PROXY_EXPRESS
+OPTIONS_FILE_SET+=PROXY_FCGI
+OPTIONS_FILE_SET+=PROXY_HTTP2
+OPTIONS_FILE_SET+=PROXY_FDPASS
+OPTIONS_FILE_SET+=PROXY_FTP
+OPTIONS_FILE_SET+=PROXY_HCHECK
+OPTIONS_FILE_SET+=PROXY_HTML
+OPTIONS_FILE_SET+=PROXY_HTTP
+OPTIONS_FILE_SET+=PROXY_SCGI
+OPTIONS_FILE_SET+=PROXY_UWSGI
+OPTIONS_FILE_SET+=PROXY_WSTUNNEL
+OPTIONS_FILE_SET+=SESSION_COOKIE
+OPTIONS_FILE_SET+=SESSION_CRYPTO
+OPTIONS_FILE_SET+=SESSION_DBD
+OPTIONS_FILE_UNSET+=BUCKETEER
+OPTIONS_FILE_UNSET+=CASE_FILTER
+OPTIONS_FILE_UNSET+=CASE_FILTER_IN
+OPTIONS_FILE_UNSET+=ECHO
+OPTIONS_FILE_UNSET+=EXAMPLE_HOOKS
+OPTIONS_FILE_UNSET+=EXAMPLE_IPC
+OPTIONS_FILE_UNSET+=OPTIONAL_FN_EXPORT
+OPTIONS_FILE_UNSET+=OPTIONAL_FN_IMPORT
+OPTIONS_FILE_UNSET+=OPTIONAL_HOOK_EXPORT
+OPTIONS_FILE_UNSET+=OPTIONAL_HOOK_IMPORT
+--- /var/db/ports/www_mod_php83/
+# This file is auto-generated by 'make config'.
+# Options for mod_php83-8.3.33
+_OPTIONS_READ=mod_php83-8.3.33
+_FILE_COMPLETE_OPTIONS_LIST=AP2FILTER DEBUG DTRACE IPV6 LINKTHR MYSQLND NOASLR PCRE PHPDBG ZTS
+OPTIONS_FILE_UNSET+=AP2FILTER
+OPTIONS_FILE_UNSET+=DEBUG
+OPTIONS_FILE_SET+=DTRACE
+OPTIONS_FILE_SET+=IPV6
+OPTIONS_FILE_SET+=LINKTHR
+OPTIONS_FILE_SET+=MYSQLND
+OPTIONS_FILE_UNSET+=NOASLR
+OPTIONS_FILE_SET+=PCRE
+OPTIONS_FILE_UNSET+=PHPDBG
+OPTIONS_FILE_SET+=ZTS
+--- /var/db/ports/www_mod_php84/
+# This file is auto-generated by 'make config'.
+# Options for mod_php84-8.4.25
+_OPTIONS_READ=mod_php84-8.4.25
+_FILE_COMPLETE_OPTIONS_LIST=AP2FILTER DEBUG DTRACE IPV6 LINKTHR MYSQLND NOASLR PCRE PHPDBG ZTS
+OPTIONS_FILE_UNSET+=AP2FILTER
+OPTIONS_FILE_UNSET+=DEBUG
+OPTIONS_FILE_SET+=DTRACE
+OPTIONS_FILE_SET+=IPV6
+OPTIONS_FILE_SET+=LINKTHR
+OPTIONS_FILE_SET+=MYSQLND
+OPTIONS_FILE_UNSET+=NOASLR
+OPTIONS_FILE_SET+=PCRE
+OPTIONS_FILE_UNSET+=PHPDBG
+OPTIONS_FILE_SET+=ZTS
+
+========== APACHE ==========
+Server version: Apache/2.4.68 (FreeBSD)
+Server built:   unknown
+Loaded Modules:
+ core_module (static)
+ so_module (static)
+ http_module (static)
+ mpm_worker_module (shared)
+ authn_file_module (shared)
+ authn_core_module (shared)
+ authz_host_module (shared)
+ authz_groupfile_module (shared)
+ authz_user_module (shared)
+ authz_core_module (shared)
+ access_compat_module (shared)
+ auth_basic_module (shared)
+ socache_shmcb_module (shared)
+ reqtimeout_module (shared)
+ filter_module (shared)
+ mime_module (shared)
+ log_config_module (shared)
+ env_module (shared)
+ headers_module (shared)
+ setenvif_module (shared)
+ version_module (shared)
+ ssl_module (shared)
+ unixd_module (shared)
+ status_module (shared)
+ autoindex_module (shared)
+ dir_module (shared)
+ userdir_module (shared)
+ alias_module (shared)
+ rewrite_module (shared)
+ php_module (shared)
+VirtualHost configuration:
+83.242.170.131:443     test.uralkm.ru (/usr/local/etc/apache24/extra/httpd-ssl.conf:291)
+*:80                   test.uralkm.ru (/usr/local/etc/apache24/extra/httpd-vhosts.conf:23)
+ServerRoot: "/usr/local"
+Main DocumentRoot: "/usr/local/www/apache24/data"
+Main ErrorLog: "/var/log/httpd-error.log"
+Mutex mpm-accept: using_defaults
+Mutex ssl-stapling-refresh: using_defaults
+Mutex rewrite-map: using_defaults
+Mutex ssl-stapling: using_defaults
+Mutex ssl-cache: using_defaults
+Mutex default: dir="/var/run/" mechanism=default 
+PidFile: "/var/run/httpd.pid"
+Define: DUMP_VHOSTS
+Define: DUMP_RUN_CFG
+User: name="www" id=80 not_used
+Group: name="www" id=80 not_used
+/usr/local/etc/apache24:
+total 68
+drwxr-xr-x   6 root wheel    14 30 сент. 09:31 .
+drwxr-xr-x  26 root wheel    50  9 сент. 16:36 ..
+-rw-r--r--   1 root wheel    89 30 сент. 09:33 .htpasswd
+drwxr-xr-x   2 root wheel     2  9 сент. 11:09 envvars.d
+drwxr-xr-x   2 root wheel    26 30 сент. 09:40 extra
+-rw-r--r--   1 root wheel 21418  9 сент. 14:11 httpd.conf
+-rw-r--r--   1 root wheel 21084  9 сент. 11:08 httpd.conf.sample
+drwxr-xr-x   2 root wheel     4 13 дек.  14:49 Includes
+-rw-r--r--   1 root wheel 13064  9 сент. 11:08 magic
+-rw-r--r--   1 root wheel 13064  9 сент. 11:08 magic.sample
+-rw-r--r--   1 root wheel 61109  9 сент. 11:08 mime.types
+-rw-r--r--   1 root wheel 61109  9 сент. 11:08 mime.types.sample
+drwxr-xr-x   2 root wheel     3  9 сент. 11:09 modules.d
+-rw-r-----   1 root www     110 30 сент. 09:40 uralkm-staging-demo.htpasswd
+
+/usr/local/etc/apache24/extra:
+total 65
+drwxr-xr-x  2 root wheel    26 30 сент. 09:40 .
+drwxr-xr-x  6 root wheel    14 30 сент. 09:31 ..
+-rw-r--r--  1 root wheel  2927  9 сент. 11:08 httpd-autoindex.conf
+-rw-r--r--  1 root wheel  2927  9 сент. 11:08 httpd-autoindex.conf.sample
+-rw-r--r--  1 root wheel  1910  9 сент. 11:08 httpd-dav.conf
+-rw-r--r--  1 root wheel  1910  9 сент. 11:08 httpd-dav.conf.sample
+-rw-r--r--  1 root wheel  2940  9 сент. 12:09 httpd-default.conf
+-rw-r--r--  1 root wheel  2942  9 сент. 11:08 httpd-default.conf.sample
+-rw-r--r--  1 root wheel  1119  9 сент. 11:08 httpd-info.conf
+-rw-r--r--  1 root wheel  1119  9 сент. 11:08 httpd-info.conf.sample
+-rw-r--r--  1 root wheel  5079  9 сент. 11:08 httpd-languages.conf
+-rw-r--r--  1 root wheel  5079  9 сент. 11:08 httpd-languages.conf.sample
+-rw-r--r--  1 root wheel  1403  9 сент. 11:08 httpd-manual.conf
+-rw-r--r--  1 root wheel  1403  9 сент. 11:08 httpd-manual.conf.sample
+-rw-r--r--  1 root wheel  4448  9 сент. 11:08 httpd-mpm.conf
+-rw-r--r--  1 root wheel  4448  9 сент. 11:08 httpd-mpm.conf.sample
+-rw-r--r--  1 root wheel  2293  9 сент. 11:08 httpd-multilang-errordoc.conf
+-rw-r--r--  1 root wheel  2293  9 сент. 11:08 httpd-multilang-errordoc.conf.sample
+-rw-r--r--  1 root wheel 14388  9 сент. 14:03 httpd-ssl.conf
+-rw-r--r--  1 root wheel 13307  9 сент. 11:08 httpd-ssl.conf.sample
+-rw-r--r--  1 root wheel  1033 30 сент. 09:40 httpd-userdir.conf
+-rw-r--r--  1 root wheel   861  9 сент. 11:08 httpd-userdir.conf.sample
+-rw-r--r--  1 root wheel  1181  9 сент. 21:03 httpd-vhosts.conf
+-rw-r--r--  1 root wheel  1467  9 сент. 11:08 httpd-vhosts.conf.sample
+-rw-r--r--  1 root wheel  3161  9 сент. 11:08 proxy-html.conf
+-rw-r--r--  1 root wheel  3161  9 сент. 11:08 proxy-html.conf.sample
+
+/usr/local/etc/apache24/Includes:
+total 6
+drwxr-xr-x  2 root wheel    4 13 дек.  14:49 .
+drwxr-xr-x  6 root wheel   14 30 сент. 09:31 ..
+-rw-r--r--  1 root wheel   89  9 сент. 11:09 no-accf.conf
+-rw-r--r--  1 root wheel 4156 13 дек.  14:49 zz-uralkm-demo.conf
+# Exact test-site directory. Existing HTTPS vhost/certificate are retained.
+<Directory "/home/uralkm/public_html">
+    AllowOverride None
+    Options -Indexes -MultiViews -ExecCGI -Includes
+    DirectoryIndex index.php
+    AuthType Basic
+    AuthName "UralKM Demo"
+    AuthUserFile /usr/local/etc/apache24/uralkm-staging-demo.htpasswd
+    Require valid-user
+#Require all granted
+    Header always set X-Robots-Tag "noindex, nofollow, noarchive"
+    Header always set X-DNS-Prefetch-Control "off"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "same-origin"
+    Header always set Content-Security-Policy "default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob:; style-src 'self' 'unsafe-inline' data:; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; frame-src 'self'; child-src 'self' blob:; form-action 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+    Header always edit Content-Security-Policy "frame-src 'self';" "frame-src 'self' https://yandex.ru/map-widget/v1/;" "expr=%{HTTP_HOST} == 'test.uralkm.ru' && %{THE_REQUEST} =~ m#^[A-Z]+ +/(kontakty/)?([?][^ ]*)? +HTTP/[0-9.]+$#"
+    # Isolated TEST-only JavaScript API document; parent pages keep their CSP.
+    <Files "uralkm-office-map.html">
+        Header always set Content-Security-Policy "default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://api-maps.yandex.ru https://yastatic.net; style-src 'unsafe-inline' https://yastatic.net; img-src data: blob: https://*.yandex.net https://*.yandex.ru https://yandex.ru https://yastatic.net; connect-src https://*.yandex.net https://*.yandex.ru https://yandex.ru; font-src data: https://yastatic.net; worker-src blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'; sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox" "expr=%{HTTP_HOST} == 'test.uralkm.ru' && %{REQUEST_URI} == '/uralkm-office-map.html'"
+        Header always set Referrer-Policy "strict-origin" "expr=%{HTTP_HOST} == 'test.uralkm.ru' && %{REQUEST_URI} == '/uralkm-office-map.html'"
+        Header always set Cache-Control "no-store" "expr=%{HTTP_HOST} == 'test.uralkm.ru' && %{REQUEST_URI} == '/uralkm-office-map.html'"
+    </Files>
+    RewriteEngine On
+    RewriteRule ^index\.php$ - [L]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule . /index.php [L]
+    <FilesMatch "(^\.|\.((sql|gz|zip|log|ini|env|key|pem|bak)))$">
+        Require all denied
+    </FilesMatch>
+    <FilesMatch "^(wp-config|wp-cron|xmlrpc)\.php$">
+        Require all denied
+    </FilesMatch>
+</Directory>
+<Directory "/home/uralkm/public_html/wp-admin">
+    # WP cookie authentication/capabilities plus the existing TEST Basic Auth.
+    # Gutenberg uses a same-origin blob document for its editor canvas.
+    <FilesMatch "^(post|post-new)\.php$">
+        Header always edit Content-Security-Policy "frame-src 'self';" "frame-src 'self' blob:;" "expr=%{HTTP_HOST} == 'test.uralkm.ru'"
+    </FilesMatch>
+    Require valid-user
+    <FilesMatch "^(install|setup-config|upgrade)\.php$">
+        Require all denied
+    </FilesMatch>
+</Directory>
+<Directory "/home/uralkm/public_html/wp-admin/includes">
+    <FilesMatch "\.php$">
+        Require all denied
+    </FilesMatch>
+</Directory>
+<Directory "/home/uralkm/public_html/wp-includes">
+    <FilesMatch "\.php$">
+        Require all denied
+    </FilesMatch>
+</Directory>
+<Directory "/home/uralkm/public_html/wp-content/plugins">
+    <FilesMatch "\.php$">
+        Require all denied
+    </FilesMatch>
+</Directory>
+<Directory "/home/uralkm/public_html/wp-content/uploads">
+    php_admin_flag engine Off
+    <FilesMatch "\.(php[0-9]?|phtml|phar|cgi|pl|py|sh)(\.|$)">
+        Require all denied
+    </FilesMatch>
+</Directory>
+<Location "/.well-known/acme-challenge/">
+    Require all granted
+</Location>
+<Directory "/home/uralkm/public_html/.well-known/acme-challenge">
+    Require all granted
+    <FilesMatch "^[A-Za-z0-9_-]+$">
+        Require all granted
+    </FilesMatch>
+</Directory>
+# Virtual Hosts
+#
+# Required modules: mod_log_config
+
+# If you want to maintain multiple domains/hostnames on your
+# machine you can setup VirtualHost containers for them. Most configurations
+# use only name-based virtual hosts so the server doesn't need to worry about
+# IP addresses. This is indicated by the asterisks in the directives below.
+#
+# Please see the documentation at 
+# <URL:http://httpd.apache.org/docs/2.4/vhosts/>
+# for further details before you try to setup virtual hosts.
+#
+# You may use the command line option '-S' to verify your virtual host
+# configuration.
+
+#
+# VirtualHost example:
+# Almost any Apache directive may go into a VirtualHost container.
+# The first VirtualHost section is used for all requests that do not
+# match a ServerName or ServerAlias in any <VirtualHost> block.
+#
+<VirtualHost *:80>
+    ServerAdmin admin@test.uralkm.ru
+    DocumentRoot "/home/uralkm/public_html"
+    ServerName test.uralkm.ru
+    Redirect permanent / https://test.uralkm.ru/
+#    ServerAlias www.dummy-host.example.com
+    ErrorLog "/home/uralkm/www_log/test.uralkm.ru-error_log"
+    CustomLog "/home/uralkm/www_log/test.uralkm.ru-access_log" common
+</VirtualHost>
+
+ServerRoot "/usr/local"
+Listen 80
+LoadModule mpm_worker_module libexec/apache24/mod_mpm_worker.so
+LoadModule authn_file_module libexec/apache24/mod_authn_file.so
+LoadModule authn_core_module libexec/apache24/mod_authn_core.so
+LoadModule authz_host_module libexec/apache24/mod_authz_host.so
+LoadModule authz_groupfile_module libexec/apache24/mod_authz_groupfile.so
+LoadModule authz_user_module libexec/apache24/mod_authz_user.so
+LoadModule authz_core_module libexec/apache24/mod_authz_core.so
+LoadModule access_compat_module libexec/apache24/mod_access_compat.so
+LoadModule auth_basic_module libexec/apache24/mod_auth_basic.so
+LoadModule socache_shmcb_module libexec/apache24/mod_socache_shmcb.so
+LoadModule reqtimeout_module libexec/apache24/mod_reqtimeout.so
+LoadModule filter_module libexec/apache24/mod_filter.so
+LoadModule mime_module libexec/apache24/mod_mime.so
+LoadModule log_config_module libexec/apache24/mod_log_config.so
+LoadModule env_module libexec/apache24/mod_env.so
+LoadModule headers_module libexec/apache24/mod_headers.so
+LoadModule setenvif_module libexec/apache24/mod_setenvif.so
+LoadModule version_module libexec/apache24/mod_version.so
+LoadModule ssl_module libexec/apache24/mod_ssl.so
+LoadModule unixd_module libexec/apache24/mod_unixd.so
+LoadModule status_module libexec/apache24/mod_status.so
+LoadModule autoindex_module libexec/apache24/mod_autoindex.so
+<IfModule !mpm_prefork_module>
+</IfModule>
+<IfModule mpm_prefork_module>
+</IfModule>
+LoadModule dir_module libexec/apache24/mod_dir.so
+LoadModule userdir_module libexec/apache24/mod_userdir.so
+LoadModule alias_module libexec/apache24/mod_alias.so
+LoadModule rewrite_module libexec/apache24/mod_rewrite.so
+LoadModule php_module         libexec/apache24/libphp.so
+<FilesMatch "\.php$">
+    SetHandler application/x-httpd-php
+</FilesMatch>
+<FilesMatch "\.phps$">
+    SetHandler application/x-httpd-php-source
+</FilesMatch>
+ExtendedStatus On
+Protocols h2 h2c http/1.1
+IncludeOptional etc/apache24/modules.d/[0-9][0-9][0-9]_*.conf
+<IfModule unixd_module>
+User www
+Group www
+</IfModule>
+ServerAdmin you@example.com
+<Directory />
+    AllowOverride none
+    Require all denied
+</Directory>
+<IfModule dir_module>
+    DirectoryIndex index.html index.php
+</IfModule>
+<Files ".ht*">
+    Require all denied
+</Files>
+ErrorLog "/var/log/httpd-error.log"
+LogLevel warn
+<IfModule log_config_module>
+    LogFormat "%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"" combined
+    LogFormat "%h %l %u %t \"%r\" %>s %b" common
+    <IfModule logio_module>
+      LogFormat "%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\" %I %O" combinedio
+    </IfModule>
+    CustomLog "/var/log/httpd-access.log" common
+</IfModule>
+<IfModule alias_module>
+    ScriptAlias /cgi-bin/ "/usr/local/www/apache24/cgi-bin/"
+</IfModule>
+<IfModule cgid_module>
+</IfModule>
+<Directory "/usr/local/www/apache24/cgi-bin">
+    AllowOverride None
+    Options None
+    Require all granted
+</Directory>
+<IfModule headers_module>
+    RequestHeader unset Proxy early
+</IfModule>
+<IfModule mime_module>
+    TypesConfig etc/apache24/mime.types
+    AddType application/x-compress .Z
+    AddType application/x-gzip .gz .tgz
+</IfModule>
+Include etc/apache24/extra/httpd-userdir.conf
+Include etc/apache24/extra/httpd-vhosts.conf
+Include etc/apache24/extra/httpd-default.conf
+<IfModule proxy_html_module>
+Include etc/apache24/extra/proxy-html.conf
+</IfModule>
+Include etc/apache24/extra/httpd-ssl.conf
+<IfModule ssl_module>
+SSLRandomSeed startup builtin
+SSLRandomSeed connect builtin
+</IfModule>
+Include etc/apache24/Includes/*.conf
+
+========== PHP ==========
+PHP 8.3.33 (cli) (built: Sep  9 2026 09:17:15) (ZTS)
+Copyright (c) The PHP Group
+Zend Engine v4.3.33, Copyright (c) Zend Technologies
+    with Zend OPcache v8.3.33, Copyright (c), by Zend Technologies
+Configuration File (php.ini) Path: /usr/local/etc
+Loaded Configuration File:         (none)
+Scan for additional .ini files in: /usr/local/etc/php
+Additional .ini files parsed:      /usr/local/etc/php/ext-10-opcache.ini,
+/usr/local/etc/php/ext-18-session.ini,
+/usr/local/etc/php/ext-20-bcmath.ini,
+/usr/local/etc/php/ext-20-bz2.ini,
+/usr/local/etc/php/ext-20-calendar.ini,
+/usr/local/etc/php/ext-20-ctype.ini,
+/usr/local/etc/php/ext-20-curl.ini,
+/usr/local/etc/php/ext-20-dom.ini,
+/usr/local/etc/php/ext-20-exif.ini,
+/usr/local/etc/php/ext-20-fileinfo.ini,
+/usr/local/etc/php/ext-20-filter.ini,
+/usr/local/etc/php/ext-20-gd.ini,
+/usr/local/etc/php/ext-20-gettext.ini,
+/usr/local/etc/php/ext-20-iconv.ini,
+/usr/local/etc/php/ext-20-imagick.ini,
+/usr/local/etc/php/ext-20-intl.ini,
+/usr/local/etc/php/ext-20-mbstring.ini,
+/usr/local/etc/php/ext-20-mysqli.ini,
+/usr/local/etc/php/ext-20-pdo.ini,
+/usr/local/etc/php/ext-20-phar.ini,
+/usr/local/etc/php/ext-20-posix.ini,
+/usr/local/etc/php/ext-20-simplexml.ini,
+/usr/local/etc/php/ext-20-sqlite3.ini,
+/usr/local/etc/php/ext-20-tokenizer.ini,
+/usr/local/etc/php/ext-20-xml.ini,
+/usr/local/etc/php/ext-20-xmlwriter.ini,
+/usr/local/etc/php/ext-20-zip.ini,
+/usr/local/etc/php/ext-30-imap.ini,
+/usr/local/etc/php/ext-30-pdo_mysql.ini,
+/usr/local/etc/php/ext-30-pdo_sqlite.ini,
+/usr/local/etc/php/ext-30-xmlreader.ini,
+/usr/local/etc/php/ext-99-disable-mail.ini,
+/usr/local/etc/php/zz-uralkm-demo.ini,
+/usr/local/etc/php/zzz-timezone.ini
+
+[PHP Modules]
+bcmath
+bz2
+calendar
+Core
+ctype
+curl
+date
+dom
+exif
+fileinfo
+filter
+gd
+gettext
+hash
+iconv
+imagick
+imap
+intl
+json
+libxml
+mbstring
+mysqli
+mysqlnd
+openssl
+pcre
+PDO
+pdo_mysql
+pdo_sqlite
+Phar
+posix
+random
+Reflection
+session
+SimpleXML
+SPL
+sqlite3
+standard
+tokenizer
+xml
+xmlreader
+xmlwriter
+Zend OPcache
+zip
+
+[Zend Modules]
+Zend OPcache
+
+total 51
+drwxr-xr-x   2 root wheel  67 14 дек.  15:44 .
+drwxr-xr-x  26 root wheel  50  9 сент. 16:36 ..
+-rw-r--r--   1 root wheel  26  9 сент. 12:29 ext-10-opcache.ini
+-rw-r--r--   1 root wheel  26  9 сент. 12:29 ext-10-opcache.ini.sample
+-rw-r--r--   1 root wheel  21  9 сент. 12:36 ext-18-session.ini
+-rw-r--r--   1 root wheel  21  9 сент. 12:36 ext-18-session.ini.sample
+-rw-r--r--   1 root wheel  20  9 сент. 12:19 ext-20-bcmath.ini
+-rw-r--r--   1 root wheel  20  9 сент. 12:19 ext-20-bcmath.ini.sample
+-rw-r--r--   1 root wheel  17  9 сент. 12:20 ext-20-bz2.ini
+-rw-r--r--   1 root wheel  17  9 сент. 12:20 ext-20-bz2.ini.sample
+-rw-r--r--   1 root wheel  22  9 сент. 12:20 ext-20-calendar.ini
+-rw-r--r--   1 root wheel  22  9 сент. 12:20 ext-20-calendar.ini.sample
+-rw-r--r--   1 root wheel  19  9 сент. 12:20 ext-20-ctype.ini
+-rw-r--r--   1 root wheel  19  9 сент. 12:20 ext-20-ctype.ini.sample
+-rw-r--r--   1 root wheel  18  9 сент. 12:21 ext-20-curl.ini
+-rw-r--r--   1 root wheel  18  9 сент. 12:21 ext-20-curl.ini.sample
+-rw-r--r--   1 root wheel  17  9 сент. 12:21 ext-20-dom.ini
+-rw-r--r--   1 root wheel  17  9 сент. 12:21 ext-20-dom.ini.sample
+-rw-r--r--   1 root wheel  18  9 сент. 12:22 ext-20-exif.ini
+-rw-r--r--   1 root wheel  18  9 сент. 12:22 ext-20-exif.ini.sample
+-rw-r--r--   1 root wheel  22  9 сент. 12:22 ext-20-fileinfo.ini
+-rw-r--r--   1 root wheel  22  9 сент. 12:22 ext-20-fileinfo.ini.sample
+-rw-r--r--   1 root wheel  20  9 сент. 12:23 ext-20-filter.ini
+-rw-r--r--   1 root wheel  20  9 сент. 12:23 ext-20-filter.ini.sample
+-rw-r--r--   1 root wheel  16  9 сент. 12:32 ext-20-gd.ini
+-rw-r--r--   1 root wheel  16  9 сент. 12:32 ext-20-gd.ini.sample
+-rw-r--r--   1 root wheel  21  9 сент. 12:23 ext-20-gettext.ini
+-rw-r--r--   1 root wheel  21  9 сент. 12:23 ext-20-gettext.ini.sample
+-rw-r--r--   1 root wheel  19  9 сент. 12:24 ext-20-iconv.ini
+-rw-r--r--   1 root wheel  19  9 сент. 12:24 ext-20-iconv.ini.sample
+-rw-r--r--   1 root wheel  21  9 сент. 13:13 ext-20-imagick.ini
+-rw-r--r--   1 root wheel  21  9 сент. 13:13 ext-20-imagick.ini.sample
+-rw-r--r--   1 root wheel  18  9 сент. 12:27 ext-20-intl.ini
+-rw-r--r--   1 root wheel  18  9 сент. 12:27 ext-20-intl.ini.sample
+-rw-r--r--   1 root wheel  22  9 сент. 12:28 ext-20-mbstring.ini
+-rw-r--r--   1 root wheel  22  9 сент. 12:28 ext-20-mbstring.ini.sample
+-rw-r--r--   1 root wheel  20  9 сент. 12:28 ext-20-mysqli.ini
+-rw-r--r--   1 root wheel  20  9 сент. 12:28 ext-20-mysqli.ini.sample
+-rw-r--r--   1 root wheel  17  9 сент. 12:30 ext-20-pdo.ini
+-rw-r--r--   1 root wheel  17  9 сент. 12:30 ext-20-pdo.ini.sample
+-rw-r--r--   1 root wheel  18  9 сент. 12:35 ext-20-phar.ini
+-rw-r--r--   1 root wheel  18  9 сент. 12:35 ext-20-phar.ini.sample
+-rw-r--r--   1 root wheel  19  9 сент. 12:36 ext-20-posix.ini
+-rw-r--r--   1 root wheel  19  9 сент. 12:36 ext-20-posix.ini.sample
+-rw-r--r--   1 root wheel  23  9 сент. 12:36 ext-20-simplexml.ini
+-rw-r--r--   1 root wheel  23  9 сент. 12:36 ext-20-simplexml.ini.sample
+-rw-r--r--   1 root wheel  21  9 сент. 12:37 ext-20-sqlite3.ini
+-rw-r--r--   1 root wheel  21  9 сент. 12:37 ext-20-sqlite3.ini.sample
+-rw-r--r--   1 root wheel  23  9 сент. 12:37 ext-20-tokenizer.ini
+-rw-r--r--   1 root wheel  23  9 сент. 12:37 ext-20-tokenizer.ini.sample
+-rw-r--r--   1 root wheel  17  9 сент. 12:38 ext-20-xml.ini
+-rw-r--r--   1 root wheel  17  9 сент. 12:38 ext-20-xml.ini.sample
+-rw-r--r--   1 root wheel  23  9 сент. 12:38 ext-20-xmlwriter.ini
+-rw-r--r--   1 root wheel  23  9 сент. 12:38 ext-20-xmlwriter.ini.sample
+-rw-r--r--   1 root wheel  17  9 сент. 12:39 ext-20-zip.ini
+-rw-r--r--   1 root wheel  17  9 сент. 12:39 ext-20-zip.ini.sample
+-rw-r--r--   1 root wheel  18  9 сент. 12:25 ext-30-imap.ini
+-rw-r--r--   1 root wheel  18  9 сент. 12:25 ext-30-imap.ini.sample
+-rw-r--r--   1 root wheel  23  9 сент. 12:30 ext-30-pdo_mysql.ini
+-rw-r--r--   1 root wheel  23  9 сент. 12:30 ext-30-pdo_mysql.ini.sample
+-rw-r--r--   1 root wheel  24  9 сент. 12:35 ext-30-pdo_sqlite.ini
+-rw-r--r--   1 root wheel  24  9 сент. 12:35 ext-30-pdo_sqlite.ini.sample
+-rw-r--r--   1 root wheel  23  9 сент. 12:38 ext-30-xmlreader.ini
+-rw-r--r--   1 root wheel  23  9 сент. 12:38 ext-30-xmlreader.ini.sample
+-rw-r--r--   1 root wheel  19 17 сент. 18:30 ext-99-disable-mail.ini
+-rw-r--r--   1 root wheel 785 17 сент. 18:30 zz-uralkm-demo.ini
+-rw-r--r--   1 root wheel  74 14 дек.  15:44 zzz-timezone.ini
+--- /usr/local/etc/php/zz-uralkm-demo.ini
+; Closed demo only: this is the dedicated test.uralkm.ru jail.
+memory_limit=512M
+upload_max_filesize=128M
+post_max_size=128M
+max_input_vars=5000
+max_execution_time=300
+display_errors=Off
+display_startup_errors=Off
+log_errors=On
+error_log=/home/uralkm/.uralkm-staging/log/php-error.log
+expose_php=Off
+allow_url_fopen=Off
+allow_url_include=Off
+disable_functions=imap_open,imap_reopen,imap_mail,curl_multi_exec,curl_multi_select,curl_multi_add_handle,fsockopen,pfsockopen,stream_socket_client,stream_socket_server,socket_connect,socket_create,socket_create_listen,socket_create_pair,socket_sendto,ftp_connect,ftp_ssl_connect,exec,shell_exec,system,passthru,proc_open,popen,pcntl_exec,dl,putenv,dns_get_record,gethostbyname,gethostbynamel
+disable_classes=Imagick,SoapClient
+ffi.enable=Off
+--- /usr/local/etc/php/zzz-timezone.ini
+; Timezone for PHP (added 2026-12-14 by ai)
+date.timezone = Europe/Moscow
+;;;;;;;;;;;;;;;;;;;;;
+; FPM Configuration ;
+;;;;;;;;;;;;;;;;;;;;;
+
+; All relative paths in this configuration file are relative to PHP's install
+; prefix (/usr/local). This prefix can be dynamically changed by using the
+; '-p' argument from the command line.
+
+;;;;;;;;;;;;;;;;;;
+; Global Options ;
+;;;;;;;;;;;;;;;;;;
+
+[global]
+; Pid file
+; Note: the default prefix is /var
+; Default Value: none
+pid = run/php-fpm.pid
+
+; Error log file
+; If it's set to "syslog", log is sent to syslogd instead of being written
+; into a local file.
+; Note: the default prefix is /var
+; Default Value: log/php-fpm.log
+;error_log = log/php-fpm.log
+
+; syslog_facility is used to specify what type of program is logging the
+; message. This lets syslogd specify that messages from different facilities
+; will be handled differently.
+; See syslog(3) for possible values (ex daemon equiv LOG_DAEMON)
+; Default Value: daemon
+;syslog.facility = daemon
+
+; syslog_ident is prepended to every message. If you have multiple FPM
+; instances running on the same server, you can change the default value
+; which must suit common needs.
+; Default Value: php-fpm
+;syslog.ident = php-fpm
+
+; Log level
+; Possible Values: alert, error, warning, notice, debug
+; Default Value: notice
+;log_level = notice
+
+; Log limit on number of characters in the single line (log entry). If the
+; line is over the limit, it is wrapped on multiple lines. The limit is for
+; all logged characters including message prefix and suffix if present. However
+; the new line character does not count into it as it is present only when
+; logging to a file descriptor. It means the new line character is not present
+; when logging to syslog.
+; Default Value: 1024
+;log_limit = 4096
+
+; Log buffering specifies if the log line is buffered which means that the
+; line is written in a single write operation. If the value is false, then the
+; data is written directly into the file descriptor. It is an experimental
+; option that can potentially improve logging performance and memory usage
+; for some heavy logging scenarios. This option is ignored if logging to syslog
+; as it has to be always buffered.
+; Default value: yes
+;log_buffering = no
+
+; If this number of child processes exit with SIGSEGV or SIGBUS within the time
+; interval set by emergency_restart_interval then FPM will restart. A value
+; of '0' means 'Off'.
+; Default Value: 0
+;emergency_restart_threshold = 0
+
+; Interval of time used by emergency_restart_interval to determine when
+; a graceful restart will be initiated.  This can be useful to work around
+; accidental corruptions in an accelerator's shared memory.
+; Available Units: s(econds), m(inutes), h(ours), or d(ays)
+; Default Unit: seconds
+; Default Value: 0
+;emergency_restart_interval = 0
+
+; Time limit for child processes to wait for a reaction on signals from master.
+; Available units: s(econds), m(inutes), h(ours), or d(ays)
+; Default Unit: seconds
+; Default Value: 0
+;process_control_timeout = 0
+
+; The maximum number of processes FPM will fork. This has been designed to control
+; the global number of processes when using dynamic PM within a lot of pools.
+; Use it with caution.
+; Note: A value of 0 indicates no limit
+; Default Value: 0
+; process.max = 128
+
+; Specify the nice(2) priority to apply to the master process (only if set)
+; The value can vary from -19 (highest priority) to 20 (lowest priority)
+; Note: - It will only work if the FPM master process is launched as root
+;       - The pool process will inherit the master process priority
+;         unless specified otherwise
+; Default Value: no set
+; process.priority = -19
+
+; Send FPM to background. Set to 'no' to keep FPM in foreground for debugging.
+; Default Value: yes
+;daemonize = yes
+
+; Set open file descriptor rlimit for the master process.
+; Default Value: system defined value
+;rlimit_files = 1024
+
+; Set max core size rlimit for the master process.
+; Possible Values: 'unlimited' or an integer greater or equal to 0
+; Default Value: system defined value
+;rlimit_core = 0
+
+; Specify the event mechanism FPM will use. The following is available:
+; - select     (any POSIX os)
+; - poll       (any POSIX os)
+; - epoll      (linux >= 2.5.44)
+; - kqueue     (FreeBSD >= 4.1, OpenBSD >= 2.9, NetBSD >= 2.0)
+; - /dev/poll  (Solaris >= 7)
+; - port       (Solaris >= 10)
+; Default Value: not set (auto detection)
+;events.mechanism = epoll
+
+; When FPM is built with systemd integration, specify the interval,
+; in seconds, between health report notification to systemd.
+; Set to 0 to disable.
+; Available Units: s(econds), m(inutes), h(ours)
+; Default Unit: seconds
+; Default value: 10
+;systemd_interval = 10
+
+;;;;;;;;;;;;;;;;;;;;
+; Pool Definitions ;
+;;;;;;;;;;;;;;;;;;;;
+
+; Multiple pools of child processes may be started with different listening
+; ports and different management options.  The name of the pool will be
+; used in logs and stats. There is no limitation on the number of pools which
+; FPM can handle. Your system will tell you anyway :)
+
+; Include one or more files. If glob(3) exists, it is used to include a bunch of
+; files from a glob(3) pattern. This directive can be used everywhere in the
+; file.
+; Relative path can also be used. They will be prefixed by:
+;  - the global prefix if it's been set (-p argument)
+;  - /usr/local otherwise
+include=/usr/local/etc/php-fpm.d/*.conf
+total 20
+drwxr-xr-x   2 root wheel     4  9 сент. 12:18 .
+drwxr-xr-x  26 root wheel    50  9 сент. 16:36 ..
+-rw-r--r--   1 root wheel 22357  9 сент. 12:17 www.conf
+-rw-r--r--   1 root wheel 22357  9 сент. 12:17 www.conf.default
+
+========== MYSQL CLIENT ==========
+mysql  Ver 8.4.11 for FreeBSD14.3 on amd64 (Source distribution)
+ls: /etc/my.cnf: Нет такого файла или каталога
+ls: /usr/local/etc/my.cnf: Нет такого файла или каталога
+ls: /var/db/mysql/my.cnf: Нет такого файла или каталога
+cat: /etc/my.cnf: No such file or directory
+
+========== TLS ==========
+total 10
+drwxr-xr-x  3 root wheel 3  9 сент. 13:47 .
+drwxr-xr-x  4 root wheel 4  9 сент. 13:47 ..
+drwxr-xr-x  2 root wheel 7 13 дек.  14:51 test.uralkm.ru
+total 16
+drwxr-xr-x  2 root wheel   7 13 дек.  14:51 .
+drwxr-xr-x  3 root wheel   3  9 сент. 13:47 ..
+lrwxr-xr-x  1 root wheel  38 13 дек.  14:51 cert.pem -> ../../archive/test.uralkm.ru/cert2.pem
+lrwxr-xr-x  1 root wheel  39 13 дек.  14:51 chain.pem -> ../../archive/test.uralkm.ru/chain2.pem
+lrwxr-xr-x  1 root wheel  43 13 дек.  14:51 fullchain.pem -> ../../archive/test.uralkm.ru/fullchain2.pem
+lrwxr-xr-x  1 root wheel  41 13 дек.  14:51 privkey.pem -> ../../archive/test.uralkm.ru/privkey2.pem
+-rw-r--r--  1 root wheel 692  9 сент. 13:39 README
+
+========== HOME uralkm ==========
+total 51
+drwxr-xr-x  12 uralkm wheel   21  2 окт.  13:08 .
+drwxr-xr-x   5 root   wheel    5 14 дек.  15:34 ..
+drwx------   3 uralkm wheel    3  9 сент. 11:00 .cache
+drwx------   4 uralkm wheel    4  9 сент. 11:00 .config
+-rw-r--r--   1 uralkm wheel  950  9 сент. 09:05 .cshrc
+-rw-------   1 uralkm wheel 1510 10 сент. 23:48 .history
+drwx------   3 uralkm wheel    3  9 сент. 11:00 .local
+-rw-r--r--   1 uralkm wheel  311  9 сент. 09:05 .login
+-rw-r--r--   1 uralkm wheel   79  9 сент. 09:05 .login_conf
+-rw-------   1 uralkm wheel  289  9 сент. 09:05 .mail_aliases
+-rw-r--r--   1 uralkm wheel  255  9 сент. 09:05 .mailrc
+-rw-r--r--   1 uralkm wheel  966  9 сент. 09:05 .profile
+-rw-r--r--   1 uralkm wheel 1003  9 сент. 09:05 .shrc
+drwx------   2 uralkm www      3  3 окт.  16:06 .ssh
+drwxrwx---   3 root   www      7 18 сент. 14:18 .uralkm-services
+drwxr-x---  87 uralkm www    106  4 окт.  12:47 .uralkm-staging
+drwx------   2 uralkm 1001     9 29 сент. 13:48 handoff-download-20260927
+drwxr-xr-x   5 uralkm www     22 13 дек.  14:50 public_html
+-rw-r--r--   1 uralkm wheel    0 10 сент. 18:30 Timestamped entries at or after installed.json, inclusive; not browser acceptance or proof of no errors in untested journeys.]
+drwxr-xr-x   2 root   wheel    2 24 сент. 14:12 wpfm-private-backups
+drwxr-x---   2 uralkm wheel   19 14 дек.  01:00 www_log
+total 105
+drwxr-xr-x   5 uralkm www      22 13 дек.  14:50 .
+drwxr-xr-x  12 uralkm wheel    21  2 окт.  13:08 ..
+-rw-r--r--   1 uralkm www     405  9 сент. 20:52 index.php
+-rw-r--r--   1 uralkm www   19903  9 сент. 20:52 license.txt
+-rw-r--r--   1 uralkm www    7407  9 сент. 20:52 readme.html
+-rw-r--r--   1 uralkm www    2366  1 окт.  14:46 uralkm-office-map.html
+-rw-r--r--   1 uralkm www    7718  9 сент. 20:52 wp-activate.php
+drwxr-xr-x   9 uralkm www     104  9 сент. 20:52 wp-admin
+-rw-r--r--   1 uralkm www     351  9 сент. 20:52 wp-blog-header.php
+-rw-r--r--   1 uralkm www    2323  9 сент. 20:52 wp-comments-post.php
+-rw-r--r--   1 uralkm www    2871  9 сент. 21:59 wp-config.php
+drwxr-xr-x   7 uralkm www       8  9 сент. 20:52 wp-content
+-rw-r--r--   1 uralkm www    5617  9 сент. 20:52 wp-cron.php
+drwxr-xr-x  34 uralkm www     294  9 сент. 20:52 wp-includes
+-rw-r--r--   1 uralkm www    2493  9 сент. 20:52 wp-links-opml.php
+-rw-r--r--   1 uralkm www    3937  9 сент. 20:52 wp-load.php
+-rw-r--r--   1 uralkm www   52536  9 сент. 20:52 wp-login.php
+-rw-r--r--   1 uralkm www    8727  9 сент. 20:52 wp-mail.php
+-rw-r--r--   1 uralkm www   33152  9 сент. 20:52 wp-settings.php
+-rw-r--r--   1 uralkm www   35081  9 сент. 20:52 wp-signup.php
+-rw-r--r--   1 uralkm www    5396  9 сент. 20:52 wp-trackback.php
+-rw-r--r--   1 uralkm www    3205  9 сент. 20:52 xmlrpc.php
+ls: /home/uralkm/.uralkm-staging: Недостаточно привилегий
+total 0
+
+========== LOGS ==========
+total 2047
+drwxr-xr-x   3 root wheel        63 14 дек.  15:00 .
+drwxr-xr-x  25 root wheel        25 13 дек.  14:39 ..
+-rw-------   1 root wheel     26772 14 дек.  16:02 auth.log
+-rw-------   1 root wheel     91175 14 дек.  15:00 auth.log.0.bz2
+-rw-------   1 root wheel     91850 10 дек.  16:00 auth.log.1.bz2
+-rw-------   1 root wheel     91462  7 дек.  15:00 auth.log.2.bz2
+-rw-------   1 root wheel     85551  5 дек.  10:00 auth.log.3.bz2
+-rw-------   1 root wheel     89367  1 дек.  23:00 auth.log.4.bz2
+-rw-------   1 root wheel     91790 29 нояб. 18:00 auth.log.5.bz2
+-rw-------   1 root wheel     87739 28 нояб. 04:00 auth.log.6.bz2
+-rw-------   1 root wheel    142805 14 дек.  16:02 cron
+-rw-------   1 root wheel     29641 14 дек.  05:00 cron.0.bz2
+-rw-------   1 root wheel     28896 10 дек.  21:00 cron.1.bz2
+-rw-------   1 root wheel     28805  7 дек.  14:00 cron.2.bz2
+drwxr-xr-x   2 root wheel         2  9 сент. 13:12 cups
+-rw-r--r--   1 root wheel    148030 14 дек.  04:26 daemon.log
+-rw-------   1 root wheel      5546  9 окт.  11:36 debug.log
+-rw-r--r--   1 root wheel        61  9 сент. 08:47 devd.log
+-rw-------   1 root wheel         0 10 сент. 06:01 dmesg.today
+-rw-r--r--   1 root wheel      1172 14 дек.  15:45 httpd-access.log
+-rw-r--r--   1 root wheel     21518 14 дек.  15:45 httpd-error.log
+-rw-------   1 root wheel   1013064 14 дек.  15:52 httpd-ssl_request.log
+-rw-------   1 root wheel    118263 30 сент. 17:00 httpd-ssl_request.log.0.bz2
+-rw-------   1 root wheel     77842 24 сент. 14:00 httpd-ssl_request.log.1.bz2
+-rw-------   1 root wheel     84662 20 сент. 20:00 httpd-ssl_request.log.2.bz2
+-rw-------   1 root wheel     56272 17 сент. 19:00 httpd-ssl_request.log.3.bz2
+-rw-------   1 root wheel     69550 16 сент. 15:00 httpd-ssl_request.log.4.bz2
+-rw-------   1 root wheel     65391 13 сент. 19:00 httpd-ssl_request.log.5.bz2
+-rw-------   1 root wheel     59679 10 сент. 11:00 httpd-ssl_request.log.6.bz2
+-rw-r--r--   1 root wheel        61  9 сент. 08:47 lpd-errs
+-rw-r-----   1 root wheel       755 14 дек.  06:02 maillog
+-rw-r-----   1 root wheel       333 14 дек.  03:00 maillog.0.bz2
+-rw-r-----   1 root wheel       504 13 дек.  03:00 maillog.1.bz2
+-rw-r-----   1 root wheel       435 12 дек.  03:00 maillog.2.bz2
+-rw-r-----   1 root wheel       435 11 дек.  03:00 maillog.3.bz2
+-rw-r-----   1 root wheel       442 10 дек.  03:00 maillog.4.bz2
+-rw-r-----   1 root wheel       328  9 дек.  03:00 maillog.5.bz2
+-rw-r-----   1 root wheel       428  8 дек.  03:00 maillog.6.bz2
+-rw-r--r--   1 root wheel    710913 14 дек.  15:52 messages
+[Wed Sep 30 11:05:24.638083 2026] [mpm_worker:notice] [pid 56067:tid 46935415463944] AH00295: caught SIGTERM, shutting down
+[Wed Sep 30 11:05:25.124817 2026] [mpm_worker:notice] [pid 57937:tid 25777561411592] AH00292: Apache/2.4.68 (FreeBSD) OpenSSL/3.0.20 configured -- resuming normal operations
+[Wed Sep 30 11:05:25.124884 2026] [core:notice] [pid 57937:tid 25777561411592] AH00094: Command line: '/usr/local/sbin/httpd -D NOHTTPACCEPT'
+zend_mm_heap corrupted
+[Wed Sep 30 14:28:30.778815 2026] [core:notice] [pid 57937:tid 25777561411592] AH00052: child pid 57939 exit signal Abort trap (6)
+[Sun Dec 13 11:28:20.236058 2026] [mpm_worker:notice] [pid 57937:tid 25777561411592] AH00295: caught SIGTERM, shutting down
+[Sun Dec 13 11:40:09.347025 2026] [mpm_worker:notice] [pid 33981:tid 2646148915208] AH00292: Apache/2.4.68 (FreeBSD) OpenSSL/3.0.20 configured -- resuming normal operations
+[Sun Dec 13 11:40:09.347146 2026] [core:notice] [pid 33981:tid 2646148915208] AH00094: Command line: '/usr/local/sbin/httpd -D NOHTTPACCEPT'
+[Sun Dec 13 11:50:00.442536 2026] [mpm_worker:notice] [pid 33981:tid 2646148915208] AH00297: SIGUSR1 received.  Doing graceful restart
+[Sun Dec 13 11:50:29.423291 2026] [core:warn] [pid 38376:tid 32777764610056] AH00098: pid file /var/run/httpd.pid overwritten -- Unclean shutdown of previous Apache run?
+[Sun Dec 13 11:50:29.430492 2026] [mpm_worker:notice] [pid 38376:tid 32777764610056] AH00292: Apache/2.4.68 (FreeBSD) OpenSSL/3.0.20 configured -- resuming normal operations
+[Sun Dec 13 11:50:29.430552 2026] [core:notice] [pid 38376:tid 32777764610056] AH00094: Command line: '/usr/local/sbin/httpd -D NOHTTPACCEPT'
+[Sun Dec 13 11:51:57.511944 2026] [mpm_worker:notice] [pid 38376:tid 32777764610056] AH00297: SIGUSR1 received.  Doing graceful restart
+[Sun Dec 13 11:52:07.657905 2026] [core:warn] [pid 38735:tid 6833828012040] AH00098: pid file /var/run/httpd.pid overwritten -- Unclean shutdown of previous Apache run?
+[Sun Dec 13 11:52:07.664468 2026] [mpm_worker:notice] [pid 38735:tid 6833828012040] AH00292: Apache/2.4.68 (FreeBSD) OpenSSL/3.0.20 configured -- resuming normal operations
+[Sun Dec 13 11:52:07.664510 2026] [core:notice] [pid 38735:tid 6833828012040] AH00094: Command line: '/usr/local/sbin/httpd -D NOHTTPACCEPT'
+[Mon Dec 14 12:44:50.362737 2026] [mpm_worker:notice] [pid 38735:tid 6833828012040] AH00297: SIGUSR1 received.  Doing graceful restart
+[Mon Dec 14 15:45:24.755301 2026] [core:warn] [pid 95628:tid 54467083116552] AH00098: pid file /var/run/httpd.pid overwritten -- Unclean shutdown of previous Apache run?
+[Mon Dec 14 15:45:24.762762 2026] [mpm_worker:notice] [pid 95628:tid 54467083116552] AH00292: Apache/2.4.68 (FreeBSD) OpenSSL/3.0.20 configured -- resuming normal operations
+[Mon Dec 14 15:45:24.762814 2026] [core:notice] [pid 95628:tid 54467083116552] AH00094: Command line: '/usr/local/sbin/httpd -D NOHTTPACCEPT'

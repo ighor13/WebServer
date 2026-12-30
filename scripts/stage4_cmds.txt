@@ -1,0 +1,26 @@
+echo "== PKG OPTIONS AGGREGATED"
+pkg query '%o|%n|%v|%Ok' | awk -F'|' '{k=$1"|"$2"|"$3; o[k]=o[k] (o[k]==""?"":",") $4} END{for(k in o) print k"|"o[k]}' | sort
+echo "== APACHE DIFFS"
+ls -la /usr/local/etc/apache24/modules.d/
+cat /usr/local/etc/apache24/modules.d/*.conf
+echo "--- diff httpd.conf"
+diff -u /usr/local/etc/apache24/httpd.conf.sample /usr/local/etc/apache24/httpd.conf | head -120
+echo "--- diff vhosts"
+diff -u /usr/local/etc/apache24/extra/httpd-vhosts.conf.sample /usr/local/etc/apache24/extra/httpd-vhosts.conf | head -80
+echo "--- diff ssl"
+diff -u /usr/local/etc/apache24/extra/httpd-ssl.conf.sample /usr/local/etc/apache24/extra/httpd-ssl.conf | head -120
+echo "--- diff default"
+diff -u /usr/local/etc/apache24/extra/httpd-default.conf.sample /usr/local/etc/apache24/extra/httpd-default.conf | head -40
+echo "== PHP EXT INI"
+grep -H . /usr/local/etc/php/ext-*.ini | head -60
+echo "== MYSQL VARS (as uralkm)"
+mysql --defaults-extra-file=/home/uralkm/.uralkm-staging/mysql-client.private.cnf -N -e "SHOW GRANTS"
+mysql --defaults-extra-file=/home/uralkm/.uralkm-staging/mysql-client.private.cnf -N -e "SELECT @@version, @@version_compile_os, @@character_set_server, @@collation_server, @@sql_mode, @@default_storage_engine, @@max_connections, @@time_zone, @@system_time_zone, @@innodb_buffer_pool_size, @@log_bin, @@lower_case_table_names"
+mysql --defaults-extra-file=/home/uralkm/.uralkm-staging/mysql-client.private.cnf -N -e "SHOW VARIABLES LIKE 'character_set%'"
+mysql --defaults-extra-file=/home/uralkm/.uralkm-staging/mysql-client.private.cnf -N -e "SHOW VARIABLES LIKE 'innodb_%'" | head -20
+echo "== LETSENCRYPT TREE"
+ls -la /usr/local/etc/letsencrypt
+ls -la /usr/local/etc/letsencrypt/archive/test.uralkm.ru
+ls -la /usr/local/etc/letsencrypt/renewal 2>/dev/null
+cat /usr/local/etc/letsencrypt/live/test.uralkm.ru/README 2>/dev/null | head -20
+ls -la /usr/local/etc/letsencrypt/accounts 2>/dev/null | head

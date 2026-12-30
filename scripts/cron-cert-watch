@@ -1,0 +1,9 @@
+# Apache: перезапуск при обновлении сертификата Let's Encrypt.
+# Сертификаты обновляются вне jail (certbot на хосте); внутри jail меняется только
+# файл сертификата, поэтому /usr/local/sbin/cert-watch-apache.sh сам сравнивает
+# SHA-256 отпечаток и перезапускает apache24 при изменении.
+# Лог: /var/log/messages, тег cert-watch-apache.
+SHELL=/bin/sh
+PATH=/bin:/usr/bin:/usr/local/bin:/usr/local/sbin
+MAILTO=""
+*/5 * * * *	root	/usr/local/sbin/cert-watch-apache.sh

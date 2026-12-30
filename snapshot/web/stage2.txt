@@ -1,0 +1,482 @@
+Password:
+# echo "== MYSQL"
+== MYSQL
+# mysql --version
+mysql  Ver 8.4.11 for FreeBSD14.3 on amd64 (Source distribution)
+# ls -la /var/db/mysql | head -20
+total 38254
+drwxr-xr-x   8 mysql mysql        33 14 дек.  15:49 .
+drwxr-xr-x  17 root  wheel        20 14 дек.  15:42 ..
+-rw-r-----   1 mysql mysql   4194304 14 дек.  16:04 #ib_16384_0.dblwr
+-rw-r-----   1 mysql mysql  12582912  1 окт.  14:06 #ib_16384_1.dblwr
+drwxr-x---   2 mysql mysql        34 14 дек.  15:49 #innodb_redo
+drwxr-x---   2 mysql mysql        12 14 дек.  15:49 #innodb_temp
+-rw-r-----   1 mysql mysql        56  9 сент. 13:57 auto.cnf
+-rw-r-----   1 mysql mysql 346462714 13 дек.  14:28 binlog.000008
+-rw-r-----   1 mysql mysql   1034763 14 дек.  15:49 binlog.000009
+-rw-r-----   1 mysql mysql      9608 14 дек.  16:04 binlog.000010
+-rw-r-----   1 mysql mysql        48 14 дек.  15:49 binlog.index
+-rw-------   1 mysql mysql      1705  9 сент. 13:57 ca-key.pem
+-rw-r--r--   1 mysql mysql      1112  9 сент. 13:57 ca.pem
+-rw-r--r--   1 mysql mysql      1112  9 сент. 13:57 client-cert.pem
+-rw-------   1 mysql mysql      1705  9 сент. 13:57 client-key.pem
+-rw-r-----   1 mysql mysql     11795 14 дек.  15:49 ib_buffer_pool
+-rw-r-----   1 mysql mysql  12582912 14 дек.  16:04 ibdata1
+-rw-r-----   1 mysql mysql  12582912 14 дек.  15:49 ibtmp1
+drwxr-x---   2 mysql mysql         8  9 сент. 13:57 mysql
+# ls -la /root/.my.cnf
+ls: /root/.my.cnf: Нет такого файла или каталога
+# ls /var/db/mysql/*.cnf 2>/dev/null; grep -vE "^\s*(#|$)" /var/db/mysql/my.cnf 2>/dev/null | head -40
+/var/db/mysql/auto.cnf
+# mysql -N -e "SELECT VERSION(), @@sql_mode, @@character_set_server, @@collation_server, @@default_authentication_plugin, @@time_zone, @@system_time_zone, @@max_connections, @@local_infile, @@skip_name_resolve"
+ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: NO)
+# mysql -N -e "SELECT user, host, plugin FROM mysql.user ORDER BY user, host"
+ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: NO)
+# mysql -N -e "SHOW DATABASES"
+ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: NO)
+# mysql -N -e "SHOW GRANTS FOR 'uralkm'@'localhost'"
+ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: NO)
+# mysql -N -e "SHOW CREATE DATABASE uralkm"
+ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: NO)
+# mysql -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='uralkm'"
+ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: NO)
+# mysql -N -e "SELECT @@innodb_buffer_pool_size, @@slow_query_log, @@log_error"
+ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: NO)
+# echo "== DOCROOT"
+== DOCROOT
+# ls -la /home/uralkm
+total 51
+drwxr-xr-x  12 uralkm wheel   21  2 окт.  13:08 .
+drwxr-xr-x   5 root   wheel    5 14 дек.  15:34 ..
+drwx------   3 uralkm wheel    3  9 сент. 11:00 .cache
+drwx------   4 uralkm wheel    4  9 сент. 11:00 .config
+-rw-r--r--   1 uralkm wheel  950  9 сент. 09:05 .cshrc
+-rw-------   1 uralkm wheel 1510 10 сент. 23:48 .history
+drwx------   3 uralkm wheel    3  9 сент. 11:00 .local
+-rw-r--r--   1 uralkm wheel  311  9 сент. 09:05 .login
+-rw-r--r--   1 uralkm wheel   79  9 сент. 09:05 .login_conf
+-rw-------   1 uralkm wheel  289  9 сент. 09:05 .mail_aliases
+-rw-r--r--   1 uralkm wheel  255  9 сент. 09:05 .mailrc
+-rw-r--r--   1 uralkm wheel  966  9 сент. 09:05 .profile
+-rw-r--r--   1 uralkm wheel 1003  9 сент. 09:05 .shrc
+drwx------   2 uralkm www      3  3 окт.  16:06 .ssh
+drwxrwx---   3 root   www      7 18 сент. 14:18 .uralkm-services
+drwxr-x---  87 uralkm www    106  4 окт.  12:47 .uralkm-staging
+drwx------   2 uralkm 1001     9 29 сент. 13:48 handoff-download-20260927
+drwxr-xr-x   5 uralkm www     22 13 дек.  14:50 public_html
+-rw-r--r--   1 uralkm wheel    0 10 сент. 18:30 Timestamped entries at or after installed.json, inclusive; not browser acceptance or proof of no errors in untested journeys.]
+drwxr-xr-x   2 root   wheel    2 24 сент. 14:12 wpfm-private-backups
+drwxr-x---   2 uralkm wheel   19 14 дек.  01:00 www_log
+# ls -la /home/uralkm/.uralkm-staging
+total 6588
+drwxr-x---  87 uralkm www       106  4 окт.  12:47 .
+drwxr-xr-x  12 uralkm wheel      21  2 окт.  13:08 ..
+drwx------   2 root   www        13 17 сент. 12:13 admin-access-20260917
+drwx------   2 uralkm www         8 17 сент. 12:12 admin-access-20260917-accounts
+drwx------   2 root   www        41 24 сент. 15:58 catalog-scheduler-20260924
+drwx------   3 root   wheel      10  9 сент. 22:47 checkpoint-20260909
+drwx------   6 uralkm www         9 10 сент. 21:42 client-completion-20260910
+drwx------   4 uralkm www         7 10 сент. 13:20 client-eight-20260910-candidate02
+drwx------   5 uralkm www         8 16 сент. 14:57 client-review-20260916
+drwx------   2 root   www         9 19 сент. 20:08 client-review-20260919
+drwx------   5 uralkm www         8 16 сент. 16:06 compare-mobile-copy-20260916
+drwx------   2 root   www        11 20 сент. 14:37 editor-csp-20260920
+drwx------   2 root   www        12 20 сент. 14:43 editor-csp-20260920-v2
+-rw-------   1 uralkm www      1351  9 сент. 21:44 empty-database-before.private.sql
+drwx------   6 uralkm www         9 10 сент. 18:13 figma-alignment-20260910
+-rw-------   1 uralkm www        97  9 сент. 22:01 final-files.private.json
+drwx--x---   2 root   1001        9 27 сент. 22:44 handoff-20260927
+-rw-------   1 uralkm www     24744  9 сент. 21:51 import-fingerprint.private.json
+-rw-------   1 uralkm www         0  9 сент. 21:44 import-started
+-rw-------   1 uralkm www         0  9 сент. 21:44 import.private.log
+drwx------   2 uralkm wheel      23  9 сент. 22:39 incoming
+drwx------   2 uralkm www         7 10 сент. 14:02 list-card-20260910
+drwxr-x---   3 www    www         5 18 сент. 14:17 log
+-rw-------   1 uralkm www       140  9 сент. 22:01 log-before-browser.private.json
+drwx------   2 root   www         3  4 окт.  12:47 mail-20261004
+drwx------   2 root   www         4  1 окт.  14:46 map-scroll-20261001
+drwx------   5 uralkm www         8 10 сент. 22:13 menu-lazy-20260910
+drwx--x---   2 uralkm www        11  3 окт.  16:06 migration-20261003
+-rw-------   1 uralkm www       103  9 сент. 21:42 mysql-client.private.cnf
+drwx------   2 root   www         6  1 окт.  15:21 navigation-20261001
+drwx------   2 root   www         6 18 сент. 14:58 order-mail-20260918
+drwx------   5 uralkm www         8 15 сент. 17:17 pdf-final-13-15-finish-20260915
+drwx------   5 uralkm www         8 14 сент. 13:27 pdf-final-20-22-20260914
+drwx------   5 uralkm www         8 14 сент. 14:24 pdf-final-23-25-26-20260914
+drwx------   5 uralkm www         8 14 сент. 15:59 pdf-final-27-29-20260914
+drwx------   5 uralkm www         8 14 сент. 19:19 pdf-final-30-32-33-20260914
+drwx------   5 uralkm www         8 14 сент. 20:51 pdf-final-34-35-43-20260914
+drwx------   5 uralkm www         8 15 сент. 12:43 pdf-final-39-41-20260915
+drwx------   5 uralkm www         8 15 сент. 13:37 pdf-final-42-44-45-20260915
+drwx------   5 uralkm www         8 15 сент. 15:22 pdf-final-48-50-20260915
+drwx------   5 uralkm www         8 15 сент. 18:41 pdf-final-51-20260915
+drwx------   2 root   www        16 15 сент. 19:13 pdf-final-7-20260915
+-rw-------   1 uralkm www     91257 15 сент. 19:09 pdf-final-7-upload-20260915.json
+-rw-------   1 uralkm www     91372 15 сент. 19:21 pdf-final-7-upload-v2-20260915.json
+drwx------   2 root   www        17 15 сент. 19:22 pdf-final-7-v2-20260915
+drwx------   5 uralkm www         8 15 сент. 11:22 pdf-final-compare-empty-recent-20260915
+drwx------   5 uralkm www         8 14 сент. 22:13 pdf-final-comparison-20260914
+drwx------   5 uralkm www         8 14 сент. 10:58 pdf-final-first3-20260914
+drwx------   5 uralkm www         8 14 сент. 11:24 pdf-final-footer-state-20260914
+drwx------   5 uralkm www         8 14 сент. 11:37 pdf-final-hero-mobile-20260914
+drwx------   5 uralkm www         8 15 сент. 12:03 pdf-final-pdp-overflow-enquiry-20260915
+drwx------   5 uralkm www         8 15 сент. 00:46 pdf-final-wishlist-views-20260914
+drwx------   5 uralkm www         8 13 сент. 15:32 pdf1-cards-20260913
+drwx------   5 uralkm www         8 13 сент. 14:50 pdf1-carousel-20260913
+drwx------   5 uralkm www         8 13 сент. 13:37 pdf1-disclosure-20260913
+drwx------   5 uralkm www         8 13 сент. 13:59 pdf1-disclosure-edge-20260913
+drwx------   5 uralkm www         8 13 сент. 12:59 pdf1-hero-20260913
+drwx------   5 uralkm www         8 13 сент. 12:11 pdf1-layout-20260913
+drwx------   2 root   www        29 13 сент. 16:33 pdf1-maps-20260913
+drwx------   5 uralkm www         8 14 сент. 00:21 pdf2-buybox-first-paint-20260913
+drwx------   5 uralkm www         8 13 сент. 21:00 pdf2-cart-actions-20260913
+drwx------   5 uralkm www         8 13 сент. 22:23 pdf2-cart-first-paint-20260913
+drwx------   5 uralkm www         8 13 сент. 21:44 pdf2-cart-print-20260913
+drwx------   5 uralkm www         8 14 сент. 08:05 pdf2-content-paint-20260914
+drwx------   5 uralkm www         8 14 сент. 00:58 pdf2-final-first-paint-20260914
+drwx------   5 uralkm www         8 13 сент. 18:02 pdf2-first-paint-20260913
+drwx------   5 uralkm www         8 13 сент. 19:20 pdf2-footer-partners-20260913
+drwx------   5 uralkm www         8 13 сент. 18:38 pdf2-header-20260913
+drwx------   5 uralkm www         8 13 сент. 23:29 pdf2-internal-loading-20260913
+drwx------   5 uralkm www         8 13 сент. 20:12 pdf2-product-tabs-20260913
+drwx------   5 uralkm www         8 14 сент. 01:42 pdf2-saved-list-20260914
+drwx------   5 uralkm www         8 13 сент. 22:51 pdf2-shared-spacing-20260913
+drwx------   5 uralkm www         8 14 сент. 02:34 pdf2-wishlist-paint-20260914
+drwx------   2 root   www         5 18 сент. 15:44 permanent-checkout-20260918
+drwx------   2 root   www         5 18 сент. 15:57 permanent-checkout-20260918-v2
+-rw-r-----   1 uralkm www         0  9 сент. 22:01 READY
+drwx------   2 root   www         4 25 сент. 16:46 result-count-20260925
+drwx------   2 root   www         6 22 сент. 16:40 review-address-label-20260922
+drwx------   3 root   www         6 24 сент. 14:07 review-admin-20260924
+-rw-r--r--   1 uralkm www   6630833 24 сент. 13:49 review-admin-20260924-upload.zip
+drwx------   2 root   www         4 24 сент. 14:57 review-cards-20260924
+drwx------   2 root   www         3 23 сент. 15:20 review-constructor-20260923
+drwx------   2 root   www         8 20 сент. 19:56 review-evening-20260920
+drwx------   2 root   www         5 20 сент. 16:33 review-followup-20260920
+drwx------   2 root   www         7 21 сент. 13:05 review-home-20260921
+drwx------   2 root   www        12 23 сент. 16:50 review-jsapi-20260923-release
+drwx------   2 root   www         6 22 сент. 12:21 review-lightbox-20260922
+drwx------   2 root   www         6 22 сент. 13:29 review-lightbox-icons-20260922
+drwx------   2 root   www         6 22 сент. 16:35 review-menu-address-20260922
+drwx------   2 root   www         5 21 сент. 13:15 review-office-link-20260921
+drwx------   2 root   www         6 21 сент. 15:22 review-product-20260921
+drwx------   2 root   www         7 22 сент. 16:22 review-settings-20260922
+drwx------   2 root   www         5 22 сент. 16:27 review-settings-feedback-20260922
+drwx------   2 root   www         5 22 сент. 11:43 review-tablet-20260922
+drwx------   2 root   www         7 20 сент. 20:06 review-thankyou-20260920
+drwx------   2 root   www         3 23 сент. 13:01 review-upload-permissions-20260923
+-rw-r-----   1 uralkm www      2241  9 сент. 21:59 runtime-check.php
+-rw-------   1 uralkm www      2744  9 сент. 21:56 runtime-readiness-02.private.json
+-rw-------   1 uralkm www         0  9 сент. 21:56 runtime-readiness-02.private.log
+-rw-------   1 uralkm www      1166  9 сент. 21:59 runtime-readiness-03.private.json
+-rw-------   1 uralkm www         0  9 сент. 21:59 runtime-readiness-03.private.log
+-rw-------   1 uralkm www      2744  9 сент. 21:54 runtime-readiness.private.json
+-rw-------   1 uralkm www         0  9 сент. 21:54 runtime-readiness.private.log
+-rw-r-----   1 uralkm www       770  9 сент. 21:38 runtime.private.json
+drwx------   2 root   www        25 17 сент. 18:30 services-20260917
+drwx------   2 uralkm www         3 17 сент. 18:27 services-20260917-upload
+# ls -la /home/uralkm/.uralkm-staging/log | head -20
+total 78787
+drwxr-x---   3 www    www          5 18 сент. 14:17 .
+drwxr-x---  87 uralkm www        106  4 окт.  12:47 ..
+-rw-r--r--   1 root   www       3943 14 дек.  15:48 php-error.log
+drwxr-x---   2 www    www         25  9 окт.  11:36 wc
+-rw-r--r--   1 www    www 7340870023 14 дек.  16:04 wordpress.log
+# ls -la /home/uralkm/public_html | head -40
+total 105
+drwxr-xr-x   5 uralkm www      22 13 дек.  14:50 .
+drwxr-xr-x  12 uralkm wheel    21  2 окт.  13:08 ..
+-rw-r--r--   1 uralkm www     405  9 сент. 20:52 index.php
+-rw-r--r--   1 uralkm www   19903  9 сент. 20:52 license.txt
+-rw-r--r--   1 uralkm www    7407  9 сент. 20:52 readme.html
+-rw-r--r--   1 uralkm www    2366  1 окт.  14:46 uralkm-office-map.html
+-rw-r--r--   1 uralkm www    7718  9 сент. 20:52 wp-activate.php
+drwxr-xr-x   9 uralkm www     104  9 сент. 20:52 wp-admin
+-rw-r--r--   1 uralkm www     351  9 сент. 20:52 wp-blog-header.php
+-rw-r--r--   1 uralkm www    2323  9 сент. 20:52 wp-comments-post.php
+-rw-r--r--   1 uralkm www    2871  9 сент. 21:59 wp-config.php
+drwxr-xr-x   7 uralkm www       8  9 сент. 20:52 wp-content
+-rw-r--r--   1 uralkm www    5617  9 сент. 20:52 wp-cron.php
+drwxr-xr-x  34 uralkm www     294  9 сент. 20:52 wp-includes
+-rw-r--r--   1 uralkm www    2493  9 сент. 20:52 wp-links-opml.php
+-rw-r--r--   1 uralkm www    3937  9 сент. 20:52 wp-load.php
+-rw-r--r--   1 uralkm www   52536  9 сент. 20:52 wp-login.php
+-rw-r--r--   1 uralkm www    8727  9 сент. 20:52 wp-mail.php
+-rw-r--r--   1 uralkm www   33152  9 сент. 20:52 wp-settings.php
+-rw-r--r--   1 uralkm www   35081  9 сент. 20:52 wp-signup.php
+-rw-r--r--   1 uralkm www    5396  9 сент. 20:52 wp-trackback.php
+-rw-r--r--   1 uralkm www    3205  9 сент. 20:52 xmlrpc.php
+# ls -la /home/uralkm/www_log
+total 769
+drwxr-x---   2 uralkm wheel     19 14 дек.  01:00 .
+drwxr-xr-x  12 uralkm wheel     21  2 окт.  13:08 ..
+-rw-------   1 root   wheel  63280 14 дек.  15:53 test.uralkm.ru-access_log
+-rw-------   1 root   wheel  62119 20 окт.  07:00 test.uralkm.ru-access_log.0.bz2
+-rw-------   1 root   wheel  60490 30 сент. 08:00 test.uralkm.ru-access_log.1.bz2
+-rw-------   1 root   wheel  55026 21 сент. 10:00 test.uralkm.ru-access_log.2.bz2
+-rw-r--r--   1 root   wheel  88584 12 дек.  14:49 test.uralkm.ru-error_log
+-rw-------   1 root   wheel    327 14 дек.  15:52 test.uralkm.ru-ssl-access_log
+-rw-------   1 root   wheel  24855 14 дек.  01:00 test.uralkm.ru-ssl-access_log.0.bz2
+-rw-------   1 root   wheel  60206 30 сент. 15:00 test.uralkm.ru-ssl-access_log.1.bz2
+-rw-------   1 root   wheel  34142 23 сент. 18:00 test.uralkm.ru-ssl-access_log.2.bz2
+-rw-------   1 root   wheel  62559 20 сент. 17:00 test.uralkm.ru-ssl-access_log.3.bz2
+-rw-------   1 root   wheel  48232 18 сент. 14:00 test.uralkm.ru-ssl-access_log.4.bz2
+-rw-------   1 root   wheel  52525 17 сент. 13:00 test.uralkm.ru-ssl-access_log.5.bz2
+-rw-------   1 root   wheel  48014 16 сент. 11:00 test.uralkm.ru-ssl-access_log.6.bz2
+-rw-------   1 root   wheel  45585 13 сент. 17:00 test.uralkm.ru-ssl-access_log.7.bz2
+-rw-------   1 root   wheel  46236  9 сент. 23:00 test.uralkm.ru-ssl-access_log.8.bz2
+-rw-------   1 root   wheel 799190 14 дек.  15:29 test.uralkm.ru-ssl-error_log
+-rw-------   1 root   wheel  70683 29 сент. 21:00 test.uralkm.ru-ssl-error_log.0.bz2
+# du -sh /home/uralkm/public_html
+2,0G	/home/uralkm/public_html
+# cat /home/uralkm/public_html/wp-config.php
+<?php
+// Separate closed demo profile. Never import the source wp-config.php.
+$build = getenv('URALKM_DEMO_PROFILE') === 'build';
+$expected = $build ? '/var/www/html' : '/home/uralkm/public_html';
+if (realpath(__DIR__) !== $expected || ($build && PHP_SAPI !== 'cli')) { http_response_code(503); exit('Demo unavailable'); }
+$private = $build ? '/run/uralkm-build.json' : '/home/uralkm/.uralkm-staging/runtime.private.json';
+$c = is_readable($private) ? json_decode(file_get_contents($private),true) : null;
+if (!is_array($c) || ($c['profile']??'') !== ($build?'build':'server')
+ || ($c['db_name']??'') !== ($build?'uralkm_stage007_build':'uralkm')
+ || ($c['db_user']??'') !== ($build?'uralkm_stage007_build':'uralkm')
+ || ($c['db_host']??'') !== ($build?'uralkm-staging-build-db-1':'localhost')
+ || empty($c['db_password']) || count($c['salts']??[])!==8) { http_response_code(503); exit('Demo unavailable'); }
+if (PHP_SAPI !== 'cli') {
+ if (($_SERVER['HTTP_HOST']??'') !== 'test.uralkm.ru' || ($_SERVER['HTTPS']??'') !== 'on'
+   || !is_file('/home/uralkm/.uralkm-staging/READY')) { http_response_code(503); exit('Demo preparation in progress'); }
+}
+define('DB_NAME',$c['db_name']);define('DB_USER',$c['db_user']);define('DB_PASSWORD',$c['db_password']);define('DB_HOST',$c['db_host']);
+define('DB_CHARSET','utf8mb4');define('DB_COLLATE','');
+foreach (['AUTH_KEY','SECURE_AUTH_KEY','LOGGED_IN_KEY','NONCE_KEY','AUTH_SALT','SECURE_AUTH_SALT','LOGGED_IN_SALT','NONCE_SALT'] as $key) {
+ if (!isset($c['salts'][$key]) || !preg_match('/^[a-f0-9]{64}$/D',$c['salts'][$key])) {http_response_code(503);exit('Demo unavailable');}
+ define($key,$c['salts'][$key]);
+}
+unset($c);
+$table_prefix='wp_';
+define('WP_HOME','https://test.uralkm.ru');define('WP_SITEURL','https://test.uralkm.ru');
+define('WP_ENVIRONMENT_TYPE','staging');define('URALKM_DEMO_PROFILE',$build?'build':'server');
+define('COOKIEHASH','uralkm_demo_20260909');define('FORCE_SSL_ADMIN',true);
+define('DISABLE_WP_CRON',true);define('DISALLOW_FILE_EDIT',true);define('DISALLOW_FILE_MODS',true);
+// Keep filesystem reads local even when www cannot write the application tree.
+// Unix permissions and DISALLOW_FILE_MODS remain authoritative for writes.
+define('FS_METHOD','direct');
+define('AUTOMATIC_UPDATER_DISABLED',true);define('WP_AUTO_UPDATE_CORE',false);
+define('WP_HTTP_BLOCK_EXTERNAL',true);define('WP_ACCESSIBLE_HOSTS','');define('WP_CACHE',false);
+define('WP_MEMORY_LIMIT','512M');define('WP_MAX_MEMORY_LIMIT','512M');
+define('WP_DEBUG',true);define('WP_DEBUG_DISPLAY',false);
+define('WP_DEBUG_LOG',$build?'/tmp/uralkm-demo-php.log':'/home/uralkm/.uralkm-staging/log/wordpress.log');
+define('WC_LOG_DIR',$build?'/tmp/uralkm-demo-wc/':'/home/uralkm/.uralkm-staging/log/wc/');
+define('WP_POST_REVISIONS',false);
+if (!defined('ABSPATH')) { define('ABSPATH',__DIR__.'/'); }
+require_once ABSPATH.'wp-settings.php';
+# php -r '$c=json_decode(file_get_contents("/home/uralkm/.uralkm-staging/runtime.private.json"),true); foreach($c as $k=>$v){ echo $k,": ",(is_array($v)?"array(".count($v).")":(preg_match("/pass|secret/i",$k)?"<redacted len ".strlen($v).">":$v)),"\n"; }'
+salts: array(8)
+profile: server
+db_name: uralkm
+db_user: uralkm
+db_host: localhost
+db_password: <redacted len 9>
+# echo "== APACHE EXTRA"
+== APACHE EXTRA
+# grep -vE "^\s*(#|$)" /usr/local/etc/apache24/extra/httpd-ssl.conf | head -140
+Listen 443
+SSLCipherSuite HIGH:MEDIUM:!MD5:!RC4:!3DES
+SSLProxyCipherSuite HIGH:MEDIUM:!MD5:!RC4:!3DES
+SSLHonorCipherOrder on 
+SSLProtocol all -SSLv3
+SSLProxyProtocol all -SSLv3
+SSLPassPhraseDialog  builtin
+SSLSessionCache        "shmcb:/var/run/ssl_scache(512000)"
+SSLSessionCacheTimeout  300
+<VirtualHost 83.242.170.131:443>
+    DocumentRoot /home/uralkm/public_html
+    ServerName test.uralkm.ru
+    ServerAdmin uralkm@test.uralkm.ru
+    ErrorLog "/home/uralkm/www_log/test.uralkm.ru-ssl-error_log"
+    CustomLog "/home/uralkm/www_log/test.uralkm.ru-ssl-access_log" combined
+    SSLCertificateFile /usr/local/etc/letsencrypt/live/test.uralkm.ru/cert.pem
+    SSLCertificateKeyFile /usr/local/etc/letsencrypt/live/test.uralkm.ru/privkey.pem
+    SSLCertificateChainFile /usr/local/etc/letsencrypt/live/test.uralkm.ru/fullchain.pem
+    SSLEngine on
+    <FilesMatch "\.(cgi|shtml|phtml|php)$">
+        SSLOptions +StdEnvVars
+    </FilesMatch>
+    <Directory "/usr/local/www/apache24/cgi-bin">
+        SSLOptions +StdEnvVars
+    </Directory>
+    BrowserMatch "MSIE [2-5]" \
+             nokeepalive ssl-unclean-shutdown \
+             downgrade-1.0 force-response-1.0
+    CustomLog "/var/log/httpd-ssl_request.log" \
+          "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
+</VirtualHost>
+# ls -la /usr/local/etc/apache24/*.htpasswd
+-rw-r-----  1 root www 110 30 сент. 09:40 /usr/local/etc/apache24/uralkm-staging-demo.htpasswd
+# cut -d: -f1 /usr/local/etc/apache24/*.htpasswd
+demo
+ighor
+# echo "== USERS"
+== USERS
+# pw usershow uralkm
+uralkm:<REDACTED-HASH>:1001:0::0:0:User &:/home/uralkm:/bin/csh
+# id uralkm
+uid=1001(uralkm) gid=0(wheel) groups=0(wheel)
+# grep -E "^(uralkm|www|mysql|ai|root):" /etc/passwd
+root:*:0:0:Charlie &:/root:/bin/csh
+www:*:80:80:World Wide Web Owner:/nonexistent:/usr/sbin/nologin
+uralkm:*:1001:0:User &:/home/uralkm:/bin/csh
+mysql:*:88:88:MySQL Daemon:/var/db/mysql:/usr/sbin/nologin
+ai:*:1002:1002:AI agent:/home/ai:/bin/sh
+# echo "== CRON"
+== CRON
+# crontab -l
+crontab: no crontab for root
+# echo "--- /etc/cron.d"
+--- /etc/cron.d
+# ls -la /etc/cron.d 2>/dev/null
+total 7
+drwxr-xr-x   2 root wheel   4 24 сент. 15:55 .
+drwxr-xr-x  30 root wheel 108 14 дек.  15:42 ..
+-rw-r--r--   1 root wheel 128  9 сент. 08:40 at
+-rw-r--r--   1 root wheel 260 24 сент. 15:55 uralkm_catalog_test
+# echo "== SSL/ACME"
+== SSL/ACME
+# ls -la /usr/local/etc/letsencrypt/live/test.uralkm.ru
+total 16
+drwxr-xr-x  2 root wheel   7 13 дек.  14:51 .
+drwxr-xr-x  3 root wheel   3  9 сент. 13:47 ..
+lrwxr-xr-x  1 root wheel  38 13 дек.  14:51 cert.pem -> ../../archive/test.uralkm.ru/cert2.pem
+lrwxr-xr-x  1 root wheel  39 13 дек.  14:51 chain.pem -> ../../archive/test.uralkm.ru/chain2.pem
+lrwxr-xr-x  1 root wheel  43 13 дек.  14:51 fullchain.pem -> ../../archive/test.uralkm.ru/fullchain2.pem
+lrwxr-xr-x  1 root wheel  41 13 дек.  14:51 privkey.pem -> ../../archive/test.uralkm.ru/privkey2.pem
+-rw-r--r--  1 root wheel 692  9 сент. 13:39 README
+# ls -la /root | head -20
+total 22
+drwxr-x---   5 root wheel    13 14 дек.  16:04 .
+drwxr-xr-x  20 root wheel    24 24 сент. 14:12 ..
+drwx------   3 root wheel     3  9 сент. 10:51 .cache
+drwx------   4 root wheel     4  9 сент. 11:00 .config
+-rw-r--r--   2 root wheel  1011  9 сент. 08:40 .cshrc
+-rw-------   1 root wheel  6765 14 дек.  16:04 .history
+-rw-r--r--   1 root wheel    66  9 сент. 08:40 .k5login
+drwx------   3 root wheel     3  9 сент. 10:51 .local
+-rw-r--r--   1 root wheel   316  9 сент. 08:40 .login
+-rw-------   1 root wheel   164  9 сент. 14:01 .mysql_history
+-rw-r--r--   2 root wheel   495  9 сент. 08:40 .profile
+-rw-------   1 root wheel 24973 14 дек.  15:40 .sh_history
+-rw-r--r--   1 root wheel  1174  9 сент. 08:40 .shrc
+# openssl x509 -in /usr/local/etc/letsencrypt/live/test.uralkm.ru/cert.pem -noout -subject -issuer -dates -ext subjectAltName
+subject=CN = test.uralkm.ru
+issuer=C = US, O = Let's Encrypt, CN = YE1
+notBefore=Dec 13 10:52:28 2026 GMT
+notAfter=Mar 13 10:52:27 2027 GMT
+X509v3 Subject Alternative Name: 
+    DNS:test.uralkm.ru
+# echo "== SSH"
+== SSH
+# grep -vE "^\s*(#|$)" /etc/ssh/sshd_config | head -40
+AuthorizedKeysFile	.ssh/authorized_keys
+Subsystem	sftp	/usr/libexec/sftp-server
+# ls -la /root/.ssh /home/ai/.ssh
+ls: /home/ai/.ssh: Нет такого файла или каталога
+ls: /root/.ssh: Нет такого файла или каталога
+# wc -l /root/.ssh/authorized_keys /home/ai/.ssh/authorized_keys
+wc: /root/.ssh/authorized_keys: open: No such file or directory
+wc: /home/ai/.ssh/authorized_keys: open: No such file or directory
+       0 total
+# echo "== LOGS"
+== LOGS
+# tail -n 15 /home/uralkm/www_log/test.uralkm.ru-error_log
+[Wed Nov 25 02:54:02.531499 2026] [core:error] [pid 10020:tid 25777561481224] [client 107.150.123.48:48678] AH10244: invalid URI path (/cgi-bin/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/bin/sh)
+[Wed Nov 25 02:54:03.898196 2026] [core:error] [pid 5231:tid 25777561448456] [client 107.150.123.48:48688] AH10244: invalid URI path (/cgi-bin/%%32%65%%32%65/%%32%65%%32%65/%%32%65%%32%65/%%32%65%%32%65/%%32%65%%32%65/%%32%65%%32%65/%%32%65%%32%65/bin/sh)
+[Thu Nov 26 06:32:22.999867 2026] [core:error] [pid 57938:tid 25777561466888] [client 185.177.72.64:45005] AH10244: invalid URI path (/../.env)
+[Fri Nov 27 22:46:55.267878 2026] [core:error] [pid 57952:tid 25777561458696] [client 177.10.160.46:38696] AH10244: invalid URI path (/cgi-bin/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/bin/sh)
+[Fri Nov 27 22:46:57.425060 2026] [core:error] [pid 57938:tid 25777561450504] [client 177.10.160.46:38704] AH10244: invalid URI path (/cgi-bin/%%32%65%%32%65/%%32%65%%32%65/%%32%65%%32%65/%%32%65%%32%65/%%32%65%%32%65/%%32%65%%32%65/%%32%65%%32%65/bin/sh)
+[Mon Dec 07 04:55:02.909570 2026] [core:error] [pid 4764:tid 25777561438216] [client 51.159.5.6:40445] AH10244: invalid URI path (/cgi-bin/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/.%2e/bin/sh)
+[Mon Dec 07 04:55:05.408518 2026] [core:error] [pid 57940:tid 25777561448456] [client 51.159.5.6:42234] AH10244: invalid URI path (/cgi-bin/%%32%65%%32%65/%%32%65%%32%65/%%32%65%%32%65/%%32%65%%32%65/%%32%65%%32%65/%%32%65%%32%65/%%32%65%%32%65/bin/sh)
+[Sat Dec 12 01:15:40.683839 2026] [core:error] [pid 57952:tid 25777561434120] [client 84.243.185.12:35852] AH10244: invalid URI path (/cgi-bin/.%2e/%2e%2e/%2e%2e/%2e%2e/%2e%2e/%2e%2e/%2e%2e/%2e%2e/%2e%2e/etc/hosts)
+[Sat Dec 12 11:49:24.318773 2026] [core:error] [pid 5235:tid 25777561464840] [client 87.58.199.140:33592] AH10244: invalid URI path (/../.env.local)
+[Sat Dec 12 11:49:24.495551 2026] [core:error] [pid 5231:tid 25777561458696] [client 87.58.199.140:33800] AH10244: invalid URI path (/../../.env)
+[Sat Dec 12 11:49:24.496908 2026] [core:error] [pid 5234:tid 25777561454600] [client 87.58.199.140:33750] AH10244: invalid URI path (/../../../.env)
+[Sat Dec 12 11:49:24.533442 2026] [core:error] [pid 5221:tid 25777561434120] [client 87.58.199.140:33952] AH10244: invalid URI path (/../../../../.env)
+[Sat Dec 12 11:49:24.654378 2026] [core:error] [pid 57940:tid 25777561462792] [client 87.58.199.140:33850] AH10244: invalid URI path (/../../.env.local)
+[Sat Dec 12 11:49:24.656199 2026] [core:error] [pid 5234:tid 25777561477128] [client 87.58.199.140:33656] AH10244: invalid URI path (/../.env.production)
+[Sat Dec 12 11:49:24.929220 2026] [core:error] [pid 57940:tid 25777561483272] [client 87.58.199.140:33794] AH10244: invalid URI path (/../.env)
+# tail -n 15 /var/log/httpd-error.log
+[Sun Dec 13 11:28:20.236058 2026] [mpm_worker:notice] [pid 57937:tid 25777561411592] AH00295: caught SIGTERM, shutting down
+[Sun Dec 13 11:40:09.347025 2026] [mpm_worker:notice] [pid 33981:tid 2646148915208] AH00292: Apache/2.4.68 (FreeBSD) OpenSSL/3.0.20 configured -- resuming normal operations
+[Sun Dec 13 11:40:09.347146 2026] [core:notice] [pid 33981:tid 2646148915208] AH00094: Command line: '/usr/local/sbin/httpd -D NOHTTPACCEPT'
+[Sun Dec 13 11:50:00.442536 2026] [mpm_worker:notice] [pid 33981:tid 2646148915208] AH00297: SIGUSR1 received.  Doing graceful restart
+[Sun Dec 13 11:50:29.423291 2026] [core:warn] [pid 38376:tid 32777764610056] AH00098: pid file /var/run/httpd.pid overwritten -- Unclean shutdown of previous Apache run?
+[Sun Dec 13 11:50:29.430492 2026] [mpm_worker:notice] [pid 38376:tid 32777764610056] AH00292: Apache/2.4.68 (FreeBSD) OpenSSL/3.0.20 configured -- resuming normal operations
+[Sun Dec 13 11:50:29.430552 2026] [core:notice] [pid 38376:tid 32777764610056] AH00094: Command line: '/usr/local/sbin/httpd -D NOHTTPACCEPT'
+[Sun Dec 13 11:51:57.511944 2026] [mpm_worker:notice] [pid 38376:tid 32777764610056] AH00297: SIGUSR1 received.  Doing graceful restart
+[Sun Dec 13 11:52:07.657905 2026] [core:warn] [pid 38735:tid 6833828012040] AH00098: pid file /var/run/httpd.pid overwritten -- Unclean shutdown of previous Apache run?
+[Sun Dec 13 11:52:07.664468 2026] [mpm_worker:notice] [pid 38735:tid 6833828012040] AH00292: Apache/2.4.68 (FreeBSD) OpenSSL/3.0.20 configured -- resuming normal operations
+[Sun Dec 13 11:52:07.664510 2026] [core:notice] [pid 38735:tid 6833828012040] AH00094: Command line: '/usr/local/sbin/httpd -D NOHTTPACCEPT'
+[Mon Dec 14 12:44:50.362737 2026] [mpm_worker:notice] [pid 38735:tid 6833828012040] AH00297: SIGUSR1 received.  Doing graceful restart
+[Mon Dec 14 15:45:24.755301 2026] [core:warn] [pid 95628:tid 54467083116552] AH00098: pid file /var/run/httpd.pid overwritten -- Unclean shutdown of previous Apache run?
+[Mon Dec 14 15:45:24.762762 2026] [mpm_worker:notice] [pid 95628:tid 54467083116552] AH00292: Apache/2.4.68 (FreeBSD) OpenSSL/3.0.20 configured -- resuming normal operations
+[Mon Dec 14 15:45:24.762814 2026] [core:notice] [pid 95628:tid 54467083116552] AH00094: Command line: '/usr/local/sbin/httpd -D NOHTTPACCEPT'
+# echo "== SERVICES"
+== SERVICES
+# service -e | head -30
+/etc/rc.d/var_run
+/etc/rc.d/cleanvar
+/etc/rc.d/ip6addrctl
+/etc/rc.d/netif
+/etc/rc.d/os-release
+/etc/rc.d/newsyslog
+/etc/rc.d/virecover
+/etc/rc.d/motd
+/etc/rc.d/syslogd
+/etc/rc.d/utx
+/usr/local/etc/rc.d/mysql-server
+/etc/rc.d/sshd
+/etc/rc.d/cron
+/etc/rc.d/inetd
+/usr/local/etc/rc.d/apache24
+# sysrc -a
+apache24_enable: YES
+defaultrouter: 83.242.170.129
+ifconfig_epair0b: inet 83.242.170.131 netmask 255.255.255.224
+inetd_enable: YES
+mysql_enable: YES
+sendmail_enable: NO
+sendmail_msp_queue_enable: NO
+sendmail_outbound_enable: NO
+sendmail_submit_enable: NO
+sshd_enable: YES
+# ps auxww | head -30
+USER    PID %CPU %MEM     VSZ    RSS TT  STAT STARTED     TIME COMMAND
+root    250  0,0  0,0   24044   9888  -  IsJ  16:04    0:00,02 sshd-session: ai [priv] (sshd-session)
+ai      265  0,0  0,0   24044  10176  -  SJ   16:04    0:00,02 sshd-session: ai@notty (sshd-session)
+ai      266  0,0  0,0   14440   2780  -  IsJ  16:04    0:00,00 sh -s
+ai      267  0,0  0,0   14440   2796  -  SJ   16:04    0:00,01 sh -s
+ai      269  0,0  0,0   13848   2064  -  SJ   16:04    0:00,01 script -q /dev/null su -m root
+ai      986  0,0  0,0   13740   1888  -  SCJ  16:05    0:00,00 sleep 1
+root  33699  0,0  0,0   13904   2080  -  SsJ  вс14     0:00,57 /usr/sbin/syslogd -s
+root  33950  0,0  0,0   23512   6760  -  IsJ  вс14     0:04,95 sshd: /usr/sbin/sshd [listener] 0 of 10-100 startups (sshd)
+root  33963  0,0  0,0   13944   1896  -  SsJ  вс14     0:00,92 /usr/sbin/cron -s
+root  33967  0,0  0,0   14012   2052  -  IsJ  вс14     0:00,01 /usr/sbin/inetd -wW -C 60
+ai    94000  0,0  0,0   14440   2584  -  IsJ  15:38    0:00,00 sh -c id; printf "%s\\n" "<REDACTED>" | script -q /dev/null su -m root -c "id; uname -a" 2>&1 | tail -10
+ai    94003  0,0  0,0   13848   1952  -  SJ   15:38    0:00,00 script -q /dev/null su -m root -c id; uname -a
+ai    94004  0,0  0,0   14020   2168  -  ICJ  15:38    0:00,00 tail -10
+root  95628  0,0  0,0  214316  41640  -  SsJ  15:45    0:00,12 /usr/local/sbin/httpd -DNOHTTPACCEPT
+www   95632  0,0  0,0  229208  44924  -  IJ   15:45    0:00,01 /usr/local/sbin/httpd -DNOHTTPACCEPT
+www   95633  0,0  0,0  229208  44928  -  IJ   15:45    0:00,01 /usr/local/sbin/httpd -DNOHTTPACCEPT
+www   95634  0,0  0,0  229208  44924  -  IJ   15:45    0:00,01 /usr/local/sbin/httpd -DNOHTTPACCEPT
+www   96071  0,0  0,0  225112  44596  -  IJ   15:47    0:00,00 /usr/local/sbin/httpd -DNOHTTPACCEPT
+ai    96751  0,0  0,0   14440   2768  -  IsJ  15:49    0:00,00 sh -s
+ai    96754  0,0  0,0   13848   2032  -  IJ   15:49    0:00,00 script -q /dev/null su -m root
+mysql 96811  0,0  0,0   14440   2848  -  IsJ  15:49    0:00,01 /bin/sh /usr/local/bin/mysqld_safe --basedir=/usr/local --datadir=/var/db/mysql --pid-file=/var/db/mysql/web.furgon-center.ru.pid --user=mysql
+mysql 96920  0,0  0,1 1182344 535316  -  SJ   15:49    0:03,86 /usr/local/libexec/mysqld --basedir=/usr/local --datadir=/var/db/mysql --plugin-dir=/usr/local/lib/mysql/plugin --log-error=web.furgon-center.ru.err --pid-file=/var/db/mysql/web.furgon-center.ru.pid
+root  96755  0,0  0,0   14376   2664  6  IsJ  15:49    0:00,01 su -m root
+root  96766  0,0  0,0   14440   2964  6  I+J  15:49    0:00,01 su (sh)
+root    270  0,0  0,0   14376   2652  7  IsJ  16:04    0:00,01 su -m root
+root    276  0,0  0,0   14440   2988  7  SJ   16:04    0:00,03 su (sh)
+root    987  0,0  0,0   14520   2768  7  R+J  16:05    0:00,00 ps auxww
+root    988  0,0  0,0   14012   2220  7  SC+J 16:05    0:00,00 head -30
+root  94005  0,0  0,0   14376   2504  9  Is+J 15:38    0:00,00 su -m root -c id; uname -a
+# exit

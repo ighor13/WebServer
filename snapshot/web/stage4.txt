@@ -1,0 +1,706 @@
+Password:
+# echo "== PKG OPTIONS AGGREGATED"
+== PKG OPTIONS AGGREGATED
+# pkg query '%o|%n|%v|%Ok' | awk -F'|' '{k=$1"|"$2"|"$3; o[k]=o[k] (o[k]==""?"":",") $4} END{for(k in o) print k"|"o[k]}' | sort
+archivers/brotli|brotli|1.2.0,1|STATIC
+archivers/libdeflate|libdeflate|1.26|DOCS
+archivers/liblz4|liblz4|1.10.0_2,1|TEST
+archivers/libzip|libzip|1.11.4|
+archivers/lzo2|lzo2|2.10_2|DOCS,EXAMPLES
+archivers/php83-bz2|php83-bz2|8.3.33|
+archivers/php83-phar|php83-phar|8.3.33|
+archivers/php83-zip|php83-zip|8.3.33|
+archivers/zip|zip|3.0_6|DOCS
+archivers/zstd|zstd|1.5.7_2|LZ4,OPTIMIZED_CFLAGS
+audio/lame|lame|3.100_5|DOCS
+audio/libogg|libogg|1.3.6,4|DOCS
+audio/libvorbis|libvorbis|1.3.7_2,3|DOCS
+audio/opus|opus|1.6.1|
+converters/fribidi|fribidi|1.0.16|OPTIMIZED_CFLAGS,TEST
+converters/libiconv|libiconv|1.18_1|DOCS,ENCODINGS
+converters/p5-MIME-Base32|p5-MIME-Base32|1.303|
+converters/p5-MIME-Base64|p5-MIME-Base64|3.16|
+converters/p5-Text-Unidecode|p5-Text-Unidecode|1.30|
+converters/php83-iconv|php83-iconv|8.3.33|
+converters/php83-mbstring|php83-mbstring|8.3.33|REGEX
+databases/gdbm|gdbm|1.26|COMPAT,NLS
+databases/mysql84-client|mysql84-client|8.4.11|SASLCLIENT
+databases/mysql84-server|mysql84-server|8.4.11_3|ARCHIVE,BLACKHOLE,EXAMPLE,FEDERATED,INNOBASE,PARTITION,PERFSCHEMA,PERFSCHM
+databases/php83-mysqli|php83-mysqli|8.3.33|
+databases/php83-pdo_mysql|php83-pdo_mysql|8.3.33|MYSQLND
+databases/php83-pdo_sqlite|php83-pdo_sqlite|8.3.33|
+databases/php83-pdo|php83-pdo|8.3.33|
+databases/php83-sqlite3|php83-sqlite3|8.3.33|
+databases/sqlite3|sqlite3|3.53.4,1|ARMOR,DBPAGE,DBSTAT,DIRECT_READ,DQS,EXAMPLES,EXTENSION,FTS3_TOKEN,FTS4,FTS5,GEOPOLY,ICU,LIBEDIT,LIKENOTBLOB,MEMMAN,METADATA,NORMALIZE,NULL_TRIM,OFFSET,RBU,READLINE,RTREE,RTREE_INT,SECURE_DELETE,SESSION,SORT_REF,SOUNDEX,STAT3,STAT4,STATIC,STMT,TCL,THREADS,TRUSTED_SCHEMA,TS0,TS1,TS2,TS3,UNICODE61,UNKNOWN_SQL,UNLOCK_NOTIFY,UPDATE_LIMIT,URI,URI_AUTHORITY
+devel/abseil|abseil|20250127.1_1|
+devel/apr1|apr|1.7.6.1.6.3|BDB1,BDB18,BDB5,GDBM,IPV6,LDAP,MYSQL,NDBM,NSS,ODBC,PGSQL,SQLITE,SSL
+devel/autoconf-switch|autoconf-switch|20220527|
+devel/autoconf|autoconf|2.73|INFO
+devel/automake|automake|1.18.1|DOCS
+devel/binutils|binutils|2.44,1|ELFU,INFO,RELRO
+devel/bison|bison|3.8.2_2,1|DOCS,EXAMPLES,NLS
+devel/boost-libs|boost-libs|1.89.0_2|DEBUG,GIL_EXT,ICONV,ICU,LLVM_FROM_PORTS,OPTIMIZED_CFLAGS,ZSTD
+devel/boost-python-libs|py312-boost-libs|1.89.0|DEBUG,OPTIMIZED_CFLAGS
+devel/bsddialog|bsddialog|1.1|NCURSES,SLANG
+devel/cmake-core|cmake-core|3.31.12_3|DOCS
+devel/dbus-glib|dbus-glib|0.114|DOCS
+devel/dbus|dbus|1.16.2_4,1|EXAMPLES,MANPAGES,X11
+devel/fstrm|fstrm|0.6.1_1|DOCS,DOXYGEN
+devel/gettext-runtime|gettext-runtime|1.0_1|DOCS
+devel/gettext-tools|gettext-tools|1.0|DOCS,EXAMPLES,THREADS
+devel/git|git|2.54.0|CONTRIB,CURL,DOCS,GITWEB,ICONV,NLS,PCRE2,PERL,SEND_EMAIL,SUBTREE
+devel/glib20|glib-bootstrap|2.88.3,2|
+devel/glib20|glib|2.88.3,2|DOCS,MANPAGES,NLS,TEST
+devel/gmake|gmake|4.4.1|NLS
+devel/gobject-introspection|gobject-introspection-bootstrap|1.86.0,1|
+devel/gperf|gperf|3.3|
+devel/highway|highway|1.4.0|
+devel/icu|icu|76.1,1|
+devel/jansson|jansson|2.15.1_1|
+devel/jsoncpp|jsoncpp|1.9.8|
+devel/libcbor|libcbor|0.14.0|
+devel/libdaemon|libdaemon|0.14_1|
+devel/libdatrie|libdatrie|0.2.14_1|
+devel/libedit|libedit|3.1.20260512,1|
+devel/libepoll-shim|libepoll-shim|0.0.20240608|
+devel/libevent|libevent|2.1.13|OPENSSL,THREADS
+devel/libffi|libffi|3.6.0|
+devel/libinotify|libinotify|20240724_3|
+devel/libltdl|libltdl|2.5.4|
+devel/libpciaccess|libpciaccess|0.19|
+devel/libslang2|libslang2|2.3.3_2|DOCS,ICONV,ONIG,PCRE,PNG
+devel/libtextstyle|libtextstyle|1.0|DOCS
+devel/libthai|libthai|0.1.30|
+devel/libtool|libtool|2.5.4_1|
+devel/libudev-devd|libudev-devd|0.6.0|GPL
+devel/libunistring|libunistring|1.4.2|DOCS
+devel/libunwind|libunwind|20250904|
+devel/libuv|libuv|1.52.1|
+devel/llvm19|llvm19|19.1.7_4|BE_AMDGPU,BE_FREEBSD,BE_NATIVE,BE_STANDARD,BE_WASM,CLANG,COMPILER_RT,DOCS,EXTRAS,FLANG,GOLD,LIT,LLD,LLDB,MLIR,OPENMP,POLLY,PYCLANG,STATIC_LIBS
+devel/m4|m4|1.4.21,1|EXAMPLES,INFO,LIBSIGSEGV,NLS
+devel/meson|meson|1.10.2_1,1|
+devel/muon|muon|0.6.0|
+devel/nasm|nasm|2.16.03,2|DOCS
+devel/ninja|ninja|1.13.2,4|BASH,DOCS,ZSH
+devel/oniguruma|oniguruma|6.9.10|DOCS,EXAMPLES
+devel/p5-Locale-gettext|p5-Locale-gettext|1.07|
+devel/p5-Locale-libintl|p5-Locale-libintl|1.37|NLS
+devel/pcre|pcre|8.45_4|DOCS,JIT,LIBEDIT,MAN3,READLINE,STACK_RECURSION
+devel/pcre2|pcre2|10.47_1|DOCS,LIBBZ2,LIBEDIT,LIBZ,READLINE,STATIC
+devel/php83-gettext|php83-gettext|8.3.33|
+devel/php83-intl|php83-intl|8.3.33|
+devel/php83-tokenizer|php83-tokenizer|8.3.33|
+devel/pkgconf|pkgconf|3.0.5,1|DOCS
+devel/protobuf-c|protobuf-c|1.5.1_4|DOCS,DOXYGEN
+devel/protobuf|protobuf|29.6,1|
+devel/py-babel|py312-Babel|2.18.0|DOCS
+devel/py-build|py312-build|1.5.1|
+devel/py-calver|py312-calver|2025.10.20|
+devel/py-flit-core|py312-flit-core|3.12.0|
+devel/py-hatchling|py312-hatchling|1.32.0|
+devel/py-installer|py312-installer|1.0.1|
+devel/py-Jinja2|py312-Jinja2|3.1.6|BABEL,EXAMPLES
+devel/py-packaging|py312-packaging|26.3|
+devel/py-pathspec|py312-pathspec|1.1.1|
+devel/py-pluggy|py312-pluggy|1.6.0|
+devel/py-poetry-core|py312-poetry-core|2.4.1|
+devel/py-pyproject-hooks|py312-pyproject-hooks|1.2.0|
+devel/py-setuptools-scm|py312-setuptools-scm|9.2.2|
+devel/py-setuptools|py312-setuptools|63.1.0_3|
+devel/py-trove-classifiers|py312-trove-classifiers|2026.6.1.19|
+devel/py-wheel|py312-wheel|0.48.0|
+devel/py-wheel044|py312-wheel044|0.44.0_1|
+devel/re2c|re2c|4.5.1|EXAMPLES
+devel/readline|readline|8.3.3|BRACKETEDPASTE,DOCS
+devel/samurai|samurai|1.3|
+devel/sdl20|sdl2|2.32.10_2|ALSA,CSD,DBUS,FCITX,HIDAPI,IBUS,JACK,JOYSTICK,KMSDRM,NAS,OPENGL,OPENGLES,OSS,PIPEWIRE,PULSEAUDIO,SAMPLERATE,SNDIO,UDEV,VULKAN,WAYLAND,X11
+devel/spirv-llvm-translator|spirv-llvm-translator-llvm19|19.1.20|
+devel/xxhash|xxhash|0.8.3|
+dns/bind-tools|bind-tools|9.20.27|DNSTAP,FIXED_RRSET,GSSAPI_BASE,GSSAPI_HEIMDAL,GSSAPI_MIT,GSSAPI_NONE,IDN,LARGE_FILE
+dns/libidn|libidn|1.44|DOCS,NLS
+dns/libidn2|libidn2|2.3.8|
+dns/libpsl|libpsl|0.22.0|ICU,IDN,IDN2
+ftp/curl|curl|8.21.0|ALTSVC,BROTLI,CARES,COOKIES,DEBUG,DICT,DOCS,EXAMPLES,FTP,GNUTLS,GOPHER,GSSAPI_BASE,GSSAPI_MIT,GSSAPI_NONE,HTTP,HTTP2,IDN,IMAP,IPFS,IPV6,LDAP,LDAPS,LIBSSH,LIBSSH2,LIBUV,MQTT,NTLM,OPENSSL,POP3,PROXY,PSL,RTSP,SMB,SMTP,STATIC,TELNET,TFTP,THREADED_RESOLVER,TLS_SRP,WEBSOCKET,WOLFSSL,ZSTD
+ftp/php83-curl|php83-curl|8.3.33|
+graphics/cairo|cairo|1.18.2,3|DOCS,GLIB,X11
+graphics/gd|libgd|2.3.3_13,1|AVIF,FONTCONFIG,FREETYPE,HEIF,ICONV,JPEG,LIQ,PNG,RAQM,THREADS,TIFF,WEBP,XPM
+graphics/gdk-pixbuf2|gdk-pixbuf2|2.44.1|DOCS,GIF,JPEG,MANPAGES,PNG,TIFF
+graphics/giflib|giflib|6.1.3|DOCS
+graphics/graphite2|graphite2|1.3.15|
+graphics/ImageMagick7|ImageMagick7-nox11|7.1.2.25_1|16BIT_PIXEL,BZIP2,DJVU,DOCS,FFMPEG,FFTW,FLIF,FONTCONFIG,FPX,FREETYPE,GRAPHVIZ,GSLIB,HDRI,HEIF,JBIG,JPEG,JPEG2000,JXL,LCMS2,LQR,LZMA,MODULES,OPENEXR,OPENMP,PDF,PERL,PNG,RAW,THREADS,TIFF,WEBP,WMF
+graphics/jbig2dec|jbig2dec|0.20_1|PNG
+graphics/jbigkit|jbigkit|2.1_3|DOCS
+graphics/jpeg-turbo|jpeg-turbo|3.1.4.1|DOCS
+graphics/lcms2|lcms2|2.19.1|DOCS,JPEGICC,TIFFICC
+graphics/lerc|lerc|4.2.0|
+graphics/libdrm|libdrm|2.4.133,1|TESTS
+graphics/libglvnd|libglvnd|1.7.0|X11
+graphics/libheif|libheif|1.22.2_1|AOM,DAV1D,EXAMPLES,FFMPEG,JPEG,LIBDE265,OPENH264,OPENJPEG,OPENJPH,RAV1E,SVTAV1,X265
+graphics/libjxl|libjxl|0.12.0|GIF,JPEG,LCMS2,LTO,MANPAGES,OPENEXR,PIXBUF,PNG
+graphics/liblqr-1|liblqr-1|0.4.2|EXAMPLES,HTMLDOCS
+graphics/libplacebo|libplacebo|7.360.1|GLSLANG,LCMS2,LIBUNWIND,OPENGL,SHADERC,TEST,VULKAN,XXHASH
+graphics/libraw|libraw|0.21.5_1|DOCS,EXAMPLES,JASPER,JPEG,LCMS2,OPENMP,OPTIMIZED_CFLAGS,RPIRAW,X3F
+graphics/librsvg2-rust|librsvg2-rust|2.62.3|DOCS,VAPI
+graphics/libwmf|libwmf-nox11|0.2.15|
+graphics/mesa-libs|mesa-libs|26.1.3|WAYLAND,X11,ZSTD
+graphics/openexr|openexr|3.4.15|DOCS,EXAMPLES
+graphics/openjpeg|openjpeg|2.5.4_2|
+graphics/openjph|openjph|0.30.1|
+graphics/pecl-imagick|php83-pecl-imagick|3.8.1|
+graphics/php83-exif|php83-exif|8.3.33|
+graphics/php83-gd|php83-gd|8.3.33|JIS,WEBP,X11
+graphics/png|png|1.6.58|APNG,SIMD
+graphics/poppler-data|poppler-data|0.4.12|
+graphics/shaderc|shaderc|2026.2_1|DOCS
+graphics/spirv-tools|spirv-tools|2026.2|DOCS
+graphics/tiff|tiff|4.7.2|DOCS
+graphics/vulkan-loader|vulkan-loader|1.4.356|WAYLAND,XCB,XLIB
+graphics/wayland|wayland|1.25.0|
+graphics/webp|webp|1.6.0|IMGCONV,X11
+lang/gcc14|gcc14|14.2.0_6|GRAPHITE,LTO_BOOTSTRAP,MULTILIB,STANDARD_BOOTSTRAP
+lang/lua53|lua53|5.3.6_1|APICHECK,ASSERT,DOCS,EDITNONE,LIBEDIT,LIBEDIT_DL,READLINE
+lang/p5-Error|p5-Error|0.17030|
+lang/perl5.42|perl5|5.42.3|DEBUG,DOT_INC,DTRACE,GDBM,MULTIPLICITY,PERL_64BITINT,PERL_MALLOC,SITECUSTOMIZE
+lang/php83-extensions|php83-extensions|1.0|BCMATH,BZ2,CALENDAR,CTYPE,CURL,DBA,DOM,ENCHANT,EXIF,FFI,FILEINFO,FILTER,FTP,GD,GETTEXT,GMP,ICONV,IMAP,INTL,LDAP,MBSTRING,MYSQLI,ODBC,OPCACHE,PCNTL,PDO,PDO_DBLIB,PDO_FIREBIRD,PDO_MYSQL,PDO_ODBC,PDO_PGSQL,PDO_SQLITE,PGSQL,PHAR,POSIX,PSPELL,READLINE,SESSION,SHMOP,SIMPLEXML,SNMP,SOAP,SOCKETS,SODIUM,SQLITE3,SYSVMSG,SYSVSEM,SYSVSHM,TIDY,TOKENIZER,XML,XMLREADER,XMLWRITER,XSL,ZIP,ZLIB
+lang/php83|php83|8.3.33|CGI,CLI,DEBUG,DTRACE,EMBED,FPM,IPV6,LINKTHR,MYSQLND,NOASLR,PCRE,PHPDBG,ZTS
+lang/python312|python312|3.12.14|DEBUG,FNV,IPV6,LIBMPDEC,LTO,NLS,PYMALLOC,SIPHASH
+lang/tcl86|tcl86|8.6.18_1|DEBUG,DTRACE,TCLMAN,THREADS,TZDATA
+mail/panda-cclient|panda-cclient|20130621_3|IPV6,MBX_DEFAULT,SSL,SSL_AND_PLAINTEXT
+mail/php83-imap|php83-imap|8.3.33|
+math/fftw3|fftw3|3.3.10_5|G77_WRAPPERS,OPENMP,OPENMPI,OPTIMIZED_CFLAGS,SIMD
+math/gmp|gmp|6.3.0|CPU_OPTS,INFO
+math/Imath|Imath|3.2.2_4|DOCS,LARGE_STACK,PYTHON
+math/mpc|mpc|1.4.1|
+math/mpdecimal|mpdecimal|4.0.1|
+math/mpfr|mpfr|4.2.2,1|DOCS,INFO
+math/openblas|openblas|0.3.33,2|AVX,AVX2,AVX512,DYNAMIC_ARCH,INTERFACE64,OPENMP
+math/php83-bcmath|php83-bcmath|8.3.33|
+math/py-numpy|py312-numpy|2.4.6_1,1|BLIS,DOCS,FLEXIBLAS,MIN,NATIVE,NETLIB,NONE,OPENBLAS
+misc/help2man|help2man|1.49.3_1|NLS
+misc/hwdata|hwdata|0.409,1|
+misc/mc|mc|4.8.32|ASPELL,DOCS,EDITOR,EXTATTR,ICONV,NCURSES,NLS,PCRE2,SFTP,SLANG,SUBSHELL,X11
+misc/php83-calendar|php83-calendar|8.3.33|
+misc/shared-mime-info|shared-mime-info|2.4_2|
+multimedia/aom|aom|3.14.1_1|VMAF
+multimedia/dav1d|dav1d|1.5.4|SDL,TEST,XXHASH
+multimedia/ffmpeg|ffmpeg|8.1.2_1,1|ALSA,AMR_NB,AMR_WB,AOM,ARIBB24,ASM,ASS,BS2B,CACA,CDIO,CODEC2,DAV1D,DC1394,DEBUG,DOCS,DRM,DVD,FDK_AAC,FLITE,FONTCONFIG,FREETYPE,FREI0R,FRIBIDI,GCRYPT,GLSLANG,GME,GMP,GNUTLS,GPL3,GSM,HARFBUZZ,ICONV,ILBC,JACK,JXL,KVAZAAR,LADSPA,LAME,LCMS2,LENSFUN,LIBBLURAY,LIBPLACEBO,LIBRSVG2,LIBXML2,LTO,LV2,MFX,MODPLUG,MYSOFA,NETWORK,NONFREE,NVENC,OPENAL,OPENCL,OPENGL,OPENH264,OPENJPEG,OPENMPT,OPENSSL,OPTIMIZED_CFLAGS,OPUS,POCKETSPHINX,PULSEAUDIO,RABBITMQ,RAV1E,RIST,RTCPU,RUBBERBAND,SDL,SHADERC,SMB,SNAPPY,SNDIO,SOXR,SPEEX,SRT,SSH,SVTAV1,TENSORFLOW,TESSERACT,THEORA,TWOLAME,V4L,VAAPI,VAPOURSYNTH,VDPAU,VIDSTAB,VMAF,VORBIS,VO_AMRWBENC,VPL,VPX,VULKAN,VVENC,WEBP,X264,X265,XCB,XVID,XVIDEO,ZIMG,ZMQ,ZVBI
+multimedia/libass|libass|0.17.5|ASM,UNIBREAK
+multimedia/libbluray|libbluray|1.4.1,1|JAVA
+multimedia/libdvdnav|libdvdnav|7.0.0|DOCS
+multimedia/libdvdread|libdvdread|7.0.0|DOCS,DVDCSS_DLOPEN,DVDCSS_LINK
+multimedia/libudfread|libudfread|1.2.0|
+multimedia/libv4l|libv4l|1.23.0_5|
+multimedia/libva|libva|2.24.1|WAYLAND,X11
+multimedia/libvdpau|libvdpau|1.5|
+multimedia/libvpx|libvpx|1.16.0|
+multimedia/libx264|libx264|0.164.3095|ASM,DEBUG,OPENCL,PGO
+multimedia/openh264|openh264|2.6.0,2|DEBUG,PLUGINS,TEST
+multimedia/svt-av1|svt-av1|4.1.0|LTO
+multimedia/vmaf|vmaf|3.2.0|
+multimedia/x265|x265|4.1|DEBUG,HI10P,HI12P,HI8P,OPTIMIZED_FLAGS,SVTHEVC,VMAF
+net/avahi-app|avahi-app|0.8_6|
+net/openldap26-client|openldap26-client|2.6.13|DEBUG,DOCS,FETCH,GSSAPI
+net/p5-URI|p5-URI|5.34|
+ports-mgmt/pkg|pkg|2.7.5|DOCS
+ports-mgmt/portconfig|portconfig|0.6.2_2|NCURSES,SLANG
+print/cups|cups|2.4.19_1|AVAHI,DBUS,DOCS,GNUTLS,IPPTOOL,LIBPAPER,NLS,OPENSSL,X11
+print/freetype2|freetype2|2.14.3|BROTLI,DEBUG,DOCS,LONG_PCF_NAMES,PNG,SUBPIXEL_RENDERING,TABLE_VALIDATION
+print/ghostscript10|ghostscript10|10.07.1|CUPS,IJS,TESSERACT,X11
+print/gsfonts|gsfonts|8.11_8|DOCS
+print/harfbuzz|harfbuzz|14.2.1|DOCS
+print/indexinfo|indexinfo|0.3.1_1|
+print/libpaper|libpaper|1.1.28_1|
+print/psutils|psutils|1.17_6|
+print/texinfo|texinfo|7.3_1,1|NLS
+security/cyrus-sasl2|cyrus-sasl|2.1.28_6|ALWAYSTRUE,ANONYMOUS,AUTHDAEMOND,BDB,BDB1,CRAM,DIGEST,DOCS,GDBM,KEEP_DB_OPEN,LMDB,LOGIN,NTLM,OBSOLETE_CRAM_ATTR,OBSOLETE_DIGEST_ATTR,OPIE,OTP,PLAIN,SASLDB_IN_VAR,SCRAM
+security/gnutls|gnutls|3.8.13|DANE,EXAMPLES,IDN,KTLS,MAN3,NLS,P11KIT,SRP
+security/libargon2|libargon2|20190702_1|
+security/libfido2|libfido2|1.17.0|DOCS
+security/libssh2|libssh2|1.11.1_1,3|GCRYPT,OPENSSL,STATIC,TRACE
+security/libtasn1|libtasn1|4.21.0|DOCS
+security/nettle|nettle|3.10.2|DOCS,EXAMPLES
+security/p11-kit|p11-kit|0.26.2|DOCS,MANPAGES,TEST
+security/p5-Authen-SASL|p5-Authen-SASL|2.1900|KERBEROS
+security/p5-Crypt-URandom|p5-Crypt-URandom|0.54|
+security/p5-Digest-HMAC|p5-Digest-HMAC|1.05|
+security/p5-IO-Socket-SSL|p5-IO-Socket-SSL|2.099|CERTS,EXAMPLES,IDN
+security/p5-Net-SSLeay|p5-Net-SSLeay|1.94|EXAMPLES
+security/php83-filter|php83-filter|8.3.33|
+security/rhash|rhash|1.4.6|DOCS,NLS
+security/sudo|sudo|1.9.17p2_2|AUDIT,DISABLE_AUTH,DISABLE_ROOT_SUDO,DOCS,EXAMPLES,GSSAPI_BASE,GSSAPI_HEIMDAL,GSSAPI_MIT,INSULTS,LDAP,NLS,NOARGS_SHELL,OPIE,PAM,PYTHON,SSL
+shells/bash|bash|5.3.15|DOCS,FDESCFS,HELP,NLS,PORTS_READLINE,STATIC,SYSBASHRC,SYSLOG
+sysutils/gnome_subr|gnome_subr|1.0|
+sysutils/htop|htop|3.5.3|LSOF
+sysutils/libdisplay-info|libdisplay-info|0.3.0|
+sysutils/liburcu|liburcu|0.15.3_1|DOCS
+sysutils/php83-fileinfo|php83-fileinfo|8.3.33|
+sysutils/php83-posix|php83-posix|8.3.33|
+sysutils/screen|screen|5.0.1_6|INFO,MULTIUSER,NCURSES_BASE,NCURSES_DEFAULT,NCURSES_PORT,NOSOCKETDIR,SYSTEM_SCREENRC
+textproc/diffutils|diffutils|3.12|NLS
+textproc/expat2|expat|2.8.2|DOCS,STATIC,TEST
+textproc/groff|groff|1.24.1_1|DOCS,EXAMPLES,UCHARDET
+textproc/libunibreak|libunibreak|7.0,1|
+textproc/libxml2|libxml2|2.15.4|HTTP,ICU,MANPAGES,READLINE,STATIC,THREAD_ALLOC,ZLIB
+textproc/p5-Unicode-EastAsianWidth|p5-Unicode-EastAsianWidth|12.0|
+textproc/php83-ctype|php83-ctype|8.3.33|
+textproc/php83-dom|php83-dom|8.3.33|
+textproc/php83-simplexml|php83-simplexml|8.3.33|
+textproc/php83-xml|php83-xml|8.3.33|
+textproc/php83-xmlreader|php83-xmlreader|8.3.33|
+textproc/php83-xmlwriter|php83-xmlwriter|8.3.33|
+textproc/py-docutils|py312-docutils|0.21.2,1|PYGMENTS
+textproc/py-gi-docgen|py312-gi-docgen|2026.1|
+textproc/py-markdown|py312-markdown|3.10.3|
+textproc/py-markupsafe|py312-markupsafe|3.0.3|
+textproc/py-pygments|py312-pygments|2.21.0|
+textproc/py-smartypants|py312-smartypants|2.0.2|
+textproc/py-toml|py312-toml|0.10.2_1|
+textproc/py-tomlkit|py312-tomlkit|0.15.1|
+textproc/py-typogrify|py312-typogrify|2.1.0|
+textproc/uchardet|uchardet|0.0.8_1|
+www/apache24|apache24|2.4.68|ACCESS_COMPAT,ACTIONS,ALIAS,ALLOWMETHODS,ASIS,AUTHNZ_FCGI,AUTHNZ_LDAP,AUTHN_ANON,AUTHN_CORE,AUTHN_DBD,AUTHN_DBM,AUTHN_FILE,AUTHN_SOCACHE,AUTHZ_CORE,AUTHZ_DBD,AUTHZ_DBM,AUTHZ_GROUPFILE,AUTHZ_HOST,AUTHZ_OWNER,AUTHZ_USER,AUTH_BASIC,AUTH_DIGEST,AUTH_FORM,AUTOINDEX,BROTLI,BUCKETEER,BUFFER,CACHE,CACHE_DISK,CACHE_SOCACHE,CASE_FILTER,CASE_FILTER_IN,CERN_META,CGI,CGID,CHARSET_LITE,DATA,DAV,DAV_FS,DAV_LOCK,DBD,DEFLATE,DIALUP,DIR,DOCS,DUMPIO,ECHO,ENV,EXAMPLE_HOOKS,EXAMPLE_IPC,EXPIRES,EXT_FILTER,FILE_CACHE,FILTER,GDBM,HEADERS,HEARTBEAT,HEARTMONITOR,HTTP2,IDENT,IMAGEMAP,INCLUDE,INFO,IPV4_MAPPED,LBMETHOD_BYBUSYNESS,LBMETHOD_BYREQUESTS,LBMETHOD_BYTRAFFIC,LBMETHOD_HEARTBEAT,LDAP,LOGIO,LOG_DEBUG,LOG_FORENSIC,LUA,LUAJIT,MACRO,MD,MIME,MIME_MAGIC,MPM_EVENT,MPM_PREFORK,MPM_SHARED,MPM_WORKER,NEGOTIATION,OPTIONAL_FN_EXPORT,OPTIONAL_FN_IMPORT,OPTIONAL_HOOK_EXPORT,OPTIONAL_HOOK_IMPORT,PROXY,PROXY_AJP,PROXY_BALANCER,PROXY_CONNECT,PROXY_EXPRESS,PROXY_FCGI,PROXY_FDPASS,PROXY_FTP,PROXY_HCHECK,PROXY_HTML,PROXY_HTTP,PROXY_HTTP2,PROXY_SCGI,PROXY_UWSGI,PROXY_WSTUNNEL,RATELIMIT,REFLECTOR,REMOTEIP,REQTIMEOUT,REQUEST,REWRITE,SED,SESSION,SESSION_COOKIE,SESSION_CRYPTO,SESSION_DBD,SETENVIF,SLOTMEM_PLAIN,SLOTMEM_SHM,SOCACHE_DBM,SOCACHE_DC,SOCACHE_MEMCACHE,SOCACHE_REDIS,SOCACHE_SHMCB,SPELING,SSL,STATUS,SUBSTITUTE,SUEXEC,SUEXEC_SYSLOG,UNIQUE_ID,USERDIR,USERTRACK,VERSION,VHOST_ALIAS,WATCHDOG,XML2ENC
+www/libnghttp2|libnghttp2|1.69.0|
+www/mod_fastcgi|ap24-mod_fastcgi|2.4.7.1|DOCS
+www/mod_php83|mod_php83|8.3.33|AP2FILTER,DEBUG,DTRACE,IPV6,LINKTHR,MYSQLND,NOASLR,PCRE,PHPDBG,ZTS
+www/p5-Mozilla-CA|p5-Mozilla-CA|20260813|
+www/php83-opcache|php83-opcache|8.3.33|
+www/php83-session|php83-session|8.3.33|
+www/srt|srt|1.5.5|GNUTLS,OPENSSL
+x11-fonts/fontconfig|fontconfig|2.17.1,1|BITMAPS,DOCS,HINTING_FULL,HINTING_MEDIUM,HINTING_NONE,HINTING_SLIGHT,NLS,TEST
+x11-fonts/libfontenc|libfontenc|1.1.9|
+x11-fonts/libXft|libXft|2.3.8|
+x11-fonts/mkfontscale|mkfontscale|1.2.4|
+x11-fonts/urw-base35-fonts|urw-base35-fonts|20200910|
+x11-toolkits/libXt|libXt|1.3.1,1|
+x11-toolkits/pango|pango|1.57.1|DOCS,LANG_TH,MANPAGES,X11
+x11/libICE|libICE|1.1.2,1|
+x11/libSM|libSM|1.2.6,1|
+x11/libX11|libX11|1.8.13_1,1|
+x11/libXau|libXau|1.0.12|
+x11/libxcb|libxcb|1.17.0|DOCS
+x11/libXcursor|libXcursor|1.2.3|
+x11/libXdamage|libXdamage|1.1.7|
+x11/libXdmcp|libXdmcp|1.1.5|
+x11/libXext|libXext|1.3.7,1|
+x11/libXfixes|libXfixes|6.0.1|
+x11/libXi|libXi|1.8.3,1|
+x11/libxkbcommon|libxkbcommon|1.13.2|EVDEV,WAYLAND,X11
+x11/libXrandr|libXrandr|1.5.5|
+x11/libXrender|libXrender|0.9.12|
+x11/libXScrnSaver|libXScrnSaver|1.2.4_1|
+x11/libxshmfence|libxshmfence|1.3.3|
+x11/libXv|libXv|1.0.13,1|
+x11/libXxf86vm|libXxf86vm|1.1.7|
+x11/pixman|pixman|0.46.4|OPENMP,TEST
+x11/xkeyboard-config|xkeyboard-config|2.48|ETERSOFT,NLS,X11
+x11/xorgproto|xorgproto|2025.1|DOCS
+# echo "== APACHE DIFFS"
+== APACHE DIFFS
+# ls -la /usr/local/etc/apache24/modules.d/
+total 4
+drwxr-xr-x  2 root wheel   3  9 сент. 11:09 .
+drwxr-xr-x  6 root wheel  14 30 сент. 09:31 ..
+-rw-r--r--  1 root wheel 447  9 сент. 11:09 README_modules.d
+# cat /usr/local/etc/apache24/modules.d/*.conf
+cat: /usr/local/etc/apache24/modules.d/*.conf: No such file or directory
+# echo "--- diff httpd.conf"
+--- diff httpd.conf
+# diff -u /usr/local/etc/apache24/httpd.conf.sample /usr/local/etc/apache24/httpd.conf | head -120
+--- /usr/local/etc/apache24/httpd.conf.sample	2026-09-09 11:08:46.113854000 +0300
++++ /usr/local/etc/apache24/httpd.conf	2026-09-09 14:11:05.659228000 +0300
+@@ -89,7 +89,7 @@
+ #LoadModule cache_module libexec/apache24/mod_cache.so
+ #LoadModule cache_disk_module libexec/apache24/mod_cache_disk.so
+ #LoadModule cache_socache_module libexec/apache24/mod_cache_socache.so
+-#LoadModule socache_shmcb_module libexec/apache24/mod_socache_shmcb.so
++LoadModule socache_shmcb_module libexec/apache24/mod_socache_shmcb.so
+ #LoadModule socache_dbm_module libexec/apache24/mod_socache_dbm.so
+ #LoadModule socache_memcache_module libexec/apache24/mod_socache_memcache.so
+ #LoadModule watchdog_module libexec/apache24/mod_watchdog.so
+@@ -145,7 +145,7 @@
+ #LoadModule session_dbd_module libexec/apache24/mod_session_dbd.so
+ #LoadModule slotmem_shm_module libexec/apache24/mod_slotmem_shm.so
+ #LoadModule slotmem_plain_module libexec/apache24/mod_slotmem_plain.so
+-#LoadModule ssl_module libexec/apache24/mod_ssl.so
++LoadModule ssl_module libexec/apache24/mod_ssl.so
+ #LoadModule dialup_module libexec/apache24/mod_dialup.so
+ #LoadModule http2_module libexec/apache24/mod_http2.so
+ #LoadModule proxy_http2_module libexec/apache24/mod_proxy_http2.so
+@@ -176,10 +176,24 @@
+ #LoadModule imagemap_module libexec/apache24/mod_imagemap.so
+ #LoadModule actions_module libexec/apache24/mod_actions.so
+ #LoadModule speling_module libexec/apache24/mod_speling.so
+-#LoadModule userdir_module libexec/apache24/mod_userdir.so
++LoadModule userdir_module libexec/apache24/mod_userdir.so
+ LoadModule alias_module libexec/apache24/mod_alias.so
+-#LoadModule rewrite_module libexec/apache24/mod_rewrite.so
++LoadModule rewrite_module libexec/apache24/mod_rewrite.so
++#LoadModule fastcgi_module     libexec/apache24/mod_fastcgi.so
++LoadModule php_module         libexec/apache24/libphp.so
+ 
++<FilesMatch "\.php$">
++    SetHandler application/x-httpd-php
++</FilesMatch>
++<FilesMatch "\.phps$">
++    SetHandler application/x-httpd-php-source
++</FilesMatch>
++
++
++ExtendedStatus On
++
++Protocols h2 h2c http/1.1
++
+ # Third party modules
+ IncludeOptional etc/apache24/modules.d/[0-9][0-9][0-9]_*.conf
+  
+@@ -247,8 +261,8 @@
+ # documents. By default, all requests are taken from this directory, but
+ # symbolic links and aliases may be used to point to other locations.
+ #
+-DocumentRoot "/usr/local/www/apache24/data"
+-<Directory "/usr/local/www/apache24/data">
++#DocumentRoot "/usr/local/www/apache24/data"
++#<Directory "/usr/local/www/apache24/data">
+     #
+     # Possible values for the Options directive are "None", "All",
+     # or any combination of:
+@@ -261,27 +275,27 @@
+     # http://httpd.apache.org/docs/2.4/mod/core.html#options
+     # for more information.
+     #
+-    Options Indexes FollowSymLinks
++#    Options Indexes FollowSymLinks
+ 
+     #
+     # AllowOverride controls what directives may be placed in .htaccess files.
+     # It can be "All", "None", or any combination of the keywords:
+     #   AllowOverride FileInfo AuthConfig Limit
+     #
+-    AllowOverride None
++#    AllowOverride None
+ 
+     #
+     # Controls who can get stuff from this server.
+     #
+-    Require all granted
+-</Directory>
++#    Require all granted
++#</Directory>
+ 
+ #
+ # DirectoryIndex: sets the file that Apache will serve if a directory
+ # is requested.
+ #
+ <IfModule dir_module>
+-    DirectoryIndex index.html
++    DirectoryIndex index.html index.php
+ </IfModule>
+ 
+ #
+@@ -500,13 +514,13 @@
+ #Include etc/apache24/extra/httpd-languages.conf
+ 
+ # User home directories
+-#Include etc/apache24/extra/httpd-userdir.conf
++Include etc/apache24/extra/httpd-userdir.conf
+ 
+ # Real-time info on requests and configuration
+ #Include etc/apache24/extra/httpd-info.conf
+ 
+ # Virtual hosts
+-#Include etc/apache24/extra/httpd-vhosts.conf
++Include etc/apache24/extra/httpd-vhosts.conf
+ 
+ # Local access to the Apache HTTP Server Manual
+ #Include etc/apache24/extra/httpd-manual.conf
+@@ -515,7 +529,7 @@
+ #Include etc/apache24/extra/httpd-dav.conf
+ 
+ # Various default settings
+-#Include etc/apache24/extra/httpd-default.conf
++Include etc/apache24/extra/httpd-default.conf
+ 
+ # Configure mod_proxy_html to understand HTML4/XHTML1
+ <IfModule proxy_html_module>
+@@ -523,7 +537,7 @@
+ </IfModule>
+ 
+ # Secure (SSL/TLS) connections
+# echo "--- diff vhosts"
+--- diff vhosts
+# diff -u /usr/local/etc/apache24/extra/httpd-vhosts.conf.sample /usr/local/etc/apache24/extra/httpd-vhosts.conf | head -80
+--- /usr/local/etc/apache24/extra/httpd-vhosts.conf.sample	2026-09-09 11:08:46.154636000 +0300
++++ /usr/local/etc/apache24/extra/httpd-vhosts.conf	2026-09-09 21:03:49.331738000 +0300
+@@ -21,21 +21,12 @@
+ # match a ServerName or ServerAlias in any <VirtualHost> block.
+ #
+ <VirtualHost *:80>
+-    ServerAdmin webmaster@dummy-host.example.com
+-    DocumentRoot "/usr/local/docs/dummy-host.example.com"
+-    ServerName dummy-host.example.com
+-    ServerAlias www.dummy-host.example.com
+-    ErrorLog "/var/log/dummy-host.example.com-error_log"
+-    CustomLog "/var/log/dummy-host.example.com-access_log" common
++    ServerAdmin admin@test.uralkm.ru
++    DocumentRoot "/home/uralkm/public_html"
++    ServerName test.uralkm.ru
++    Redirect permanent / https://test.uralkm.ru/
++#    ServerAlias www.dummy-host.example.com
++    ErrorLog "/home/uralkm/www_log/test.uralkm.ru-error_log"
++    CustomLog "/home/uralkm/www_log/test.uralkm.ru-access_log" common
+ </VirtualHost>
+-
+-<VirtualHost *:80>
+-    ServerAdmin webmaster@dummy-host2.example.com
+-    DocumentRoot "/usr/local/docs/dummy-host2.example.com"
+-    ServerName dummy-host2.example.com
+-    ErrorLog "/var/log/dummy-host2.example.com-error_log"
+-    CustomLog "/var/log/dummy-host2.example.com-access_log" common
+-</VirtualHost>
+-
+-
+ 
+# echo "--- diff ssl"
+--- diff ssl
+# diff -u /usr/local/etc/apache24/extra/httpd-ssl.conf.sample /usr/local/etc/apache24/extra/httpd-ssl.conf | head -120
+--- /usr/local/etc/apache24/extra/httpd-ssl.conf.sample	2026-09-09 11:08:46.147882000 +0300
++++ /usr/local/etc/apache24/extra/httpd-ssl.conf	2026-09-09 14:03:24.162227000 +0300
+@@ -118,18 +118,18 @@
+ ## SSL Virtual Host Context
+ ##
+ 
+-<VirtualHost _default_:443>
++#<VirtualHost _default_:443>
+ 
+ #   General setup for the virtual host
+-DocumentRoot "/usr/local/www/apache24/data"
+-ServerName www.example.com:443
+-ServerAdmin you@example.com
+-ErrorLog "/var/log/httpd-error.log"
+-TransferLog "/var/log/httpd-access.log"
++#DocumentRoot "/usr/local/www/apache24/data"
++#ServerName www.example.com:443
++#ServerAdmin you@example.com
++#ErrorLog "/var/log/httpd-error.log"
++#TransferLog "/var/log/httpd-access.log"
+ 
+ #   SSL Engine Switch:
+ #   Enable/Disable SSL for this virtual host.
+-SSLEngine on
++#SSLEngine on
+ 
+ #   Server Certificate:
+ #   Point SSLCertificateFile at a PEM encoded certificate.  If
+@@ -141,7 +141,7 @@
+ #   Some ECC cipher suites (http://www.ietf.org/rfc/rfc4492.txt)
+ #   require an ECC certificate which can also be configured in
+ #   parallel.
+-SSLCertificateFile "/usr/local/etc/apache24/server.crt"
++#SSLCertificateFile "/usr/local/etc/apache24/server.crt"
+ #SSLCertificateFile "/usr/local/etc/apache24/server-dsa.crt"
+ #SSLCertificateFile "/usr/local/etc/apache24/server-ecc.crt"
+ 
+@@ -151,7 +151,7 @@
+ #   you've both a RSA and a DSA private key you can configure
+ #   both in parallel (to also allow the use of DSA ciphers, etc.)
+ #   ECC keys, when in use, can also be configured in parallel
+-SSLCertificateKeyFile "/usr/local/etc/apache24/server.key"
++#SSLCertificateKeyFile "/usr/local/etc/apache24/server.key"
+ #SSLCertificateKeyFile "/usr/local/etc/apache24/server-dsa.key"
+ #SSLCertificateKeyFile "/usr/local/etc/apache24/server-ecc.key"
+ 
+@@ -246,12 +246,12 @@
+ #     This enables optimized SSL connection renegotiation handling when SSL
+ #     directives are used in per-directory context. 
+ #SSLOptions +FakeBasicAuth +ExportCertData +StrictRequire
+-<FilesMatch "\.(cgi|shtml|phtml|php)$">
+-    SSLOptions +StdEnvVars
+-</FilesMatch>
+-<Directory "/usr/local/www/apache24/cgi-bin">
+-    SSLOptions +StdEnvVars
+-</Directory>
++#<FilesMatch "\.(cgi|shtml|phtml|php)$">
++#    SSLOptions +StdEnvVars
++#</FilesMatch>
++#<Directory "/usr/local/www/apache24/cgi-bin">
++#    SSLOptions +StdEnvVars
++#</Directory>
+ 
+ #   SSL Protocol Adjustments:
+ #   The safe and default but still SSL/TLS standard compliant shutdown
+@@ -277,14 +277,40 @@
+ #   Similarly, one has to force some clients to use HTTP/1.0 to workaround
+ #   their broken HTTP/1.1 implementation. Use variables "downgrade-1.0" and
+ #   "force-response-1.0" for this.
+-BrowserMatch "MSIE [2-5]" \
+-         nokeepalive ssl-unclean-shutdown \
+-         downgrade-1.0 force-response-1.0
++#BrowserMatch "MSIE [2-5]" \
++#         nokeepalive ssl-unclean-shutdown \
++#         downgrade-1.0 force-response-1.0
+ 
+ #   Per-Server Logging:
+ #   The home of a custom SSL log file. Use this when you want a
+ #   compact non-error SSL logfile on a virtual host basis.
+-CustomLog "/var/log/httpd-ssl_request.log" \
++#CustomLog "/var/log/httpd-ssl_request.log" \
++#          "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
++
++#</VirtualHost>                                  
++<VirtualHost 83.242.170.131:443>
++    DocumentRoot /home/uralkm/public_html
++    ServerName test.uralkm.ru
++    ServerAdmin uralkm@test.uralkm.ru
++    ErrorLog "/home/uralkm/www_log/test.uralkm.ru-ssl-error_log"
++    CustomLog "/home/uralkm/www_log/test.uralkm.ru-ssl-access_log" combined
++    SSLCertificateFile /usr/local/etc/letsencrypt/live/test.uralkm.ru/cert.pem
++    SSLCertificateKeyFile /usr/local/etc/letsencrypt/live/test.uralkm.ru/privkey.pem
++    SSLCertificateChainFile /usr/local/etc/letsencrypt/live/test.uralkm.ru/fullchain.pem
++
++    SSLEngine on
++    #SSLOptions +FakeBasicAuth +ExportCertData +StrictRequire
++    <FilesMatch "\.(cgi|shtml|phtml|php)$">
++        SSLOptions +StdEnvVars
++    </FilesMatch>
++    <Directory "/usr/local/www/apache24/cgi-bin">
++        SSLOptions +StdEnvVars
++    </Directory>
++
++    BrowserMatch "MSIE [2-5]" \
++             nokeepalive ssl-unclean-shutdown \
++             downgrade-1.0 force-response-1.0
++    CustomLog "/var/log/httpd-ssl_request.log" \
+           "%t %h %{SSL_PROTOCOL}x %{SSL_CIPHER}x \"%r\" %b"
+ 
+-</VirtualHost>                                  
++</VirtualHost>
+# echo "--- diff default"
+--- diff default
+# diff -u /usr/local/etc/apache24/extra/httpd-default.conf.sample /usr/local/etc/apache24/extra/httpd-default.conf | head -40
+--- /usr/local/etc/apache24/extra/httpd-default.conf.sample	2026-09-09 11:08:46.126107000 +0300
++++ /usr/local/etc/apache24/extra/httpd-default.conf	2026-09-09 12:09:37.318725000 +0300
+@@ -52,7 +52,7 @@
+ # Set to one of:  Full | OS | Minor | Minimal | Major | Prod
+ # where Full conveys the most information, and Prod the least.
+ #
+-ServerTokens Full
++ServerTokens OS
+ 
+ #
+ # Optionally add a line containing the server version and virtual host
+# echo "== PHP EXT INI"
+== PHP EXT INI
+# grep -H . /usr/local/etc/php/ext-*.ini | head -60
+/usr/local/etc/php/ext-10-opcache.ini:zend_extension=opcache.so
+/usr/local/etc/php/ext-18-session.ini:extension=session.so
+/usr/local/etc/php/ext-20-bcmath.ini:extension=bcmath.so
+/usr/local/etc/php/ext-20-bz2.ini:extension=bz2.so
+/usr/local/etc/php/ext-20-calendar.ini:extension=calendar.so
+/usr/local/etc/php/ext-20-ctype.ini:extension=ctype.so
+/usr/local/etc/php/ext-20-curl.ini:extension=curl.so
+/usr/local/etc/php/ext-20-dom.ini:extension=dom.so
+/usr/local/etc/php/ext-20-exif.ini:extension=exif.so
+/usr/local/etc/php/ext-20-fileinfo.ini:extension=fileinfo.so
+/usr/local/etc/php/ext-20-filter.ini:extension=filter.so
+/usr/local/etc/php/ext-20-gd.ini:extension=gd.so
+/usr/local/etc/php/ext-20-gettext.ini:extension=gettext.so
+/usr/local/etc/php/ext-20-iconv.ini:extension=iconv.so
+/usr/local/etc/php/ext-20-imagick.ini:extension=imagick.so
+/usr/local/etc/php/ext-20-intl.ini:extension=intl.so
+/usr/local/etc/php/ext-20-mbstring.ini:extension=mbstring.so
+/usr/local/etc/php/ext-20-mysqli.ini:extension=mysqli.so
+/usr/local/etc/php/ext-20-pdo.ini:extension=pdo.so
+/usr/local/etc/php/ext-20-phar.ini:extension=phar.so
+/usr/local/etc/php/ext-20-posix.ini:extension=posix.so
+/usr/local/etc/php/ext-20-simplexml.ini:extension=simplexml.so
+/usr/local/etc/php/ext-20-sqlite3.ini:extension=sqlite3.so
+/usr/local/etc/php/ext-20-tokenizer.ini:extension=tokenizer.so
+/usr/local/etc/php/ext-20-xml.ini:extension=xml.so
+/usr/local/etc/php/ext-20-xmlwriter.ini:extension=xmlwriter.so
+/usr/local/etc/php/ext-20-zip.ini:extension=zip.so
+/usr/local/etc/php/ext-30-imap.ini:extension=imap.so
+/usr/local/etc/php/ext-30-pdo_mysql.ini:extension=pdo_mysql.so
+/usr/local/etc/php/ext-30-pdo_sqlite.ini:extension=pdo_sqlite.so
+/usr/local/etc/php/ext-30-xmlreader.ini:extension=xmlreader.so
+/usr/local/etc/php/ext-99-disable-mail.ini:disable_functions=
+# echo "== MYSQL VARS (as uralkm)"
+== MYSQL VARS (as uralkm)
+# mysql --defaults-extra-file=/home/uralkm/.uralkm-staging/mysql-client.private.cnf -N -e "SHOW GRANTS"
++------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `uralkm`@`localhost`                 |
+| GRANT ALL PRIVILEGES ON `uralkm`.* TO `uralkm`@`localhost` |
++------------------------------------------------------------+
+# mysql --defaults-extra-file=/home/uralkm/.uralkm-staging/mysql-client.private.cnf -N -e "SELECT @@version, @@version_compile_os, @@character_set_server, @@collation_server, @@sql_mode, @@default_storage_engine, @@max_connections, @@time_zone, @@system_time_zone, @@innodb_buffer_pool_size, @@log_bin, @@lower_case_table_names"
++--------+-------------+---------+--------------------+-----------------------------------------------------------------------------------------------------------------------+--------+------+--------+------+-----------+------+------+
+| 8.4.11 | FreeBSD14.3 | utf8mb4 | utf8mb4_0900_ai_ci | ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION | InnoDB | 151  | SYSTEM | MSK  | 134217728 | 1    | 0    |
++--------+-------------+---------+--------------------+-----------------------------------------------------------------------------------------------------------------------+--------+------+--------+------+-----------+------+------+
+# mysql --defaults-extra-file=/home/uralkm/.uralkm-staging/mysql-client.private.cnf -N -e "SHOW VARIABLES LIKE 'character_set%'"
++--------------------------+----------------------------------+
+| character_set_client     | utf8mb4                          |
+| character_set_connection | utf8mb4                          |
+| character_set_database   | utf8mb4                          |
+| character_set_filesystem | binary                           |
+| character_set_results    | utf8mb4                          |
+| character_set_server     | utf8mb4                          |
+| character_set_system     | utf8mb3                          |
+| character_sets_dir       | /usr/local/share/mysql/charsets/ |
++--------------------------+----------------------------------+
+# mysql --defaults-extra-file=/home/uralkm/.uralkm-staging/mysql-client.private.cnf -N -e "SHOW VARIABLES LIKE 'innodb_%'" | head -20
+innodb_adaptive_flushing	ON
+innodb_adaptive_flushing_lwm	10
+innodb_adaptive_hash_index	OFF
+innodb_adaptive_hash_index_parts	8
+innodb_adaptive_max_sleep_delay	150000
+innodb_api_bk_commit_interval	5
+innodb_api_disable_rowlock	OFF
+innodb_api_enable_binlog	OFF
+innodb_api_enable_mdl	OFF
+innodb_api_trx_level	0
+innodb_autoextend_increment	64
+innodb_autoinc_lock_mode	2
+innodb_buffer_pool_chunk_size	134217728
+innodb_buffer_pool_dump_at_shutdown	ON
+innodb_buffer_pool_dump_now	OFF
+innodb_buffer_pool_dump_pct	25
+innodb_buffer_pool_filename	ib_buffer_pool
+innodb_buffer_pool_in_core_file	ON
+innodb_buffer_pool_instances	1
+innodb_buffer_pool_load_abort	OFF
+# echo "== LETSENCRYPT TREE"
+== LETSENCRYPT TREE
+# ls -la /usr/local/etc/letsencrypt
+total 5
+drwxr-xr-x   4 root wheel  4  9 сент. 13:47 .
+drwxr-xr-x  26 root wheel 50  9 сент. 16:36 ..
+drwxr-xr-x   3 root wheel  3  9 сент. 13:47 archive
+drwxr-xr-x   3 root wheel  3  9 сент. 13:47 live
+# ls -la /usr/local/etc/letsencrypt/archive/test.uralkm.ru
+total 45
+drwxr-xr-x  2 root wheel   10 13 дек.  14:51 .
+drwxr-xr-x  3 root wheel    3  9 сент. 13:47 ..
+-rw-r--r--  1 root wheel 1289  9 сент. 13:39 cert1.pem
+-rw-r--r--  1 root wheel 1302 13 дек.  14:51 cert2.pem
+-rw-r--r--  1 root wheel 3523  9 сент. 13:39 chain1.pem
+-rw-r--r--  1 root wheel 3523 13 дек.  14:51 chain2.pem
+-rw-r--r--  1 root wheel 4812  9 сент. 13:39 fullchain1.pem
+-rw-r--r--  1 root wheel 4825 13 дек.  14:51 fullchain2.pem
+-rw-------  1 root wheel  227  9 сент. 13:39 privkey1.pem
+-rw-------  1 root wheel  227 13 дек.  14:51 privkey2.pem
+# ls -la /usr/local/etc/letsencrypt/renewal 2>/dev/null
+# cat /usr/local/etc/letsencrypt/live/test.uralkm.ru/README 2>/dev/null | head -20
+This directory contains your keys and certificates.
+
+`privkey.pem`  : the private key for your certificate.
+`fullchain.pem`: the certificate file used in most server software.
+`chain.pem`    : used for OCSP stapling in Nginx >=1.3.7.
+`cert.pem`     : will break many server configurations, and should not be used
+                 without reading further documentation (see link below).
+
+WARNING: DO NOT MOVE OR RENAME THESE FILES!
+         Certbot expects these files to remain in this location in order
+         to function properly!
+
+We recommend not moving these files. For more information, see the Certbot
+User Guide at https://certbot.eff.org/docs/using.html#where-are-my-certificates.
+# ls -la /usr/local/etc/letsencrypt/accounts 2>/dev/null | head
+# exit

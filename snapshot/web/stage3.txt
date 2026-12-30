@@ -1,0 +1,172 @@
+Password:
+# echo "== PHP ext-99-disable-mail.ini"
+== PHP ext-99-disable-mail.ini
+# cat /usr/local/etc/php/ext-99-disable-mail.ini
+disable_functions=
+# echo "== CRON uralkm_catalog_test"
+== CRON uralkm_catalog_test
+# cat /etc/cron.d/uralkm_catalog_test
+# UralKM TEST catalog indexes only; release 20260924
+SHELL=/bin/sh
+PATH=/bin:/usr/bin:/usr/local/bin
+MAILTO=""
+* * * * * www /usr/local/bin/php -d short_open_tag=1 -d max_execution_time=50 /usr/local/libexec/uralkm-catalog-scheduler/runner.php >/dev/null 2>&1
+# echo "== MYSQL CLIENT CNF (redacted)"
+== MYSQL CLIENT CNF (redacted)
+# sed -E 's/^(password[[:space:]]*=).*/\1 <REDACTED>/' /home/uralkm/.uralkm-staging/mysql-client.private.cnf
+[client]
+user=uralkm
+password= <REDACTED>
+host=localhost
+protocol=SOCKET
+default-character-set=utf8mb4
+# echo "== MYSQL DB (as uralkm)"
+== MYSQL DB (as uralkm)
+# mysql --defaults-extra-file=/home/uralkm/.uralkm-staging/mysql-client.private.cnf -N -e "SHOW CREATE DATABASE uralkm; SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='uralkm'; SELECT @@character_set_database, @@collation_database, @@sql_mode, @@time_zone, @@system_time_zone;"
++--------+----------------------------------------------------------------------------------------------------------------------------------+
+| uralkm | CREATE DATABASE `uralkm` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */ |
++--------+----------------------------------------------------------------------------------------------------------------------------------+
++----+
+| 81 |
++----+
++---------+--------------------+-----------------------------------------------------------------------------------------------------------------------+--------+------+
+| utf8mb4 | utf8mb4_0900_ai_ci | ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION | SYSTEM | MSK  |
++---------+--------------------+-----------------------------------------------------------------------------------------------------------------------+--------+------+
+# echo "== APACHE INCLUDES"
+== APACHE INCLUDES
+# grep -nE "^\s*Include|^\s*IncludeOptional" /usr/local/etc/apache24/httpd.conf
+198:IncludeOptional etc/apache24/modules.d/[0-9][0-9][0-9]_*.conf
+517:Include etc/apache24/extra/httpd-userdir.conf
+523:Include etc/apache24/extra/httpd-vhosts.conf
+532:Include etc/apache24/extra/httpd-default.conf
+536:Include etc/apache24/extra/proxy-html.conf
+540:Include etc/apache24/extra/httpd-ssl.conf
+551:Include etc/apache24/Includes/*.conf
+# echo "== WP-CONTENT"
+== WP-CONTENT
+# ls /home/uralkm/public_html/wp-content/
+index.php	mu-plugins	themes
+languages	plugins		uploads
+# ls /home/uralkm/public_html/wp-content/plugins/ | head -30
+advanced-custom-fields
+code-snippets
+contact-form-7
+custom-field-suite
+cyr3lat
+index-wp-mysql-for-speed
+jetpack
+load-more-products-for-woocommerce
+regenerate-thumbnails
+simple-custom-post-order
+taxonomy-terms-order
+uralkm-runtime-compatibility
+uralkm-security-hardening
+woocommerce
+woocommerce-advanced-csv-importer
+woocommerce-ajax-filters
+wordpress-seo
+wp-file-manager
+yith-woocommerce-compare
+yith-woocommerce-wishlist
+# ls /home/uralkm/public_html/wp-content/themes/
+twentytwentyfour	uralkm
+# echo "== SERVICES DIR"
+== SERVICES DIR
+# ls -la /home/uralkm/.uralkm-services 2>/dev/null | head -15
+total 20
+drwxrwx---   3 root   www     7 18 сент. 14:18 .
+drwxr-xr-x  12 uralkm wheel  21  2 окт.  13:08 ..
+drwxrwx---   2 root   www     9 18 сент. 14:32 checkout-20260918
+-rw-------   1 www    www   287  9 окт.  11:36 dadata-limits.json
+-rw-r-----   1 root   www   147 17 сент. 18:30 dadata.json
+-rw-------   1 www    www     1 18 сент. 13:16 mail-sequence.txt
+-rw-r-----   1 root   www    42 17 сент. 18:30 mail.json
+# echo "== STAGING READY/LOG"
+== STAGING READY/LOG
+# ls -la /home/uralkm/.uralkm-staging/READY /home/uralkm/.uralkm-staging/log 2>/dev/null
+-rw-r-----  1 uralkm www 0  9 сент. 22:01 /home/uralkm/.uralkm-staging/READY
+
+/home/uralkm/.uralkm-staging/log:
+total 78787
+drwxr-x---   3 www    www          5 18 сент. 14:17 .
+drwxr-x---  87 uralkm www        106  4 окт.  12:47 ..
+-rw-r--r--   1 root   www       3943 14 дек.  15:48 php-error.log
+drwxr-x---   2 www    www         25  9 окт.  11:36 wc
+-rw-r--r--   1 www    www 7340918048 14 дек.  16:05 wordpress.log
+# echo "== PORTS TREE"
+== PORTS TREE
+# ls -d /usr/ports 2>/dev/null && ls /usr/ports | head -5
+/usr/ports
+.arcconfig
+.git
+.gitignore
+.hooks
+.mailmap
+# ls -la /usr/ports/.git 2>/dev/null | head -3
+total 7886
+drwxr-xr-x   7 root wheel       12  9 сент. 09:25 .
+drwxr-xr-x  71 root wheel       84  9 сент. 11:44 ..
+# echo "== PKG OPTIONS (%Ok)"
+== PKG OPTIONS (%Ok)
+# pkg query '%o %n %v %Ok' | head -60
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 16BIT_PIXEL
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 BZIP2
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 DJVU
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 DOCS
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 FFMPEG
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 FFTW
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 FLIF
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 FONTCONFIG
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 FPX
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 FREETYPE
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 GRAPHVIZ
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 GSLIB
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 HDRI
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 HEIF
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 JBIG
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 JPEG
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 JPEG2000
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 JXL
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 LCMS2
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 LQR
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 LZMA
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 MODULES
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 OPENEXR
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 OPENMP
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 PDF
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 PERL
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 PNG
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 RAW
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 THREADS
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 TIFF
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 WEBP
+graphics/ImageMagick7 ImageMagick7-nox11 7.1.2.25_1 WMF
+math/Imath Imath 3.2.2_4 DOCS
+math/Imath Imath 3.2.2_4 LARGE_STACK
+math/Imath Imath 3.2.2_4 PYTHON
+devel/abseil abseil 20250127.1_1 
+multimedia/aom aom 3.14.1_1 VMAF
+www/mod_fastcgi ap24-mod_fastcgi 2.4.7.1 DOCS
+www/apache24 apache24 2.4.68 ACCESS_COMPAT
+www/apache24 apache24 2.4.68 ACTIONS
+www/apache24 apache24 2.4.68 ALIAS
+www/apache24 apache24 2.4.68 ALLOWMETHODS
+www/apache24 apache24 2.4.68 ASIS
+www/apache24 apache24 2.4.68 AUTHNZ_FCGI
+www/apache24 apache24 2.4.68 AUTHNZ_LDAP
+www/apache24 apache24 2.4.68 AUTHN_ANON
+www/apache24 apache24 2.4.68 AUTHN_CORE
+www/apache24 apache24 2.4.68 AUTHN_DBD
+www/apache24 apache24 2.4.68 AUTHN_DBM
+www/apache24 apache24 2.4.68 AUTHN_FILE
+www/apache24 apache24 2.4.68 AUTHN_SOCACHE
+www/apache24 apache24 2.4.68 AUTHZ_CORE
+www/apache24 apache24 2.4.68 AUTHZ_DBD
+www/apache24 apache24 2.4.68 AUTHZ_DBM
+www/apache24 apache24 2.4.68 AUTHZ_GROUPFILE
+www/apache24 apache24 2.4.68 AUTHZ_HOST
+www/apache24 apache24 2.4.68 AUTHZ_OWNER
+www/apache24 apache24 2.4.68 AUTHZ_USER
+www/apache24 apache24 2.4.68 AUTH_BASIC
+www/apache24 apache24 2.4.68 AUTH_DIGEST
+# exit

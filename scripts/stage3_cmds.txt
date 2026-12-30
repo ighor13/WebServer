@@ -1,0 +1,23 @@
+echo "== PHP ext-99-disable-mail.ini"
+cat /usr/local/etc/php/ext-99-disable-mail.ini
+echo "== CRON uralkm_catalog_test"
+cat /etc/cron.d/uralkm_catalog_test
+echo "== MYSQL CLIENT CNF (redacted)"
+sed -E 's/^(password[[:space:]]*=).*/\1 <REDACTED>/' /home/uralkm/.uralkm-staging/mysql-client.private.cnf
+echo "== MYSQL DB (as uralkm)"
+mysql --defaults-extra-file=/home/uralkm/.uralkm-staging/mysql-client.private.cnf -N -e "SHOW CREATE DATABASE uralkm; SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='uralkm'; SELECT @@character_set_database, @@collation_database, @@sql_mode, @@time_zone, @@system_time_zone;"
+echo "== APACHE INCLUDES"
+grep -nE "^\s*Include|^\s*IncludeOptional" /usr/local/etc/apache24/httpd.conf
+echo "== WP-CONTENT"
+ls /home/uralkm/public_html/wp-content/
+ls /home/uralkm/public_html/wp-content/plugins/ | head -30
+ls /home/uralkm/public_html/wp-content/themes/
+echo "== SERVICES DIR"
+ls -la /home/uralkm/.uralkm-services 2>/dev/null | head -15
+echo "== STAGING READY/LOG"
+ls -la /home/uralkm/.uralkm-staging/READY /home/uralkm/.uralkm-staging/log 2>/dev/null
+echo "== PORTS TREE"
+ls -d /usr/ports 2>/dev/null && ls /usr/ports | head -5
+ls -la /usr/ports/.git 2>/dev/null | head -3
+echo "== PKG OPTIONS (%Ok)"
+pkg query '%o %n %v %Ok' | head -60

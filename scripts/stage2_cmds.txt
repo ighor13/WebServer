@@ -1,0 +1,48 @@
+echo "== MYSQL"
+mysql --version
+ls -la /var/db/mysql | head -20
+ls -la /root/.my.cnf
+ls /var/db/mysql/*.cnf 2>/dev/null; grep -vE "^\s*(#|$)" /var/db/mysql/my.cnf 2>/dev/null | head -40
+mysql -N -e "SELECT VERSION(), @@sql_mode, @@character_set_server, @@collation_server, @@default_authentication_plugin, @@time_zone, @@system_time_zone, @@max_connections, @@local_infile, @@skip_name_resolve"
+mysql -N -e "SELECT user, host, plugin FROM mysql.user ORDER BY user, host"
+mysql -N -e "SHOW DATABASES"
+mysql -N -e "SHOW GRANTS FOR 'uralkm'@'localhost'"
+mysql -N -e "SHOW CREATE DATABASE uralkm"
+mysql -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='uralkm'"
+mysql -N -e "SELECT @@innodb_buffer_pool_size, @@slow_query_log, @@log_error"
+echo "== DOCROOT"
+ls -la /home/uralkm
+ls -la /home/uralkm/.uralkm-staging
+ls -la /home/uralkm/.uralkm-staging/log | head -20
+ls -la /home/uralkm/public_html | head -40
+ls -la /home/uralkm/www_log
+du -sh /home/uralkm/public_html
+cat /home/uralkm/public_html/wp-config.php
+php -r '$c=json_decode(file_get_contents("/home/uralkm/.uralkm-staging/runtime.private.json"),true); foreach($c as $k=>$v){ echo $k,": ",(is_array($v)?"array(".count($v).")":(preg_match("/pass|secret/i",$k)?"<redacted len ".strlen($v).">":$v)),"\n"; }'
+echo "== APACHE EXTRA"
+grep -vE "^\s*(#|$)" /usr/local/etc/apache24/extra/httpd-ssl.conf | head -140
+ls -la /usr/local/etc/apache24/*.htpasswd
+cut -d: -f1 /usr/local/etc/apache24/*.htpasswd
+echo "== USERS"
+pw usershow uralkm
+id uralkm
+grep -E "^(uralkm|www|mysql|ai|root):" /etc/passwd
+echo "== CRON"
+crontab -l
+echo "--- /etc/cron.d"
+ls -la /etc/cron.d 2>/dev/null
+echo "== SSL/ACME"
+ls -la /usr/local/etc/letsencrypt/live/test.uralkm.ru
+ls -la /root | head -20
+openssl x509 -in /usr/local/etc/letsencrypt/live/test.uralkm.ru/cert.pem -noout -subject -issuer -dates -ext subjectAltName
+echo "== SSH"
+grep -vE "^\s*(#|$)" /etc/ssh/sshd_config | head -40
+ls -la /root/.ssh /home/ai/.ssh
+wc -l /root/.ssh/authorized_keys /home/ai/.ssh/authorized_keys
+echo "== LOGS"
+tail -n 15 /home/uralkm/www_log/test.uralkm.ru-error_log
+tail -n 15 /var/log/httpd-error.log
+echo "== SERVICES"
+service -e | head -30
+sysrc -a
+ps auxww | head -30

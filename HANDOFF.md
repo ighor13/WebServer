@@ -300,3 +300,35 @@ DNS 83.242.170.130; sshd — YES; root-пароль; пользователь (�
 2. **Ansible-роль + наш pkg-репозиторий** — развернуть тестовый сервер (цель — Timeweb VM; версия цели
    ещё не выбрана; если 14.x — нужен джейл 14.x).
 3. Потом — остальные версии (14.3/14.4/14.5, 15.0/15.1) по мере надобности.
+
+---
+
+## 9. Вечер 30.12.2026: сборка, фиксы, аудит, git
+
+### Сборка 15.2 (152amd64)
+- `pkglist` (292 origin) развернулся в **437 портов** с зависимостями; идёт ~6 часов.
+- Упали 3 порта: `php83-pdo_mysql`, `php83-pdo_sqlite`, `php83-xmlreader` — «depends on file:
+  /usr/local/lib/php/20230831/pdo.so — not found». Причина: `Mk/Uses/php.mk` определяет суффикс
+  `-zts` у `PHP_EXT_DIR` по наличию `httpd`/MPM в сборочном окружении; `php83-pdo` собрался с
+  `-zts`, а эти — без. Официальная рекомендация из php.mk: для poudriere с ZTS — прописать
+  `WITH_MPM=...` в make.conf.
+- **Фикс:** `/usr/local/etc/poudriere.d/make.conf` → `WITH_MPM=worker` (общий для ВСЕХ джейлов).
+- `/root/build-fix152.sh` (nohup) — после конца цепочки перезапускает 152amd64 (добьёт 3 упавших).
+- Самые долгие порты: `rust-1.100.1`, `llvm19`, `llvm23`, `gcc14`, `mysql84-server` (по 2–4 ч каждый).
+
+### Цепочка остальных версий
+- `/root/build-rest.sh` (nohup, лог `/root/build-rest.log`): ждёт конца 152 → **143 → 144 → 145 → 150 → 151**;
+  копирует `<jail>-options` из `152amd64-options`, `poudriere bulk -J 12`, при свободном <30G — стоп.
+- Джейлы: `143amd64` 14.3-RELEASE-p16 (pkgbase `base_release_3`), `144amd64` 14.4-RELEASE-p14 (http),
+  `152amd64` 15.2-RELEASE (http). Ещё будут `145amd64` (14.5), `150amd64` (15, pkgbase `base_release_0`),
+  `151amd64` (15.1).
+- Место: `zroot` 197G — занято ~56–61G (28%), свободно ~140G; `/root/space.log` пишется каждые 10 мин.
+
+### Прочее
+- `mc` 4.8.33 (SUBSHELL=off — опции эталона `misc_mc` в `/var/db/ports/misc_mc/options`) и
+  `htop` 3.5.3 — собраны из портов на мастере (не в джейле).
+- Аудит `web`: см. `audit-web-20261230.md` (UID-коллизия ighor=1001=uralkm, права поправлены).
+- Git: **https://github.com/ighor13/WebServer** (master). Deploy key `~/.ssh/id_ed25519_webserver`
+  (алиас `github-webserver` в `~/.ssh/config`), remote `git@github-webserver:ighor13/WebServer.git`.
+  Коммит `b0c2d94`. ⚠️ был инцидент: в stage2.txt попал хэш пароля uralkm — вычищено amend+force-push;
+  старый коммит `1656f0a` мог осесть в reflog → рекомендуется сменить пароль uralkm в джейле.

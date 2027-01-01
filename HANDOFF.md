@@ -332,3 +332,42 @@ DNS 83.242.170.130; sshd — YES; root-пароль; пользователь (�
   (алиас `github-webserver` в `~/.ssh/config`), remote `git@github-webserver:ighor13/WebServer.git`.
   Коммит `b0c2d94`. ⚠️ был инцидент: в stage2.txt попал хэш пароля uralkm — вычищено amend+force-push;
   старый коммит `1656f0a` мог осесть в reflog → рекомендуется сменить пароль uralkm в джейле.
+
+---
+
+## 10. 01.01.2027 — результаты ночной сборки, фиксы, flavor
+
+### Что сделано/найдено за ночь
+- **152amd64 (15.2) ГОТОВО** 00:36: репозиторий `152amd64-ref` — 441 пакет (после рестарта с `ALLOW_MAKE_JOBS`,
+  пакеты из `.building` подхватились — «Using packages from previously failed, or uncommitted, build»).
+- `build-rest2.sh` повёл цепочку дальше: **144amd64 (14.4) идёт** (llvm19 в конце), затем 145 → 150 → 151 → refix 152.
+- **143amd64 (14.3) упал за 22 с**: `Ports Collection support for your FreeBSD version has ended`
+  (14.3 EOL, ports tree main её не поддерживает) → добавлен `ALLOW_UNSUPPORTED_SYSTEM=yes`
+  в `/usr/local/etc/poudriere.d/143amd64-make.conf`; повтор — в `post-all2.sh` (после `ALL2 DONE`).
+- **Настройки (важно):**
+  - `poudriere.conf`: `ALLOW_MAKE_JOBS=yes` (без него poudriere пишет `DISABLE_MAKE_JOBS=poudriere` →
+    MAKE_JOBS_NUMBER=1 → llvm/rust по 13–21 ч; со включением llvm19 ~4-9ч).
+  - `poudriere.d/make.conf` (общий для всех джейлов): `WITH_MPM=worker`, `MAKE_JOBS_NUMBER=4`.
+    (`WITH_MPM` — из php.mk: при poudriere+ZTS нужен, иначе PHP_EXT_DIR без `-zts` → 3 php83-фейла.)
+  - `poudriere.d/143amd64-make.conf`: `ALLOW_UNSUPPORTED_SYSTEM=yes` (только 14.3).
+- **Flavor-баг**: `pkg query '%o'` на эталоне отдаёт origin без flavor → в pkglist попало
+  `graphics/ImageMagick7`, `graphics/libwmf`, `graphics/pecl-imagick` без вкуса → собрались
+  `ImageMagick7` (X11), `libwmf`, `php85-pecl-imagick` вместо `*-nox11`/`php83-pecl-imagick`.
+  Исправлено в pkglist: `graphics/ImageMagick7@nox11`, `graphics/libwmf@nox11`, `graphics/pecl-imagick@php83`
+  (коммит `a254c8e`). 152 подхватит на шаге «refix», 144 — в `post-all2.sh`.
+  (ещё различие: `py312-Babel`→`py312-babel` — переименование в портах, не проблема)
+
+### Скрипты/логи на мастере
+- `/root/build-rest2.sh` → `/root/build-rest2.log` (маркер `ALL2 DONE`): 152 → 143 → 144 → 145 → 150 → 151 → refix 152.
+- `/root/post-all2.sh` → `/root/post-all2.log` (маркер `POST2 DONE`): после ALL2 DONE — bulk 144 (flavor) → bulk 143 (retry).
+- `/root/space.log` — zpool alloc/free каждые 10 мин. `/root/bulk-*.log` — старые логи.
+- Джейлы: 152amd64 (15.2), 143amd64 (14.3-p16, pkgbase), 144amd64 (14.4-p14); 145/150/151 создаст build-rest2.
+- Место на 01.01 11:00: zroot 197G, занято 43.5G (22%), свободно 154G.
+- Git: `b0c2d94` (init) → `7ecef25` (HANDOFF вечер) → `a254c8e` (flavor-фикс pkglist).
+
+### Что осталось
+1. Дождаться `ALL2 DONE` → потом `POST2 DONE` (144-флейвор, 143-retry).
+2. После всего — проверить наборы: счётчики пакетов должны быть ~441/442 у каждой версии;
+   при желании удалить из репозиториев «неправильные» flavor-пакеты (`ImageMagick7-7*`, `libwmf-0*`,
+   `php85-pecl-imagick-*`) и перегенерировать мету (`poudriere bulk` — быстро).
+3. Дальше — Ansible-роль (ещё не начата) + развёртывание тестового сервера из нашего репо.

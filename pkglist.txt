@@ -123,7 +123,7 @@ graphics/gd
 graphics/gdk-pixbuf2
 graphics/giflib
 graphics/graphite2
-graphics/ImageMagick7
+graphics/ImageMagick7@nox11
 graphics/jbig2dec
 graphics/jbigkit
 graphics/jpeg-turbo
@@ -137,12 +137,12 @@ graphics/liblqr-1
 graphics/libplacebo
 graphics/libraw
 graphics/librsvg2-rust
-graphics/libwmf
+graphics/libwmf@nox11
 graphics/mesa-libs
 graphics/openexr
 graphics/openjpeg
 graphics/openjph
-graphics/pecl-imagick
+graphics/pecl-imagick@php83
 graphics/php83-exif
 graphics/php83-gd
 graphics/png
